@@ -1,0 +1,188 @@
+{
+ "benchmark": "unidm_di",
+ "split": "valid",
+ "version": "unidm_di-d82759e2c2d4",
+ "search": {
+  "gamma": 2.0,
+  "alpha": 1.0,
+  "beta": 2.0,
+  "seed": 44,
+  "cap": 4,
+  "diagnoser_model": "claude-haiku-5-5"
+ },
+ "effort": "low",
+ "model_pool": [
+  {
+   "name": "qwen3.7-flash",
+   "vendor": "Dashscope",
+   "price_in": 0.03,
+   "price_out": 0.13
+  },
+  {
+   "name": "deepseek-v4.1-flash",
+   "vendor": "Dashscope",
+   "price_in": 0.15,
+   "price_out": 0.6
+  },
+  {
+   "name": "claude-haiku-5-5",
+   "vendor": "Anthropic",
+   "price_in": 0.1,
+   "price_out": 0.5
+  },
+  {
+   "name": "gpt-6.1-sol",
+   "vendor": "OpenAI",
+   "price_in": 2.0,
+   "price_out": 10.0
+  }
+ ],
+ "modules": [
+  "data_parsing",
+  "prompt_engineering",
+  "imputation"
+ ],
+ "queries": 156,
+ "stop_reason": "converged",
+ "stop_detail": "the allocation did not change over the last 4 steps",
+ "final": {
+  "config": {
+   "data_parsing": "qwen3.7-flash",
+   "prompt_engineering": "gpt-6.1-sol",
+   "imputation": "deepseek-v4.1-flash"
+  },
+  "observed_queries": 156,
+  "observed_accuracy": 0.782051282051282,
+  "observed_mean_cost": 0.002504489871794872
+ },
+ "allocation_trace": [
+  [
+   "claude-haiku-5-5",
+   "deepseek-v4.1-flash",
+   "gpt-6.1-sol"
+  ],
+  [
+   "gpt-6.1-sol",
+   "deepseek-v4.1-flash",
+   "gpt-6.1-sol"
+  ],
+  [
+   "gpt-6.1-sol",
+   "gpt-6.1-sol",
+   "gpt-6.1-sol"
+  ],
+  [
+   "gpt-6.1-sol",
+   "gpt-6.1-sol",
+   "deepseek-v4.1-flash"
+  ],
+  [
+   "qwen3.7-flash",
+   "gpt-6.1-sol",
+   "deepseek-v4.1-flash"
+  ],
+  [
+   "qwen3.7-flash",
+   "gpt-6.1-sol",
+   "deepseek-v4.1-flash"
+  ],
+  [
+   "qwen3.7-flash",
+   "gpt-6.1-sol",
+   "deepseek-v4.1-flash"
+  ],
+  [
+   "qwen3.7-flash",
+   "gpt-6.1-sol",
+   "deepseek-v4.1-flash"
+  ]
+ ],
+ "steps": [
+  {
+   "step": 1,
+   "module": "data_parsing",
+   "from": [
+    "claude-haiku-5-5",
+    "deepseek-v4.1-flash",
+    "gpt-6.1-sol"
+   ],
+   "spend_after": 1.1896826700000018
+  },
+  {
+   "step": 2,
+   "module": "prompt_engineering",
+   "from": [
+    "gpt-6.1-sol",
+    "deepseek-v4.1-flash",
+    "gpt-6.1-sol"
+   ],
+   "spend_after": 2.0179734999999983
+  },
+  {
+   "step": 3,
+   "module": "imputation",
+   "from": [
+    "gpt-6.1-sol",
+    "gpt-6.1-sol",
+    "gpt-6.1-sol"
+   ],
+   "spend_after": 2.1273786300000013
+  },
+  {
+   "step": 4,
+   "module": "data_parsing",
+   "from": [
+    "gpt-6.1-sol",
+    "gpt-6.1-sol",
+    "deepseek-v4.1-flash"
+   ],
+   "spend_after": 3.492333280000005
+  },
+  {
+   "step": 5,
+   "module": "prompt_engineering",
+   "from": [
+    "qwen3.7-flash",
+    "gpt-6.1-sol",
+    "deepseek-v4.1-flash"
+   ],
+   "spend_after": 3.7931272400000027
+  },
+  {
+   "step": 6,
+   "module": "imputation",
+   "from": [
+    "qwen3.7-flash",
+    "gpt-6.1-sol",
+    "deepseek-v4.1-flash"
+   ],
+   "spend_after": 3.9690203900000007
+  },
+  {
+   "step": 7,
+   "module": "data_parsing",
+   "from": [
+    "qwen3.7-flash",
+    "gpt-6.1-sol",
+    "deepseek-v4.1-flash"
+   ],
+   "spend_after": 3.9690203900000007
+  }
+ ],
+ "billed": {
+  "pipeline": 2.9384626900000037,
+  "diagnoser": 1.030557700000001,
+  "total": 3.9690203900000047
+ },
+ "attempts": 1,
+ "run_log": "/home/jonie/AbstractGraph/experiments/logs/llmselector_unidm_di_20261125-012753_4ab138.jsonl",
+ "code": {
+  "abstract_graph.py": "164fc31a5973",
+  "run_log.py": "dacaef284406",
+  "llmselector.py": "3e6f4af9db41",
+  "unidm_di.py": "4013e9876dab",
+  "core.py": "c7e32d25973e",
+  "optimizer.py": "eed33c29bd45",
+  "diagnoser.py": "4a95179ed765"
+ }
+}

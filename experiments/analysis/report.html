@@ -1,0 +1,537 @@
+<title>Optimizer Comparison Results</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600&display=swap">
+<style>
+  /* Layout: one reading column; findings first, then one section per pipeline, then caveats. Charts are cost (log) against accuracy. */
+  :root {
+    --bg: #fafaf8; --surface: #ffffff; --fg: #1b1b19; --fg2: #55544f; --muted: #8a8982; --rule: #e3e2dc; --grid: #ecebe5;
+    --accent: #2a78d6; --s1: #2a78d6; --s2: #eb6834; --s3: #1baf7a; --ref: #1b1b19; --warn-bg: #fdf3dd; --warn-fg: #6b4b00;
+    --head: "Space Grotesk", "Inter", system-ui, sans-serif; --body: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --bg: #151514; --surface: #1d1d1b; --fg: #efeee9; --fg2: #c3c2b7; --muted: #8f8e86; --rule: #34332f; --grid: #2a2a27;
+      --accent: #3987e5; --s1: #3987e5; --s2: #d95926; --s3: #199e70; --ref: #efeee9; --warn-bg: #3a2f12; --warn-fg: #f1d28a; color-scheme: dark;
+    }
+  }
+  :root[data-theme="dark"] {
+    --bg: #151514; --surface: #1d1d1b; --fg: #efeee9; --fg2: #c3c2b7; --muted: #8f8e86; --rule: #34332f; --grid: #2a2a27;
+    --accent: #3987e5; --s1: #3987e5; --s2: #d95926; --s3: #199e70; --ref: #efeee9; --warn-bg: #3a2f12; --warn-fg: #f1d28a; color-scheme: dark;
+  }
+  * { box-sizing: border-box; }
+  body { background: var(--bg); color: var(--fg); font: 15px/1.6 var(--body); margin: 0; padding-block: 40px 72px; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+  main { max-width: 920px; margin: 0 auto; display: flex; flex-direction: column; gap: 40px; }
+  h1, h2, h3 { font-family: var(--head); font-weight: 600; text-wrap: balance; margin: 0; letter-spacing: -0.01em; }
+  h1 { font-size: 34px; line-height: 1.15; }
+  h2 { font-size: 24px; line-height: 1.25; }
+  h3 { font-size: 17px; }
+  p { margin: 0; max-width: 68ch; }
+  .lede { color: var(--fg2); font-size: 16px; }
+  .eyebrow { font: 500 12px/1 var(--body); letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); }
+  section { display: flex; flex-direction: column; gap: 16px; min-width: 0; }
+  ul { margin: 0; padding-left: 20px; display: flex; flex-direction: column; gap: 8px; max-width: 72ch; }
+  .findings { display: grid; gap: 12px; }
+  .finding { background: var(--surface); border: 1px solid var(--rule); border-radius: 8px; padding: 14px 16px; display: grid; gap: 4px; min-width: 0; }
+  .finding b { font-family: var(--head); font-size: 16px; font-weight: 600; }
+  .finding span { color: var(--fg2); }
+  .scroll { overflow-x: auto; border: 1px solid var(--rule); border-radius: 8px; background: var(--surface); }
+  table { border-collapse: collapse; width: 100%; font-size: 13.5px; font-variant-numeric: tabular-nums; }
+  th, td { padding: 8px 12px; text-align: left; border-bottom: 1px solid var(--rule); white-space: nowrap; }
+  th { font-weight: 500; color: var(--muted); font-size: 12px; letter-spacing: 0.04em; text-transform: uppercase; background: var(--surface); }
+  td.n, th.n { text-align: right; }
+  tr:last-child td { border-bottom: 0; }
+  tr.ref td { color: var(--fg2); font-style: italic; }
+  td[contenteditable] { cursor: text; }
+  td[contenteditable]:hover { background: var(--grid); }
+  td[contenteditable]:focus { outline: 2px solid var(--accent); outline-offset: -2px; background: var(--surface); }
+  td.edited { box-shadow: inset 3px 0 0 var(--accent); }
+  .tools { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; font-size: 13px; color: var(--fg2); }
+  .tools button { font: 500 13px var(--body); color: var(--fg); background: var(--surface); border: 1px solid var(--rule); border-radius: 6px; padding: 5px 12px; cursor: pointer; }
+  .tools button:hover { border-color: var(--muted); }
+  .tools button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+  .sw { display: inline-block; width: 10px; height: 10px; margin-right: 8px; border-radius: 2px; vertical-align: -1px; }
+  code, .cfg { font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace; font-size: 12.5px; }
+  .cfg { letter-spacing: 0.08em; }
+  .note { font-size: 13px; color: var(--fg2); max-width: 78ch; }
+  .caveat { background: var(--warn-bg); color: var(--warn-fg); border-radius: 8px; padding: 12px 16px; font-size: 14px; max-width: none; }
+  figure { margin: 0; background: var(--surface); border: 1px solid var(--rule); border-radius: 8px; padding: 16px 16px 12px; display: flex; flex-direction: column; gap: 10px; min-width: 0; position: relative; }
+  figcaption { font-size: 13px; color: var(--fg2); }
+  .legend { display: flex; flex-wrap: wrap; gap: 6px 18px; font-size: 13px; color: var(--fg2); }
+  .legend i { display: inline-block; vertical-align: -2px; margin-right: 6px; }
+  svg { display: block; width: 100%; height: auto; overflow: visible; }
+  svg text { fill: var(--fg2); font: 11.5px var(--body); }
+  svg .axis { stroke: var(--rule); } svg .grid { stroke: var(--grid); }
+  svg .mark { cursor: default; }
+  .tip { position: absolute; pointer-events: none; background: var(--fg); color: var(--bg); font-size: 12px; line-height: 1.45; padding: 7px 10px; border-radius: 6px; opacity: 0; transition: opacity .08s; z-index: 5; max-width: 240px; }
+  .tip.on { opacity: 1; }
+  .two { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 12px; }
+  footer { color: var(--muted); font-size: 12.5px; max-width: 80ch; }
+  @media (max-width: 520px) { h1 { font-size: 27px; } th, td { padding: 7px 9px; } }
+  @media (prefers-reduced-motion: reduce) { .tip { transition: none; } }
+</style>
+
+<main>
+  <header style="display:flex;flex-direction:column;gap:12px">
+    <span class="eyebrow">Ebocs · SCOPE · LLMSelector</span>
+    <h1>Choosing a model per module: three optimizers on UniDM</h1>
+    <p class="lede">Each optimizer picks one LLM for every module of a multi-step pipeline, trying to keep quality while cutting cost. Results come from UniDM data imputation (3 seeds per system) and UniDM data transformation (1 run per system), both ported from the SCOPE paper into AbstractGraph.</p>
+    <div class="tools"><span>Every table cell can be edited: click it and type. Edits are kept in this browser only, and the charts do not change.</span><button type="button" id="reset-edits">Reset edits</button></div>
+  </header>
+
+  <section>
+    <h2>What the results say</h2>
+    <div class="findings">
+      <div class="finding"><b>On imputation, all three reach the reference quality at a fraction of its cost.</b><span>All-GPT 6.1 Sol scores 76.3% at $0.0043 per query. Every system returns configurations at 76–79%. SCOPE and Ebocs settle on Qwen, Qwen, Haiku at about $0.00012 per query, 35 times cheaper. LLMSelector's choices cost 2–12 times less than the reference.</span></div>
+      <div class="finding"><b>The quality differences between systems on imputation are smaller than the measurement noise.</b><span>The same configuration, re-measured on the same 156 queries in different runs, varies by up to 8 queries (5.1 points). The systems' final accuracies differ by 2.6 points at most. Cost per query separates the systems; accuracy does not.</span></div>
+      <div class="finding"><b>On transformation, the strongest model everywhere is not the best configuration.</b><span>All-GPT scores 55.9%. Ebocs measured 80.4% for a mixed configuration at 56% of the reference cost; LLMSelector found 75.5% at a similar cost; SCOPE returned a 57.8% configuration at 12% of the cost. These are in-sample figures from one run each.</span></div>
+      <div class="finding"><b>The systems answer different questions, so "best" depends on the selection rule.</b><span>SCOPE returns the cheapest configuration above 99% of the reference. Ebocs returns a cost–accuracy frontier. LLMSelector maximises accuracy and treats price only as a cap. On transformation the weak reference lets SCOPE settle on a cheap point while the others find higher-accuracy ones.</span></div>
+      <div class="finding"><b>Search cost on imputation: Ebocs about $1.1 in 5 minutes, SCOPE $1.5–1.8 in 40 minutes (seeds 43 and 44; $0.52 in 20 minutes with the earlier protocol of seed 42), LLMSelector $2.7–4.0 in 11 minutes.</b><span>Measured against the reference, a search pays for itself after roughly 120–430 production queries for Ebocs and SCOPE, and 700 or more for LLMSelector.</span></div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Setup</h2>
+    <ul>
+      <li><b>Pipelines.</b> UniDM-DI: data parsing, prompt engineering, imputation (Restaurant data, 156 queries). UniDM-DT: pattern summary, task extraction, pattern merge, prompt engineering, transformation (TDE data, 102 queries). UniDM prompts are rebuilt from the UniDM paper, sized to the token counts in SCOPE's cache, so absolute numbers do not compare with the paper.</li>
+      <li><b>Model pool.</b> <span class="cfg">Q</span> Qwen 3.7 Flash (thinking off), <span class="cfg">D</span> DeepSeek V4.1 Flash, <span class="cfg">H</span> Claude Haiku 5.5, <span class="cfg">G</span> GPT 6.1 Sol. A configuration is written as one letter per module, in pipeline order: <span class="cfg">QQH</span> means Qwen, Qwen, Haiku.</li>
+      <li><b>Reference.</b> Every module on GPT 6.1 Sol, the most expensive model. It sets SCOPE's quality threshold at 99% of its accuracy.</li>
+      <li><b>Budgets.</b> Imputation $2 for Ebocs and SCOPE and a $4 cap for LLMSelector; transformation $5 and a $10 cap. Costs are what was billed.</li>
+      <li><b>Seeds.</b> The same seeds, 42, 43 and 44, for every system on imputation. SCOPE and LLMSelector seed 42 are earlier runs; see the caveats.</li>
+      <li><b>How the final choice is read.</b> SCOPE and LLMSelector each return one configuration. For Ebocs I take the cheapest configuration on its frontier whose measured accuracy is at least 99% of the reference, the same rule SCOPE optimises. The whole frontier is plotted too.</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>UniDM data imputation</h2>
+    <figure>
+      <div class="legend" id="legend-di"></div>
+      <div id="chart-di"></div>
+      <figcaption>Each marker is a configuration a system returned, accuracy on the 156 search queries against billed cost per query on a logarithmic axis. Up and to the left is better. Hollow circles are the other points on Ebocs's frontiers; filled ones are the configuration chosen by the rule above. The dashed line is SCOPE's threshold.</figcaption>
+    </figure>
+    <div class="scroll"><table id="table-di"></table></div>
+    <p class="note">Ebocs seed 43 measured QQH at 75.0%, just under the threshold, so its cheapest passing configuration is HQH. Accuracy is measured on the queries the search ran on.</p>
+    <h3>Measurement noise</h3>
+    <p>The same configuration appears in several runs, measured on the same 156 queries. Differences between those measurements most likely come from the models' own sampling randomness.</p>
+    <div class="scroll"><table id="table-noise"></table></div>
+    <p class="note">One query is 0.64 points. Two systems that differ by two to three points on a single run are not distinguishable. Counts come from the configurations that Ebocs, SCOPE and LLMSelector each measured and saved in seeds 42–44.</p>
+  </section>
+
+  <section>
+    <h2>UniDM data transformation</h2>
+    <p class="caveat">One run per system, on the 102 search queries. Ebocs ran with its library default seed (0), SCOPE and LLMSelector with seed 42, and LLMSelector ran without its diagnoser. Read these as a first look, not a verdict.</p>
+    <figure>
+      <div class="legend" id="legend-dt"></div>
+      <div id="chart-dt"></div>
+      <figcaption>Same axes as above. Ebocs's line is its measured frontier of ten configurations. SCOPE's markers are its measured configurations that passed the threshold, with the one it returned filled. The dashed line is SCOPE's threshold, 99% of the reference.</figcaption>
+    </figure>
+    <div class="scroll"><table id="table-dt"></table></div>
+    <ul>
+      <li><b>The reference is weak here.</b> All-GPT 6.1 Sol scores 55.9%, and SCOPE measured 22 configurations on all 102 queries, the reference among them; 15 of the others beat it. Mixing models helps by up to 25 points in Ebocs's run. I have not looked into why the strongest model on every module does worse than mixtures.</li>
+      <li><b>SCOPE's answer follows from its rule.</b> It returns the cheapest configuration above the threshold, <span class="cfg">HQQHH</span> at 57.8%. It measured configurations up to 65.7% but is not asked to maximise accuracy. It also spent the whole $5 budget, about $1.3 of it after <span class="cfg">HQQHH</span> had become its answer.</li>
+      <li><b>Ebocs and SCOPE agree on the cheap end.</b> <span class="cfg">HQQHH</span> is also on Ebocs's frontier, at 55.9%. The two measurements of this configuration differ by two queries.</li>
+      <li><b>The estimator's load estimate</b> put 68% of the responsibility on prompt engineering. Its best configuration puts the strongest model on pattern summary and transformation and Haiku on prompt engineering. I have not checked whether that is a sign the estimate was off or simply that downstream modules carry the benefit.</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>Search cost and time</h2>
+    <div class="scroll"><table id="table-cost"></table></div>
+    <div class="two">
+      <p class="note"><b>What each cost figure includes.</b> Ebocs: agent calls plus the load-estimator calls ($0.12–0.25). LLMSelector: agent calls plus the diagnoser on imputation ($0.92–1.03). SCOPE: its own search only; the reference run ($0.67 on imputation, $0.45 on transformation) is billed separately, as in the paper.</p>
+      <p class="note"><b>Break-even.</b> Search cost divided by the saving per query against the reference. It assumes the production queries look like the search queries, and ignores quality differences.</p>
+    </div>
+    <p>SCOPE's chosen configuration appeared early on imputation: at $0.18–0.32 of searches that cost $0.5–1.8. The rest is early-stop patience, 15 times the number of queries without improvement, which is a setting of this experiment and half of SCOPE's own default of 30. Ebocs spends most of its cost checking the neighbours of its best configuration, which is its stopping rule.</p>
+  </section>
+
+  <section>
+    <h2>What limits these conclusions</h2>
+    <ul>
+      <li><b>Search and evaluation use the same queries</b> for every system. The reported accuracies are optimistic, most for systems that test many configurations. The held-out splits (imputation test, 86 queries; transformation Stack Overflow, 710 queries) exist but have not been used yet.</li>
+      <li><b>Imputation has three seeds; transformation has one.</b> SCOPE's and LLMSelector's seed 42 on imputation are earlier runs, made before seeds were added to the experiment: SCOPE ran with a 100-iteration limit and no early stop, and LLMSelector used the same settings as seeds 43 and 44. Ebocs's earlier run (seed 0, 100 queries) is left out of the imputation numbers.</li>
+      <li><b>Different objectives.</b> Final accuracy and cost are not directly comparable between a one-configuration answer and a frontier. The cheapest-above-threshold rule favours SCOPE's own objective.</li>
+      <li><b>LLMSelector had its diagnoser (Haiku) on for imputation and off for transformation.</b> I have not run the other combination, so the diagnoser's effect cannot be separated from the pipeline's.</li>
+      <li><b>Prices and effort.</b> Costs use the per-token prices in the experiment's settings, with reasoning effort "low" for every model and thinking off for Qwen.</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>Suggested next steps</h2>
+    <ul>
+      <li>Evaluate every returned configuration on the held-out splits, which costs a few dollars and turns the in-sample numbers into evidence.</li>
+      <li>Repeat transformation with seeds 43 and 44 for all three systems, about $10–12 per seed; run SCOPE and LLMSelector seed 42 on imputation again so all nine runs share one protocol (about $3).</li>
+      <li>Run LLMSelector on transformation with the diagnoser on, to separate the diagnoser from the pipeline.</li>
+    </ul>
+  </section>
+
+  <footer>All figures come from the saved result files and run logs of the 24–25 November 2026 runs. Cost is billed USD at the prices configured for each model; accuracy is the share of search queries answered correctly.</footer>
+</main>
+<div class="tip" id="tip"></div>
+
+<script>
+const D = {
+ "di": {
+  "est": [
+   {
+    "seed": 42,
+    "cfg": "QQH",
+    "acc": 0.7628205128205128,
+    "cost": 0.00012591576923076924
+   },
+   {
+    "seed": 43,
+    "cfg": "HQH",
+    "acc": 0.7628205128205128,
+    "cost": 0.00024185256410256409
+   },
+   {
+    "seed": 44,
+    "cfg": "QQH",
+    "acc": 0.7628205128205128,
+    "cost": 0.00012394679487179487
+   }
+  ],
+  "scope": [
+   {
+    "seed": 42,
+    "cfg": "QQH",
+    "acc": 0.7884615384615384,
+    "cost": 0.0001242821794871795
+   },
+   {
+    "seed": 43,
+    "cfg": "QQH",
+    "acc": 0.7628205128205128,
+    "cost": 0.00012432076923076923
+   },
+   {
+    "seed": 44,
+    "cfg": "QQH",
+    "acc": 0.7628205128205128,
+    "cost": 0.00011924294871794872
+   }
+  ],
+  "sel": [
+   {
+    "seed": 42,
+    "cfg": "DHD",
+    "acc": 0.7756410256410257,
+    "cost": 0.000671601282051282
+   },
+   {
+    "seed": 43,
+    "cfg": "QHH",
+    "acc": 0.782051282051282,
+    "cost": 0.0003621826923076923
+   },
+   {
+    "seed": 44,
+    "cfg": "QGD",
+    "acc": 0.782051282051282,
+    "cost": 0.002504489871794872
+   }
+  ],
+  "estfront": [
+   {
+    "seed": 42,
+    "cfg": "QQQ",
+    "acc": 0.6987179487179487,
+    "cost": 7.81047435897436e-05
+   },
+   {
+    "seed": 42,
+    "cfg": "QQH",
+    "acc": 0.7628205128205128,
+    "cost": 0.00012591576923076924
+   },
+   {
+    "seed": 42,
+    "cfg": "GQH",
+    "acc": 0.7756410256410257,
+    "cost": 0.0017211726282051283
+   },
+   {
+    "seed": 43,
+    "cfg": "QQQ",
+    "acc": 0.6858974358974359,
+    "cost": 7.827378205128205e-05
+   },
+   {
+    "seed": 43,
+    "cfg": "QQH",
+    "acc": 0.75,
+    "cost": 0.0001254178205128205
+   },
+   {
+    "seed": 43,
+    "cfg": "HQH",
+    "acc": 0.7628205128205128,
+    "cost": 0.00024185256410256409
+   },
+   {
+    "seed": 43,
+    "cfg": "DQH",
+    "acc": 0.7692307692307693,
+    "cost": 0.00039331371794871795
+   },
+   {
+    "seed": 44,
+    "cfg": "QQQ",
+    "acc": 0.7051282051282052,
+    "cost": 7.866019230769231e-05
+   },
+   {
+    "seed": 44,
+    "cfg": "QQH",
+    "acc": 0.7628205128205128,
+    "cost": 0.00012394679487179487
+   },
+   {
+    "seed": 44,
+    "cfg": "QQD",
+    "acc": 0.7692307692307693,
+    "cost": 0.0001705650641025641
+   },
+   {
+    "seed": 44,
+    "cfg": "HQH",
+    "acc": 0.7756410256410257,
+    "cost": 0.00023862506410256412
+   }
+  ]
+ },
+ "dt": {
+  "scope_final": {
+   "cfg": "HQQHH",
+   "acc": 0.5784313725490197,
+   "cost": 0.0005089535294117648
+  },
+  "scope_meas": [
+   {
+    "cfg": "HQQHH",
+    "acc": 0.5784313725490197,
+    "cost": 0.0005089535294117648
+   },
+   {
+    "cfg": "HHQHH",
+    "acc": 0.6176470588235294,
+    "cost": 0.0005811038235294118
+   },
+   {
+    "cfg": "HHDHH",
+    "acc": 0.6372549019607843,
+    "cost": 0.001172495588235294
+   },
+   {
+    "cfg": "QHHQG",
+    "acc": 0.6470588235294118,
+    "cost": 0.00134102
+   },
+   {
+    "cfg": "HHHQG",
+    "acc": 0.6568627450980392,
+    "cost": 0.0014794976470588236
+   }
+  ],
+  "sel": {
+   "cfg": "GQHQG",
+   "acc": 0.7549019607843137,
+   "cost": 0.002536035294117647
+  },
+  "estfront": [
+   {
+    "cfg": "QQQQQ",
+    "acc": 0.28431372549019607,
+    "cost": 6.933754901960784e-05
+   },
+   {
+    "cfg": "QQQQH",
+    "acc": 0.45098039215686275,
+    "cost": 0.00022225460784313728
+   },
+   {
+    "cfg": "QQQHH",
+    "acc": 0.5,
+    "cost": 0.0003806943137254902
+   },
+   {
+    "cfg": "HQQHH",
+    "acc": 0.5588235294117647,
+    "cost": 0.0005226282352941177
+   },
+   {
+    "cfg": "HHQHH",
+    "acc": 0.6078431372549019,
+    "cost": 0.0005677893137254902
+   },
+   {
+    "cfg": "DHQHH",
+    "acc": 0.6764705882352942,
+    "cost": 0.0009619533333333332
+   },
+   {
+    "cfg": "GHQHH",
+    "acc": 0.7058823529411765,
+    "cost": 0.0015472286274509806
+   },
+   {
+    "cfg": "DHQHG",
+    "acc": 0.7156862745098039,
+    "cost": 0.0017077219607843138
+   },
+   {
+    "cfg": "DDQHG",
+    "acc": 0.7450980392156863,
+    "cost": 0.0019104853921568627
+   },
+   {
+    "cfg": "GHQHG",
+    "acc": 0.803921568627451,
+    "cost": 0.002470943333333333
+   }
+  ]
+ },
+ "refdi": [
+  0.004310833333333333,
+  0.7628205128205128
+ ],
+ "refdt": [
+  0.004377627450980392,
+  0.5588235294117647
+ ]
+};
+const REFDI = D.refdi, REFDT = D.refdt;
+const SYS = [{k: 'est', name: 'Ebocs', c: 'var(--s1)', shape: 'circle'}, {k: 'scope', name: 'SCOPE', c: 'var(--s2)', shape: 'square'}, {k: 'sel', name: 'LLMSelector', c: 'var(--s3)', shape: 'triangle'}];
+const pct = v => (100 * v).toFixed(1) + '%', usd = v => '$' + v.toFixed(v < 0.001 ? 5 : 4);
+const NS = 'http://www.w3.org/2000/svg';
+
+function shapePath(shape, x, y, r) {
+  if (shape === 'square') return `M${x - r},${y - r}h${2 * r}v${2 * r}h${-2 * r}z`;
+  if (shape === 'triangle') return `M${x},${y - r * 1.2}L${x + r * 1.15},${y + r * 0.9}L${x - r * 1.15},${y + r * 0.9}z`;
+  if (shape === 'diamond') return `M${x},${y - r * 1.2}L${x + r * 1.2},${y}L${x},${y + r * 1.2}L${x - r * 1.2},${y}z`;
+  return `M${x - r},${y}a${r},${r} 0 1,0 ${2 * r},0a${r},${r} 0 1,0 ${-2 * r},0z`;
+}
+
+function legend(el, items) {
+  el.innerHTML = items.map(i => `<span><svg width="14" height="14" viewBox="0 0 14 14" style="display:inline;vertical-align:-2px;margin-right:6px;overflow:visible"><path d="${shapePath(i.shape, 7, 7, 5)}" fill="${i.hollow ? 'none' : i.c}" stroke="${i.c}" stroke-width="${i.hollow ? 1.6 : 0}"/></svg>${i.name}</span>`).join('');
+}
+
+function scatter(el, o) {
+  const W = 760, H = 360, m = {l: 54, r: 18, t: 14, b: 46};
+  const lx = v => Math.log10(v), x0 = lx(o.x[0]), x1 = lx(o.x[1]);
+  const X = v => m.l + (lx(v) - x0) / (x1 - x0) * (W - m.l - m.r), Y = v => H - m.b - (v - o.y[0]) / (o.y[1] - o.y[0]) * (H - m.t - m.b);
+  let s = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${o.label}">`;
+  o.yt.forEach(t => { s += `<line class="grid" x1="${m.l}" x2="${W - m.r}" y1="${Y(t)}" y2="${Y(t)}"/><text x="${m.l - 8}" y="${Y(t) + 4}" text-anchor="end">${Math.round(t * 100)}%</text>`; });
+  o.xt.forEach(t => { s += `<line class="grid" x1="${X(t)}" x2="${X(t)}" y1="${m.t}" y2="${H - m.b}"/><text x="${X(t)}" y="${H - m.b + 18}" text-anchor="middle">$${t}</text>`; });
+  s += `<line class="axis" x1="${m.l}" x2="${W - m.r}" y1="${H - m.b}" y2="${H - m.b}"/>`;
+  s += `<text x="${(m.l + W - m.r) / 2}" y="${H - 6}" text-anchor="middle">billed cost per query (log scale)</text>`;
+  s += `<text transform="translate(14 ${(m.t + H - m.b) / 2}) rotate(-90)" text-anchor="middle">accuracy on search queries</text>`;
+  s += `<line x1="${m.l}" x2="${W - m.r}" y1="${Y(o.thr)}" y2="${Y(o.thr)}" stroke="var(--muted)" stroke-dasharray="5 4"/><text x="${W - m.r}" y="${Y(o.thr) - 6}" text-anchor="end">SCOPE threshold ${pct(o.thr)}</text>`;
+  (o.lines || []).forEach(l => { s += `<path d="${l.pts.map((p, i) => (i ? 'L' : 'M') + X(p.cost) + ',' + Y(p.acc)).join('')}" fill="none" stroke="${l.c}" stroke-width="2" opacity="0.55"/>`; });
+  const tips = [];
+  o.pts.forEach((p, i) => {
+    const r = p.r || 6;
+    const fill = p.hollow ? 'var(--surface)' : p.c;
+    s += `<path class="mark" data-i="${i}" d="${shapePath(p.shape, X(p.cost), Y(p.acc), r)}" fill="${fill}" stroke="${p.hollow ? p.c : 'var(--surface)'}" stroke-width="${p.hollow ? 1.8 : 2}" paint-order="stroke"/>`;
+    tips.push(p.tip);
+  });
+  (o.labels || []).forEach(l => { s += `<text x="${X(l.cost) + (l.dx || 10)}" y="${Y(l.acc) + (l.dy || -9)}" text-anchor="${l.anchor || 'start'}" style="fill:var(--fg);font-weight:500">${l.text}</text>`; });
+  s += '</svg>';
+  el.innerHTML = s;
+  const tip = document.getElementById('tip'), fig = el.closest('figure');
+  el.querySelectorAll('.mark').forEach(n => {
+    const show = e => { const b = fig.getBoundingClientRect(); tip.innerHTML = tips[+n.dataset.i]; tip.classList.add('on'); fig.appendChild(tip); tip.style.left = Math.min(e.clientX - b.left + 12, b.width - 250) + 'px'; tip.style.top = (e.clientY - b.top + 14) + 'px'; };
+    n.addEventListener('mousemove', show); n.addEventListener('mouseenter', show); n.addEventListener('mouseleave', () => tip.classList.remove('on'));
+  });
+}
+
+function tipOf(sys, p, extra) { return `<b>${sys}</b>${p.seed !== undefined ? ' · seed ' + p.seed : ''}<br><span class="cfg">${p.cfg}</span><br>accuracy ${pct(p.acc)}<br>${usd(p.cost)} per query${extra ? '<br>' + extra : ''}`; }
+function row(cells, cls) { return `<tr${cls ? ` class="${cls}"` : ''}>${cells.map(c => `<td${c.n ? ' class="n"' : ''}>${c.v !== undefined ? c.v : c}</td>`).join('')}</tr>`; }
+const head = (cols) => `<thead><tr>${cols.map(c => `<th${c.n ? ' class="n"' : ''}>${c.t || c}</th>`).join('')}</tr></thead>`;
+const sw = c => `<span class="sw" style="background:${c}"></span>`;
+
+// ---- DI chart ----
+(function () {
+  const pts = [];
+  D.di.estfront.forEach(p => pts.push({...p, c: 'var(--s1)', shape: 'circle', hollow: true, r: 4.5, tip: tipOf('Ebocs frontier', p)}));
+  D.di.est.forEach(p => pts.push({...p, c: 'var(--s1)', shape: 'circle', r: 6.5, tip: tipOf('Ebocs, chosen', p)}));
+  D.di.scope.forEach(p => pts.push({...p, c: 'var(--s2)', shape: 'square', r: 5.5, tip: tipOf('SCOPE', p)}));
+  D.di.sel.forEach(p => pts.push({...p, c: 'var(--s3)', shape: 'triangle', r: 6, tip: tipOf('LLMSelector', p)}));
+  pts.push({cost: REFDI[0], acc: REFDI[1], c: 'var(--ref)', shape: 'diamond', r: 6.5, tip: `<b>Reference</b><br><span class="cfg">GGG</span><br>accuracy ${pct(REFDI[1])}<br>${usd(REFDI[0])} per query`});
+  scatter(document.getElementById('chart-di'), {label: 'Accuracy against cost per query for the final configurations on UniDM data imputation', x: [4e-5, 7e-3], xt: [0.0001, 0.001], y: [0.66, 0.82], yt: [0.7, 0.75, 0.8], thr: 0.99 * REFDI[1], pts,
+    labels: [{cost: REFDI[0], acc: REFDI[1], text: 'reference (all GPT)', dx: -10, dy: -12, anchor: 'end'}, {cost: 0.000124, acc: 0.7885, text: 'QQH', dx: -10, dy: -10, anchor: 'end'}]});
+  legend(document.getElementById('legend-di'), [{name: 'Ebocs (chosen)', c: 'var(--s1)', shape: 'circle'}, {name: 'Ebocs (other frontier points)', c: 'var(--s1)', shape: 'circle', hollow: true}, {name: 'SCOPE', c: 'var(--s2)', shape: 'square'}, {name: 'LLMSelector', c: 'var(--s3)', shape: 'triangle'}, {name: 'Reference', c: 'var(--ref)', shape: 'diamond'}]);
+})();
+
+// ---- DT chart ----
+(function () {
+  const pts = [];
+  D.dt.estfront.forEach(p => pts.push({...p, c: 'var(--s1)', shape: 'circle', r: 5, tip: tipOf('Ebocs frontier', p)}));
+  D.dt.scope_meas.forEach(p => pts.push({...p, c: 'var(--s2)', shape: 'square', hollow: true, r: 4.5, tip: tipOf('SCOPE, measured', p)}));
+  pts.push({...D.dt.scope_final, c: 'var(--s2)', shape: 'square', r: 6.5, tip: tipOf('SCOPE, returned', D.dt.scope_final)});
+  pts.push({...D.dt.sel, c: 'var(--s3)', shape: 'triangle', r: 7, tip: tipOf('LLMSelector', D.dt.sel)});
+  pts.push({cost: REFDT[0], acc: REFDT[1], c: 'var(--ref)', shape: 'diamond', r: 6.5, tip: `<b>Reference</b><br><span class="cfg">GGGGG</span><br>accuracy ${pct(REFDT[1])}<br>${usd(REFDT[0])} per query`});
+  const best = D.dt.estfront[D.dt.estfront.length - 1];
+  scatter(document.getElementById('chart-dt'), {label: 'Accuracy against cost per query for the configurations found on UniDM data transformation', x: [4e-5, 7e-3], xt: [0.0001, 0.001], y: [0.2, 0.86], yt: [0.2, 0.4, 0.6, 0.8], thr: 0.99 * REFDT[1], pts,
+    lines: [{pts: D.dt.estfront, c: 'var(--s1)'}],
+    labels: [{cost: REFDT[0], acc: REFDT[1], text: 'reference (all GPT)', dx: -10, dy: 20, anchor: 'end'}, {cost: best.cost, acc: best.acc, text: best.cfg + ' ' + pct(best.acc), dx: -10, dy: -10, anchor: 'end'}, {cost: D.dt.sel.cost, acc: D.dt.sel.acc, text: D.dt.sel.cfg, dx: 10, dy: 18}]});
+  legend(document.getElementById('legend-dt'), [{name: 'Ebocs frontier', c: 'var(--s1)', shape: 'circle'}, {name: 'SCOPE returned', c: 'var(--s2)', shape: 'square'}, {name: 'SCOPE other passing', c: 'var(--s2)', shape: 'square', hollow: true}, {name: 'LLMSelector', c: 'var(--s3)', shape: 'triangle'}, {name: 'Reference', c: 'var(--ref)', shape: 'diamond'}]);
+})();
+
+// ---- tables ----
+(function () {
+  const t = document.getElementById('table-di'); const rows = [];
+  const meta = {est: {cost: [1.12, 1.12, 0.98], min: [5.7, 5.7, 4.8], stop: ['neighbours exhausted', 'neighbours exhausted', 'neighbours exhausted']}, scope: {cost: [0.52, 1.81, 1.52], min: [20.4, 43.1, 37.7], stop: ['finished (100 iterations)', 'early stop', 'early stop']}, sel: {cost: [2.72, 2.77, 3.97], min: [11.1, 10.1, 11.2], stop: ['converged', 'converged', 'converged']}};
+  SYS.forEach(s => D.di[s.k].forEach((p, i) => rows.push(row([sw(s.c) + s.name, p.seed, `<span class="cfg">${p.cfg}</span>`, {v: pct(p.acc), n: 1}, {v: usd(p.cost), n: 1}, {v: (REFDI[0] / p.cost).toFixed(0) + '×', n: 1}, {v: '$' + meta[s.k].cost[i].toFixed(2), n: 1}, {v: meta[s.k].min[i].toFixed(0) + ' min', n: 1}, meta[s.k].stop[i]]))));
+  rows.push(row(['Reference', '', '<span class="cfg">GGG</span>', {v: pct(REFDI[1]), n: 1}, {v: usd(REFDI[0]), n: 1}, {v: '1×', n: 1}, {v: '$0.67', n: 1}, '', 'all GPT 6.1 Sol'], 'ref'));
+  t.innerHTML = head(['System', 'Seed', 'Configuration', {t: 'Accuracy', n: 1}, {t: 'Per query', n: 1}, {t: 'Cheaper than reference', n: 1}, {t: 'Search cost', n: 1}, {t: 'Time', n: 1}, 'Stopped by']) + '<tbody>' + rows.join('') + '</tbody>';
+})();
+(function () {
+  const rows = [
+    ['QQQ', 6, '67.3–70.5%', '3.2 pts / 5 queries'], ['QQH', 6, '75.0–78.8%', '3.8 pts / 6 queries'], ['QHH', 5, '75.6–78.2%', '2.6 pts / 4 queries'], ['QQD', 4, '76.3–76.9%', '0.6 pts / 1 query'], ['QQG', 4, '73.7–78.8%', '5.1 pts / 8 queries'], ['HQH', 3, '75.6–77.6%', '1.9 pts / 3 queries']];
+  document.getElementById('table-noise').innerHTML = head(['Configuration', {t: 'Times measured', n: 1}, {t: 'Accuracy range', n: 1}, {t: 'Spread', n: 1}]) + '<tbody>' + rows.map(r => row([`<span class="cfg">${r[0]}</span>`, {v: r[1], n: 1}, {v: r[2], n: 1}, {v: r[3], n: 1}])).join('') + '</tbody>';
+})();
+(function () {
+  const f = D.dt.estfront, cheapest = f.find(p => p.acc >= 0.99 * REFDT[1]), best = f[f.length - 1];
+  const m = {est: ['$3.08', '98 min', 'neighbours exhausted'], scope: ['$5.00', '94 min (final attempt)', 'budget spent'], sel: ['$3.62', '25 min', 'converged'], ref: ['$0.45', '', 'all GPT 6.1 Sol']};
+  const line = (sysCell, choice, p, k, cls) => row([sysCell, choice, `<span class="cfg">${p.cfg}</span>`, {v: pct(p.acc), n: 1}, {v: usd(p.cost), n: 1}, {v: (REFDT[0] / p.cost).toFixed(1) + '×', n: 1}, {v: m[k][0], n: 1}, {v: m[k][1], n: 1}, m[k][2]], cls);
+  const rows = [
+    line(sw('var(--s1)') + 'Ebocs', 'highest accuracy on frontier', best, 'est'),
+    line(sw('var(--s1)') + 'Ebocs', 'cheapest above threshold', cheapest, 'est'),
+    line(sw('var(--s2)') + 'SCOPE', 'returned', D.dt.scope_final, 'scope'),
+    line(sw('var(--s3)') + 'LLMSelector', 'returned (no diagnoser)', D.dt.sel, 'sel'),
+    line('Reference', 'all GPT 6.1 Sol', {cfg: 'GGGGG', acc: REFDT[1], cost: REFDT[0]}, 'ref', 'ref')];
+  document.getElementById('table-dt').innerHTML = head(['System', 'Choice', 'Configuration', {t: 'Accuracy', n: 1}, {t: 'Per query', n: 1}, {t: 'Cheaper than reference', n: 1}, {t: 'Search cost', n: 1}, {t: 'Time', n: 1}, 'Stopped by']) + '<tbody>' + rows.join('') + '</tbody>';
+})();
+
+(function () {
+  const rows = [
+    ['Imputation', 'Ebocs', '$1.12 · $1.12 · $0.98', '4.8–5.7 min', '268 · 275 · 234'],
+    ['Imputation', 'SCOPE', '$0.52 · $1.81 · $1.52', '20–43 min', '124 · 432 · 363'],
+    ['Imputation', 'LLMSelector', '$2.72 · $2.77 · $3.97', '10–11 min', '747 · 701 · 2,197'],
+    ['Transformation', 'Ebocs', '$3.08', '98 min', '798 (cheapest above threshold)'],
+    ['Transformation', 'SCOPE', '$5.00', '94 min (final attempt)', '1,292'],
+    ['Transformation', 'LLMSelector', '$3.62', '25 min', '1,966']];
+  document.getElementById('table-cost').innerHTML = head(['Pipeline', 'System', {t: 'Search cost (seeds 42 · 43 · 44)', n: 1}, {t: 'Time', n: 1}, {t: 'Queries to break even', n: 1}]) + '<tbody>' + rows.map(r => row([r[0], r[1], {v: r[2], n: 1}, {v: r[3], n: 1}, {v: r[4], n: 1}])).join('') + '</tbody>';
+})();
+
+// ---- editable tables: click a cell to type; edits are kept in this browser only ----
+(function () {
+  const KEY = 'optimizer-results-edits-v1';
+  let saved = {};
+  try { saved = JSON.parse(localStorage.getItem(KEY) || '{}'); } catch (e) { saved = {}; }
+  const cells = [];
+  document.querySelectorAll('table').forEach(t => t.querySelectorAll('tbody td').forEach((td, i) => {
+    const id = t.id + ':' + i; td.dataset.id = id; td.dataset.orig = td.innerHTML;
+    td.contentEditable = 'true'; td.spellcheck = false;
+    if (saved[id] !== undefined) { td.innerHTML = saved[id]; td.classList.add('edited'); }
+    td.addEventListener('input', () => { td.classList.add('edited'); saved[id] = td.innerHTML; try { localStorage.setItem(KEY, JSON.stringify(saved)); } catch (e) {} });
+    td.addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); td.blur(); } });
+    cells.push(td);
+  }));
+  document.getElementById('reset-edits').addEventListener('click', () => {
+    cells.forEach(td => { td.innerHTML = td.dataset.orig; td.classList.remove('edited'); });
+    saved = {}; try { localStorage.removeItem(KEY); } catch (e) {}
+  });
+})();
+</script>

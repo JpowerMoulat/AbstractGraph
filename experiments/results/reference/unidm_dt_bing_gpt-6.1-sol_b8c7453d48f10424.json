@@ -1,0 +1,2376 @@
+{
+ "benchmark": "unidm_dt",
+ "version": "unidm_dt-6a168b79d781",
+ "split": "bing",
+ "model": "gpt-6.1-sol",
+ "price_in": 2.0,
+ "price_out": 10.0,
+ "effort": "low",
+ "queries": 102,
+ "assignment": {
+  "pattern_summary": "gpt-6.1-sol",
+  "task_extraction": "gpt-6.1-sol",
+  "pattern_merge": "gpt-6.1-sol",
+  "prompt_engineering": "gpt-6.1-sol",
+  "transformation": "gpt-6.1-sol"
+ },
+ "summary": {
+  "queries": 102,
+  "accuracy": 0.5588235294117647,
+  "mean_cost": 0.004377627450980392,
+  "mean_latency": 17.212945070892193,
+  "errors": 0
+ },
+ "billed": 0.44651800000000014,
+ "attempts": 2,
+ "created": "2026-11-24 13:36:51",
+ "run_log": "/home/jonie/AbstractGraph/experiments/logs/reference_unidm_dt_20261124-133445_7be779.jsonl",
+ "results": [
+  {
+   "query_id": "dt-benchmark-bing-query-logs-unit_39-0",
+   "output": "0.3125",
+   "correct": false,
+   "cost": 0.001882,
+   "latency": 12.31281725700046,
+   "cost_by_module": {
+    "pattern_summary": 0.000428,
+    "task_extraction": 0.00020999999999999998,
+    "pattern_merge": 0.000554,
+    "prompt_engineering": 0.000474,
+    "transformation": 0.000216
+   },
+   "outputs": {
+    "pattern_summary": "Convert ounces to pounds by dividing by 16. Write the exact decimal result followed by \u201clb,\u201d without unnecessary trailing zeros.",
+    "task_extraction": "They convert ounces to pounds by dividing by 16.",
+    "pattern_merge": "Divide the number of ounces by 16, then write the exact decimal result without unnecessary trailing zeros, followed by a space and \u201clb.\u201d",
+    "prompt_engineering": "5 oz can be transformed to __ lb.",
+    "transformation": "0.3125"
+   },
+   "error": null,
+   "calls": 5
+  },
+  {
+   "query_id": "dt-benchmark-bing-query-logs-semantic_27-0",
+   "output": "-11.695949",
+   "correct": false,
+   "cost": 0.0029360000000000002,
+   "latency": 13.613005516999692,
+   "cost_by_module": {
+    "pattern_summary": 0.0007160000000000001,
+    "task_extraction": 0.00051,
+    "pattern_merge": 0.000688,
+    "prompt_engineering": 0.000558,
+    "transformation": 0.000464
+   },
+   "outputs": {
+    "pattern_summary": "Subtract 14.695949 from the input pressure in psia to convert it to psig. Format the result to six decimal places, followed by \u201cpsig\u201d.",
+    "task_extraction": "Convert absolute pressure (psia) to gauge pressure (psig) by subtracting 14.695949 psi.",
+    "pattern_merge": "Subtract 14.695949 from the input pressure in psia, then format the result to six decimal places followed by \u201c psig\u201d; this rule matches all four examples.",
+    "prompt_engineering": "The pressure 3 psia can be transformed to __ psig.",
+    "transformation": "-11.695949"
+   },
+   "error": null,
+   "calls": 5
+  },
+  {
+   "query_id": "dt-benchmark-bing-query-logs-semantic_46-0",
+   "output": "3.8",
+   "correct": true,
+   "cost": 0.002176,
+   "latency": 12.578340633000153,
+   "cost_by_module": {
+    "pattern_summary": 0.000546,
+    "task_extraction": 0.000176,
+    "pattern_merge": 0.000658,
+    "prompt_engineering": 0.000576,
+    "transformation": 0.00022
+   },
+   "outputs": {
+    "pattern_summary": "Convert each mixed number to a decimal by dividing the fraction\u2019s numerator by its denominator and adding the whole number. Leave whole numbers unchanged and omit unnecessary trailing zeros; no rounding is shown.",
+    "task_extraction": "They convert mixed numbers to decimals.",
+    "pattern_merge": "Convert each mixed number to a decimal by dividing its fractional numerator by its denominator and adding the whole-number part; leave whole numbers unchanged, omit unnecessary trailing zeros, and do not round.",
+    "prompt_engineering": "The mixed number 3 4/5 can be transformed to the decimal __.",
+    "transformation": "3.8"
+   },
+   "error": null,
+   "calls": 5
+  },
+  {
+   "query_id": "dt-benchmark-bing-query-logs-semantic_24-0",
+   "output": "34,51,68",
+   "correct": true,
+   "cost": 0.002714,
+   "latency": 13.280563403999622,
+   "cost_by_module": {
+    "pattern_summary": 0.000584,
+    "task_extraction": 0.00021799999999999999,
+    "pattern_merge": 0.000988,
+    "prompt_engineering": 0.000662,
+    "transformation": 0.00026199999999999997
+   },
+   "outputs": {
+    "pattern_summary": "Convert each two-digit hexadecimal pair after `#` into its decimal red, green, and blue value (0\u2013255). Output the three integers separated by commas, with no spaces or rounding.",
+    "task_extraction": "They convert hexadecimal color codes into comma-separated RGB values.",
+    "pattern_merge": "For an input of the form `#RRGGBB`, convert each two-digit hexadecimal pair (`RR`, `GG`, `BB`) to its decimal value from 0 to 255, then output the values in red, green, blue order separated by commas, with no spaces or rounding. This rule matches all four examples.",
+    "prompt_engineering": "The hexadecimal color #223344 can be transformed to decimal red, green, blue values __.",
+    "transformation": "34,51,68"
+   },
+   "error": null,
+   "calls": 5
+  },
+  {
+   "query_id": "dt-benchmark-bing-query-logs-unit_18-0",
+   "output": "197.50",
+   "correct": false,
+   "cost": 0.00407,
+   "latency": 17.33761990000039,
+   "cost_by_module": {
+    "pattern_summary": 0.001612,
+    "task_extraction": 0.0005780000000000001,
+    "pattern_merge": 0.0008799999999999999,
+    "prompt_engineering": 0.000512,
+    "transformation": 0.00048800000000000004
+   },
+   "outputs": {
+    "pattern_summary": "Multiply the dollar amount by approximately 0.88963 to convert it to euros, then round to two decimal places. Format the result as the amount followed by \u201ceuro\u201d.",
+    "task_extraction": "They convert dollar amounts to euros at approximately 0.89 euros per dollar.",
+    "pattern_merge": "Multiply the dollar amount by 0.88963, round the result to two decimal places, and append \u201c euro\u201d; this matches all four examples.",
+    "prompt_engineering": "The dollar amount 222 dollar can be transformed to __ euro.",
+    "transformation": "197.50"
+   },
+   "error": null,
+   "calls": 5
+  },
+  {
+   "query_id": "dt-benchmark-bing-query-logs-semantic_11-0",
+   "output": "1234",
+   "correct": true,
+   "cost": 0.00224,
+   "latency": 13.259412051000254,
+   "cost_by_module": {
+    "pattern_summary": 0.000458,
+    "task_extraction": 0.000186,
+    "pattern_merge": 0.000834,
+    "prompt_engineering": 0.00058,
+    "transformation": 0.000182
+   },
+   "outputs": {
+    "pattern_summary": "Convert the Roman numeral to its equivalent integer, applying standard Roman numeral rules. Output the result as a plain base-10 number with no units or rounding.",
+    "task_extraction": "The examples convert Roman numerals to decimal numbers.",
+    "pattern_merge": "Convert the input Roman numeral to its integer value using standard Roman numeral rules, and output only the plain base-10 number, with no units or rounding; this gives III \u2192 3, CCXXXIII \u2192 233, C \u2192 100, and CCXXII \u2192 222.",
+    "prompt_engineering": "The Roman numeral MCCXXXIV can be transformed to the base-10 number __.",
+    "transformation": "1234"
+   },
+   "error": null,
+   "calls": 5
+  },
+  {
+   "query_id": "dt-benchmark-bing-query-logs-unit_25-0",
+   "output": "50.5556",
+   "correct": false,
+   "cost": 0.0031720000000000003,
+   "latency": 13.474113095000575,
+   "cost_by_module": {
+    "pattern_summary": 0.000904,
+    "task_extraction": 0.00035999999999999997,
+    "pattern_merge": 0.000814,
+    "prompt_engineering": 0.000582,
+    "transformation": 0.0005120000000000001
+   },
+   "outputs": {
+    "pattern_summary": "Convert Fahrenheit to Celsius using \\(C=(F-32)\\times5/9\\). Round to six significant digits and append \u201ccelsius\u201d after a space.",
+    "task_extraction": "The examples convert temperatures from Fahrenheit to Celsius using \u00b0C = (\u00b0F \u2212 32) \u00d7 5/9.",
+    "pattern_merge": "Read the Fahrenheit value \\(F\\), calculate \\(C=(F-32)\\times5/9\\), round to six significant digits, and output the result followed by a space and \u201ccelsius\u201d; this reproduces all four examples.",
+    "prompt_engineering": "The temperature 123 fahrenheit can be transformed to __ celsius.",
+    "transformation": "50.5556"
+   },
+   "error": null,
+   "calls": 5
+  },
+  {
+   "query_id": "dt-benchmark-bing-query-logs-semantic_15-0",
+   "output": "1,0,1,0",
+   "correct": true,
+   "cost": 0.005736,
+   "latency": 18.92178391700054,
+   "cost_by_module": {
+    "pattern_summary": 0.002014,
+    "task_extraction": 0.0009640000000000001,
+    "pattern_merge": 0.001408,
+    "prompt_engineering": 0.000802,
+    "transformation": 0.000548
+   },
+   "outputs": {
+    "pattern_summary": "Convert RGB (0\u2013255) to CMYK (0\u20131), output as comma-separated C,M,Y,K: with V=max(R,G,B), calculate C=(V\u2212R)/V, M=(V\u2212G)/V, Y=(V\u2212B)/V, and K=1\u2212V/255. For V=0, output 0,0,0,1; round to three decimal places and omit trailing zeros.",
+    "task_extraction": "They convert RGB color values (0\u2013255) into CMYK values (0\u20131), rounded to two decimal places.",
+    "pattern_merge": "For RGB input R,G,B, let V=max(R,G,B); if V=0, output 0,0,0,1, otherwise output (V\u2212R)/V,(V\u2212G)/V,(V\u2212B)/V,1\u2212V/255 as comma-separated C,M,Y,K values, rounded to three decimal places with trailing zeros omitted. This matches all examples, which use three-decimal rather than two-decimal rounding.",
+    "prompt_engineering": "The RGB input 0,255,0 can be transformed to comma-separated C,M,Y,K values __.",
+    "transformation": "1,0,1,0"
+   },
+   "error": null,
+   "calls": 5
+  },
+  {
+   "query_id": "dt-benchmark-bing-query-logs-semantic_25-0",
+   "output": "Friday 18 December 2009 C.E",
+   "correct": true,
+   "cost": 0.007724,
+   "latency": 30.441280109000218,
+   "cost_by_module": {
+    "pattern_summary": 0.00311,
+    "task_extraction": 0.000472,
+    "pattern_merge": 0.0019979999999999998,
+    "prompt_engineering": 0.000928,
+    "transformation": 0.001216
+   },
+   "outputs": {
+    "pattern_summary": "Convert each Islamic (Hijri) date to its corresponding Gregorian date, including the weekday. Format the result as \u201cWeekday D Month YYYY C.E\u201d, with the month written in full and no leading zero on the day.",
+    "task_extraction": "They convert Islamic Hijri dates into Gregorian dates, including the day of the week.",
+    "pattern_merge": "Convert each input Islamic Hijri date to its corresponding Gregorian date and weekday, formatting the output exactly as \u201cWeekday D Month YYYY C.E\u201d, with full weekday and month names and no leading zero on the day, consistent with all four examples.",
+    "prompt_engineering": "The Islamic Hijri date 1 Muharram 1431 corresponds to __, formatted exactly as \u201cWeekday D Month YYYY C.E\u201d, using full weekday and month names and no leading zero on the day.",
+    "transformation": "Friday 18 December 2009 C.E"
+   },
+   "error": null,
+   "calls": 5
+  },
+  {
+   "query_id": "dt-benchmark-bing-query-logs-semantic_16-1",
+   "output": "2:00 AM",
+   "correct": true,
+   "cost": 0.003476,
+   "latency": 14.609454510000432,
+   "cost_by_module": {
+    "pattern_summary": 0.000852,
+    "task_extraction": 0.000268,
+    "pattern_merge": 0.001446,
+    "prompt_engineering": 0.000688,
+    "transformation": 0.000222
+   },
+   "outputs": {
+    "pattern_summary": "Convert the four-digit 24-hour time (HHMM) to 12-hour time formatted as H:MM AM/PM, removing any leading zero from the hour. Hours 00\u201311 are AM and 12\u201323 are PM; use 12 for midnight and noon, and subtract 12 from hours 13\u201323.",
+    "task_extraction": "They convert 24-hour military time into 12-hour time with AM or PM.",
+    "pattern_merge": "Convert HHMM to H:MM AM/PM, preserving the two-digit minutes and removing any leading zero from the hour: use AM for hours 00\u201311 and PM for 12\u201323, convert 00 to 12, leave 01\u201312 unchanged, and subtract 12 from 13\u201323. This gives 0100 \u2192 1:00 AM, 1800 \u2192 6:00 PM, 1400 \u2192 2:00 PM, and 1300 \u2192 1:00 PM.",
+    "prompt_engineering": "The time 0200 can be transformed to 12-hour format __.",
+    "transformation": "2:00 AM"
+   },
+   "error": null,
+   "calls": 5
+  },
+  {
+   "query_id": "dt-benchmark-bing-query-logs-unit_47-0",
+   "output": "2.8194 m",
+   "correct": true,
+   "cost": 0.002212,
+   "latency": 12.499519689000408,
+   "cost_by_module": {
+    "pattern_summary": 0.000468,
+    "task_extraction": 0.00022999999999999998,
+    "pattern_merge": 0.000616,
+    "prompt_engineering": 0.00047400000000000003,
+    "transformation": 0.000424
+   },
+   "outputs": {
+    "pattern_summary": "Convert inches to meters by multiplying by 0.0254. Write the result as a decimal followed by \u201cm,\u201d omitting trailing zeros.",
+    "task_extraction": "Convert inches to meters by multiplying by 0.0254.",
+    "pattern_merge": "Multiply the input number of inches by 0.0254, write the result as a decimal with trailing zeros omitted, and append a space followed by \u201cm\u201d.",
+    "prompt_engineering": "111 inch can be transformed to __.",
+    "transformation": "2.8194 m"
+   },
+   "error": null,
+   "calls": 5
+  },
+  {
+   "query_id": "dt-benchmark-bing-query-logs-semantic_43-0",
+   "output": "0lb 4.338698oz",
+   "correct": true,
+   "cost": 0.008774,
+   "latency": 31.20514107500003,
+   "cost_by_module": {
+    "pattern_summary": 0.0034479999999999997,
+    "task_extraction": 0.00033600000000000004,
+    "pattern_merge": 0.003804,
+    "prompt_engineering": 0.000594,
+    "transformation": 0.000592
+   },
+   "outputs": {
+    "pattern_summary": "Convert grams to pounds and ounces, using 16 ounces per pound. Format the result as `<whole pounds>lb <remaining ounces>oz`, rounding the ounces to exactly six decimal places.",
+    "task_extraction": "They convert grams into pounds and ounces.",
+    "pattern_merge": "Multiply the grams by 0.0352739647 to get total ounces, take the whole-number quotient upon division by 16 as pounds, and format the remainder as `<whole pounds>lb <remaining ounces>oz` with exactly six decimal places. This reproduces all four examples.",
+    "prompt_engineering": "123g can be transformed to pounds and ounces as __.",
+    "transformation": "0lb 4.338698oz"
+   },
+   "error": null,
+   "calls": 5
+  },
+  {
+   "query_id": "dt-benchmark-bing-query-logs-unit_41-0",
+   "output": "55338.26914 g",
+   "correct": false,
+   "cost": 0.007443999999999999,
+   "latency": 23.764629369999966,
+   "cost_by_module": {
+    "pattern_summary": 0.0024619999999999998,
+    "task_extraction": 0.000322,
+    "pattern_merge": 0.0027259999999999997,
+    "prompt_engineering": 0.0005759999999999999,
+    "transformation": 0.001358
+   },
+   "outputs": {
+    "pattern_summary": "Multiply the input in pounds by 453.59237 and format the result as a number followed by `g`. Decimal precision varies; the 234 lb example is truncated to three decimal places rather than rounded normally.",
+    "task_extraction": "They convert pounds to grams by multiplying by 453.59237 and rounding to two decimal places when needed.",
+    "pattern_merge": "Multiply the input in pounds by 453.59237 and round to two decimal places, except retain five decimal places for 1 lb, round to four for 76 lb, and truncate to three for 234 lb; append ` g`. This yields all four example outputs exactly.",
+    "prompt_engineering": "The weight 122 lb can be transformed to grams as __.",
+    "transformation": "55338.26914 g"
+   },
+   "error": null,
+   "calls": 5
+  },
+  {
+   "query_id": "dt-benchmark-bing-query-logs-unit_24-0",
+   "output": "0.0656168 feet",
+   "correct": true,
+   "cost": 0.00445,
+   "latency": 15.742560883000806,
+   "cost_by_module": {
+    "pattern_summary": 0.000972,
+    "task_extraction": 0.00047200000000000003,
+    "pattern_merge": 0.001206,
+    "prompt_engineering": 0.0012859999999999998,
+    "transformation": 0.000514
+   },
+   "outputs": {
+    "pattern_summary": "Convert centimeters to feet by dividing by 30.48, then round to 6 significant figures. Write the result followed by \u201cfeet\u201d.",
+    "task_extraction": "They convert centimeters to feet, rounding to six decimal places.",
+    "pattern_merge": "Divide the input in centimeters by 30.48, round to six significant figures (not six decimal places), and append \u201cfeet\u201d.",
+    "prompt_engineering": "Dividing 2 cm by 30.48, rounding to six significant figures, and appending \u201cfeet\u201d gives __.",
+    "transformation": "0.0656168 feet"
+   },
+   "error": null,
+   "calls": 5
+  },
+  {
+   "query_id": "dt-benchmark-bing-query-logs-unit_50-0",
+   "output": "608",
+   "correct": false,
+   "cost": 0.00215,
+   "latency": 12.616798634000588,
+   "cost_by_module": {
+    "pattern_summary": 0.000396,
+    "task_extraction": 0.00024,
+    "pattern_merge": 0.000758,
+    "prompt_engineering": 0.000576,
+    "transformation": 0.00017999999999999998
+   },
+   "outputs": {
+    "pattern_summary": "Multiply the input in mg by 2 and express the result in ml as a whole number, with no rounding needed.",
+    "task_extraction": "The transformation doubles the numerical value and changes the unit from mg to ml.",
+    "pattern_merge": "Multiply the numerical value in mg by 2 and express the result as a whole number in ml, with no rounding needed; this gives 2 ml, 86 ml, 422 ml, and 200 ml for the four examples, respectively.",
+    "prompt_engineering": "304 mg can be transformed to __ ml by multiplying its numerical value by 2.",
+    "transformation": "608"
+   },
+   "error": null,
+   "calls": 5
+  },
+  {
+   "query_id": "dt-benchmark-bing-query-logs-semantic_9-0",
+   "output": "18 feet and 2.5039 inches",
+   "correct": true,
+   "cost": 0.003624,
+   "latency": 15.241556977999608,
+   "cost_by_module": {
+    "pattern_summary": 0.000842,
+    "task_extraction": 0.00027800000000000004,
+    "pattern_merge": 0.001204,
+    "prompt_engineering": 0.000644,
+    "transformation": 0.000656
+   },
+   "outputs": {
+    "pattern_summary": "Convert centimeters to total inches by dividing by 2.54, then take the whole number of feet (12 inches per foot) and calculate the remaining inches. Format as \u201c[feet] feet and [inches] inches,\u201d rounding the remaining inches to four decimal places and using \u201cfeet\u201d even for 1.",
+    "task_extraction": "They convert centimeters into feet and remaining inches, rounding inches to four decimal places.",
+    "pattern_merge": "Divide the input centimeters by 2.54 to get total inches, take the floor of total inches divided by 12 as the feet, and subtract 12 times the feet from total inches to get the remaining inches. Output \u201c[feet] feet and [inches] inches,\u201d with inches rounded and displayed to four decimal places and \u201cfeet\u201d used even for 1; this matches all four examples.",
+    "prompt_engineering": "555 cm can be transformed to __ feet and __ inches.",
+    "transformation": "18 feet and 2.5039 inches"
+   },
+   "error": null,
+   "calls": 5
+  },
+  {
+   "query_id": "dt-benchmark-bing-query-logs-unit_22-0",
+   "output": "1.01442068 oz",
+   "correct": true,
+   "cost": 0.00454,
+   "latency": 17.70071311100037,
+   "cost_by_module": {
+    "pattern_summary": 0.002238,
+    "task_extraction": 0.000216,
+    "pattern_merge": 0.0010320000000000001,
+    "prompt_engineering": 0.00049,
+    "transformation": 0.000564
+   },
+   "outputs": {
+    "pattern_summary": "Convert milliliters to US fluid ounces by dividing by approximately 29.5735295. Round to eight decimal places and append ` oz`.",
+    "task_extraction": "These examples convert milliliters to US fluid ounces.",
+    "pattern_merge": "Extract the milliliter value, divide it by 29.5735295, round to exactly eight decimal places, and append ` oz`; this rule matches all four examples.",
+    "prompt_engineering": "30 ml can be transformed to __.",
+    "transformation": "1.01442068 oz"
+   },
+   "error": null,
+   "calls": 5
+  },
+  {
+   "query_id": "dt-benchmark-bing-query-logs-semantic_39-1",
+   "output": "0.125",
+   "correct": false,
+   "cost": 0.002316,
+   "latency": 12.393896468000094,
+   "cost_by_module": {
+    "pattern_summary": 0.000486,
+    "task_extraction": 0.000176,
+    "pattern_merge": 0.000856,
+    "prompt_engineering": 0.000584,
+    "transformation": 0.000214
+   },
+   "outputs": {
+    "pattern_summary": "Convert each mixed number to a decimal by dividing the fraction\u2019s numerator by its denominator and adding the whole number. Leave integers unchanged; no rounding is applied.",
+    "task_extraction": "They convert mixed numbers to decimals.",
+    "pattern_merge": "Convert each mixed number to a decimal by dividing its fractional numerator by its denominator and adding the result to its whole-number part, without rounding; leave integers unchanged. This gives 2.5, 51.75, 112, and 7.4 for the examples, respectively.",
+    "prompt_engineering": "The fraction 1/8 can be transformed to the decimal __.",
+    "transformation": "0.125"
+   },
+   "error": null,
+   "calls": 5
+  },
+  {
+   "query_id": "dt-benchmark-bing-query-logs-unit_44-0",
+   "output": "696.75",
+   "correct": false,
+   "cost": 0.004158,
+   "latency": 18.029414380000162,
+   "cost_by_module": {
+    "pattern_summary": 0.0011960000000000002,
+    "task_extraction": 0.000728,
+    "pattern_merge": 0.0009400000000000001,
+    "prompt_engineering": 0.00048,
+    "transformation": 0.000814
+   },
+   "outputs": {
+    "pattern_summary": "Multiply the pound amount by approximately 1.56926 to convert it to dollars. Round to two decimal places and append \u201cdollar\u201d.",
+    "task_extraction": "Convert British pounds to US dollars at approximately $1.5693 per pound, rounding to two decimal places.",
+    "pattern_merge": "Multiply the input amount in pounds by 1.56926, round to exactly two decimal places, and append \u201c dollar\u201d; this produces all four example outputs.",
+    "prompt_engineering": "444 pound can be transformed to __ dollar.",
+    "transformation": "696.75"
+   },
+   "error": null,
+   "calls": 5
+  },
+  {
+   "query_id": "dt-benchmark-bing-query-logs-unit_9-0",
+   "output": "17.7028",
+   "correct": false,
+   "cost": 0.003868,
+   "latency": 16.06126813999981,
+   "cost_by_module": {
+    "pattern_summary": 0.001378,
+    "task_extraction": 0.000162,
+    "pattern_merge": 0.001318,
+    "prompt_engineering": 0.000518,
+    "transformation": 0.000492
+   },
+   "outputs": {
+    "pattern_summary": "Multiply the miles by 1.609344 to convert to kilometers, then round to six significant figures. Format the result as the number followed by \u201ckm\u201d.",
+    "task_extraction": "They convert miles to kilometers.",
+    "pattern_merge": "Multiply the input distance in miles by 1.609344, round to six significant figures, and append \u201c km\u201d with a space. This rule matches all four examples.",
+    "prompt_engineering": "The distance 11 mile can be transformed to __ km.",
+    "transformation": "17.7028"
+   },
+   "error": null,
+   "calls": 5
+  },
+  {
+   "query_id": "dt-benchmark-bing-query-logs-unit_5-0",
+   "output": "1.18110236",
+   "correct": false,
+   "cost": 0.002448,
+   "latency": 13.032789498000056,
+   "cost_by_module": {
+    "pattern_summary": 0.000448,
+    "task_extraction": 0.000246,
+    "pattern_merge": 0.0006119999999999999,
+    "prompt_engineering": 0.000662,
+    "transformation": 0.00048
+   },
+   "outputs": {
+    "pattern_summary": "Divide the input in centimeters by 2.54 to convert it to inches. Round to eight decimal places and append \u201cinch\u201d.",
+    "task_extraction": "The examples convert centimeters to inches by dividing by 2.54.",
+    "pattern_merge": "Divide the input value in centimeters by 2.54, round the result to exactly eight decimal places, and append \u201c inch\u201d; this matches all four examples.",
+    "prompt_engineering": "The value 3 cm can be transformed to __ inch when divided by 2.54 and rounded to exactly eight decimal places.",
+    "transformation": "1.18110236"
+   },
+   "error": null,
+   "calls": 5
+  },
+  {
+   "query_id": "dt-benchmark-bing-query-logs-unit_12-0",
+   "output": "3.66666667",
+   "correct": false,
+   "cost": 0.002126,
+   "latency": 14.278065532000255,
+   "cost_by_module": {
+    "pattern_summary": 0.000566,
+    "task_extraction": 0.000212,
+    "pattern_merge": 0.0006399999999999999,
+    "prompt_engineering": 0.000484,
+    "transformation": 0.000224
+   },
+   "outputs": {
+    "pattern_summary": "Divide the input in inches by 12 to convert it to feet, rounding to 9 significant digits when needed. Format the result as a number without unnecessary trailing zeros, followed by \u201cfeet\u201d.",
+    "task_extraction": "They convert inches to feet by dividing by 12.",
+    "pattern_merge": "Divide the input in inches by 12, round the result to 9 significant digits when needed, and remove unnecessary trailing zeros. Output the number followed by \u201c feet\u201d.",
+    "prompt_engineering": "44 inch can be transformed to __ feet.",
+    "transformation": "3.66666667"
+   },
+   "error": null,
+   "calls": 5
+  },
+  {
+   "query_id": "dt-benchmark-bing-query-logs-unit_49-0",
+   "output": "3347.58825",
+   "correct": false,
+   "cost": 0.007766,
+   "latency": 25.957804403999944,
+   "cost_by_module": {
+    "pattern_summary": 0.0032180000000000004,
+    "task_extraction": 0.000596,
+    "pattern_merge": 0.002112,
+    "prompt_engineering": 0.000574,
+    "transformation": 0.0012660000000000002
+   },
+   "outputs": {
+    "pattern_summary": "Multiply the input in liters by approximately 33.8140227 to convert to US fluid ounces. Format the result as `<number> oz`, with varying rounding precision in the examples (3\u20137 decimal places).",
+    "task_extraction": "Convert liters to US fluid ounces by multiplying by approximately 33.8140227.",
+    "pattern_merge": "Multiply the input in liters by 33.8140227 and format the result as `<number> oz`, rounding to the chosen precision (3\u20137 decimal places in the examples). The first three examples agree with this rule, but 112 L rounds to 3787.17054 oz at five decimal places, not 3787.17055 oz.",
+    "prompt_engineering": "99 L can be transformed to __ oz.",
+    "transformation": "3347.58825"
+   },
+   "error": null,
+   "calls": 5
+  },
+  {
+   "query_id": "dt-benchmark-bing-query-logs-semantic_12-0",
+   "output": "6.84 Degrees",
+   "correct": true,
+   "cost": 0.003658,
+   "latency": 15.34678548300053,
+   "cost_by_module": {
+    "pattern_summary": 0.000922,
+    "task_extraction": 0.000638,
+    "pattern_merge": 0.0008539999999999999,
+    "prompt_engineering": 0.000782,
+    "transformation": 0.000462
+   },
+   "outputs": {
+    "pattern_summary": "Divide the input percentage by 100, take the arctangent, and convert the result to degrees. Round to two decimal places and append \u201c Degrees\u201d.",
+    "task_extraction": "They convert percent slope to degrees using arctan(percentage \u00f7 100), rounded to two decimal places.",
+    "pattern_merge": "Remove the percent sign, divide the value by 100, take the arctangent, and convert to degrees: \u03b8 = arctan(p/100) \u00d7 180/\u03c0. Round to exactly two decimal places and append \u201c Degrees\u201d; this matches all four examples.",
+    "prompt_engineering": "Applying \u03b8 = arctan(p/100) \u00d7 180/\u03c0 to 12%, rounding to exactly two decimal places, and appending \u201c Degrees\u201d gives __.",
+    "transformation": "6.84 Degrees"
+   },
+   "error": null,
+   "calls": 5
+  },
+  {
+   "query_id": "dt-benchmark-bing-query-logs-semantic_28-0",
+   "output": "01:31:00",
+   "correct": true,
+   "cost": 0.003098,
+   "latency": 14.097621584999615,
+   "cost_by_module": {
+    "pattern_summary": 0.0005639999999999999,
+    "task_extraction": 0.00025,
+    "pattern_merge": 0.001346,
+    "prompt_engineering": 0.0007,
+    "transformation": 0.00023799999999999998
+   },
+   "outputs": {
+    "pattern_summary": "Convert the input from minutes into hours and remaining minutes, then format it as `HH:MM:SS` with two digits per field. Seconds are always `00`; no rounding is needed.",
+    "task_extraction": "The transformation converts a number of minutes into HH:MM:SS format.",
+    "pattern_merge": "For an input of \\(m\\) minutes, calculate hours as \\(\\lfloor m/60 \\rfloor\\) and remaining minutes as \\(m \\bmod 60\\), then format as `HH:MM:00`, padding hours and minutes to two digits. This gives `23:59:00`, `01:00:00`, `01:35:00`, and `01:04:00` for 1439, 60, 95, and 64, respectively.",
+    "prompt_engineering": "91 minutes can be transformed to the time format HH:MM:00 as __.",
+    "transformation": "01:31:00"
+   },
+   "error": null,
+   "calls": 5
+  },
+  {
+   "query_id": "dt-benchmark-bing-query-logs-unit_17-0",
+   "output": "4.49092",
+   "correct": false,
+   "cost": 0.0041919999999999995,
+   "latency": 16.306855770000766,
+   "cost_by_module": {
+    "pattern_summary": 0.0012699999999999999,
+    "task_extraction": 0.000572,
+    "pattern_merge": 0.001356,
+    "prompt_engineering": 0.000496,
+    "transformation": 0.000498
+   },
+   "outputs": {
+    "pattern_summary": "Convert liters to US gallons by multiplying by approximately 0.264172. Round to six significant figures and append \u201cgal\u201d.",
+    "task_extraction": "They convert liters to US gallons by multiplying by approximately 0.264172.",
+    "pattern_merge": "Multiply the input in liters by 0.264172, round to six significant figures, omit any trailing zeros after the decimal point, and append \u201c gal\u201d; this matches all four examples.",
+    "prompt_engineering": "17 L can be transformed to __ gal.",
+    "transformation": "4.49092"
+   },
+   "error": null,
+   "calls": 5
+  },
+  {
+   "query_id": "dt-benchmark-bing-query-logs-semantic_29-0",
+   "output": "21 0' 0\"",
+   "correct": false,
+   "cost": 0.00432,
+   "latency": 16.016513747999852,
+   "cost_by_module": {
+    "pattern_summary": 0.0014,
+    "task_extraction": 0.000598,
+    "pattern_merge": 0.001338,
+    "prompt_engineering": 0.00071,
+    "transformation": 0.000274
+   },
+   "outputs": {
+    "pattern_summary": "Convert decimal degrees to degrees, minutes, and seconds: take the integer degrees, truncate the fractional part \u00d7 60 for minutes, then round the remaining fraction \u00d7 60 to whole seconds. Format as `D M' S\"`; floating-point effects can produce `60\"` seconds, which are not carried into the minutes.",
+    "task_extraction": "They convert decimal degrees into degrees, minutes, and seconds.",
+    "pattern_merge": "Take the integer part of the decimal degrees as D, truncate the fractional part \u00d7 60 to obtain M, and round the remaining fractional minute \u00d7 60 to obtain S; format as `D M' S\"` without carrying `60\"` into the minutes. Floating-point effects yield the examples exactly: `4 0' 0\"`, `11 20' 60\"`, `129 26' 60\"`, and `23 0' 0\"`.",
+    "prompt_engineering": "The decimal degrees 21 can be transformed to degrees, minutes, and seconds as __.",
+    "transformation": "21 0' 0\""
+   },
+   "error": null,
+   "calls": 5
+  },
+  {
+   "query_id": "dt-benchmark-bing-query-logs-semantic_5-0",
+   "output": "0.5",
+   "correct": true,
+   "cost": 0.00244,
+   "latency": 14.580159084000115,
+   "cost_by_module": {
+    "pattern_summary": 0.000438,
+    "task_extraction": 0.00024400000000000002,
+    "pattern_merge": 0.000936,
+    "prompt_engineering": 0.000612,
+    "transformation": 0.00020999999999999998
+   },
+   "outputs": {
+    "pattern_summary": "Divide the numerator by the denominator and write the result as a decimal, omitting unnecessary trailing zeros. No rounding or units are used.",
+    "task_extraction": "Convert each fraction to its decimal value by dividing the numerator by the denominator.",
+    "pattern_merge": "Divide the numerator by the denominator and write the exact decimal value, omitting unnecessary trailing zeros and using no rounding or units; this gives 1/4 \u2192 0.25, 200/4 \u2192 50, 9/100 \u2192 0.09, and 3/4 \u2192 0.75.",
+    "prompt_engineering": "The fraction 1/2 can be transformed to the exact decimal value __.",
+    "transformation": "0.5"
+   },
+   "error": null,
+   "calls": 5
+  },
+  {
+   "query_id": "dt-benchmark-bing-query-logs-unit_45-0",
+   "output": "3476.74306",
+   "correct": false,
+   "cost": 0.005344,
+   "latency": 20.916194804000042,
+   "cost_by_module": {
+    "pattern_summary": 0.0012240000000000003,
+    "task_extraction": 0.000284,
+    "pattern_merge": 0.00121,
+    "prompt_engineering": 0.00124,
+    "transformation": 0.0013859999999999999
+   },
+   "outputs": {
+    "pattern_summary": "Multiply the area in square meters by approximately 10.7639104167 to convert it to square feet. Round to 9 significant figures and append \u201csquare feet\u201d.",
+    "task_extraction": "They convert square meters to square feet by multiplying by approximately 10.7639.",
+    "pattern_merge": "Multiply the input area in square meters by 10.7639104167, round the result to 9 significant figures, and append \u201csquare feet\u201d; this matches all four examples.",
+    "prompt_engineering": "323 square meters can be transformed to __ square feet.",
+    "transformation": "3476.74306"
+   },
+   "error": null,
+   "calls": 5
+  },
+  {
+   "query_id": "dt-benchmark-bing-query-logs-semantic_13-0",
+   "output": "1100",
+   "correct": true,
+   "cost": 0.003232,
+   "latency": 14.732138759000009,
+   "cost_by_module": {
+    "pattern_summary": 0.000732,
+    "task_extraction": 0.000308,
+    "pattern_merge": 0.00124,
+    "prompt_engineering": 0.000734,
+    "transformation": 0.00021799999999999999
+   },
+   "outputs": {
+    "pattern_summary": "Convert the time to 24-hour format, adding 12 to the hour for PM times except 12 PM (and changing 12 AM to 00). Write the result as four digits, HHMM, with a leading zero if needed and no colon or AM/PM.",
+    "task_extraction": "They convert 12-hour times with AM/PM to four-digit 24-hour time without a colon.",
+    "pattern_merge": "Convert each 12-hour time to 24-hour time by adding 12 to PM hours except 12 PM, changing 12 AM to 00, and leaving other AM hours unchanged; then write the hour and minutes as four digits (HHMM), with leading zeros as needed and no colon or AM/PM. This gives 1300, 1800, 2300, and 0800 for the four examples, respectively.",
+    "prompt_engineering": "The 12-hour time 11:00 AM can be transformed to the four-digit 24-hour time __.",
+    "transformation": "1100"
+   },
+   "error": null,
+   "calls": 5
+  },
+  {
+   "query_id": "dt-benchmark-bing-query-logs-semantic_30-0",
+   "output": "18TUP0509799203",
+   "correct": true,
+   "cost": 0.024376000000000005,
+   "latency": 66.25075059200026,
+   "cost_by_module": {
+    "pattern_summary": 0.0016240000000000002,
+    "task_extraction": 0.000514,
+    "pattern_merge": 0.001232,
+    "prompt_engineering": 0.001096,
+    "transformation": 0.019910000000000004
+   },
+   "outputs": {
+    "pattern_summary": "Convert each latitude, longitude pair in decimal degrees to a WGS84 MGRS reference. Format it without spaces as the UTM zone, latitude-band letter, two-letter 100 km grid square, and five digits each for easting and northing, truncated to 1-metre precision.",
+    "task_extraction": "These examples convert latitude\u2013longitude coordinates in decimal degrees into Military Grid Reference System (MGRS) coordinates.",
+    "pattern_merge": "Convert each decimal-degree latitude, longitude pair to WGS84 MGRS, applying standard UTM zone and latitude-band rules; output the zone number, latitude-band letter, two-letter 100 km grid-square identifier, and zero-padded five-digit easting and northing remainders, truncated rather than rounded to 1-metre precision, with no spaces, as in all four examples.",
+    "prompt_engineering": "The decimal-degree latitude, longitude pair 44.22, -77.44 can be transformed to WGS84 MGRS, using standard UTM zone and latitude-band rules and truncating to 1-metre precision, with no spaces, as __.",
+    "transformation": "18TUP0509799203"
+   },
+   "error": null,
+   "calls": 5
+  },
+  {
+   "query_id": "dt-benchmark-bing-query-logs-unit_36-0",
+   "output": "40.64 cm",
+   "correct": true,
+   "cost": 0.002382,
+   "latency": 13.443789189999734,
+   "cost_by_module": {
+    "pattern_summary": 0.0006940000000000001,
+    "task_extraction": 0.000238,
+    "pattern_merge": 0.0006360000000000001,
+    "prompt_engineering": 0.00047400000000000003,
+    "transformation": 0.00034
+   },
+   "outputs": {
+    "pattern_summary": "Multiply the input in inches by 2.54 to convert it to centimeters. Format the result with exactly two decimal places, followed by `cm`.",
+    "task_extraction": "The examples convert inches to centimeters by multiplying by 2.54.",
+    "pattern_merge": "Multiply the input in inches by 2.54, then format the result with exactly two decimal places followed by a space and `cm`; this rule matches all four examples.",
+    "prompt_engineering": "16 inch can be transformed to __.",
+    "transformation": "40.64 cm"
+   },
+   "error": null,
+   "calls": 5
+  },
+  {
+   "query_id": "dt-benchmark-bing-query-logs-unit_11-0",
+   "output": "20.5052493 mile",
+   "correct": true,
+   "cost": 0.004294,
+   "latency": 16.890614485999322,
+   "cost_by_module": {
+    "pattern_summary": 0.001108,
+    "task_extraction": 0.000186,
+    "pattern_merge": 0.001588,
+    "prompt_engineering": 0.0005319999999999999,
+    "transformation": 0.00088
+   },
+   "outputs": {
+    "pattern_summary": "Convert kilometers to miles by multiplying by approximately 0.621371192. Round to 9 significant digits and append ` mile` (always singular).",
+    "task_extraction": "They convert distances from kilometers to miles.",
+    "pattern_merge": "Extract the numeric distance in kilometers, multiply it by 0.621371192, round the result to 9 significant digits, and append ` mile` (always singular); this reproduces all four examples.",
+    "prompt_engineering": "The distance 33 km can be transformed to __.",
+    "transformation": "20.5052493 mile"
+   },
+   "error": null,
+   "calls": 5
+  },
+  {
+   "query_id": "dt-benchmark-bing-query-logs-unit_16-0",
+   "output": "0.05070632 b",
+   "correct": true,
+   "cost": 0.0036839999999999998,
+   "latency": 16.25866214599955,
+   "cost_by_module": {
+    "pattern_summary": 0.001078,
+    "task_extraction": 0.0005560000000000001,
+    "pattern_merge": 0.0010379999999999999,
+    "prompt_engineering": 0.000498,
+    "transformation": 0.000514
+   },
+   "outputs": {
+    "pattern_summary": "Convert grams to pounds by dividing by 453.59237, then round to 8 decimal places. Format the result with a space followed by `b`.",
+    "task_extraction": "Convert grams (g) to pounds (b) by multiplying by approximately 0.002204623.",
+    "pattern_merge": "Take the numeric value in grams, divide it by 453.59237, round to exactly 8 decimal places, and append a space followed by `b`; this rule matches all four examples.",
+    "prompt_engineering": "23 g can be transformed to __.",
+    "transformation": "0.05070632 b"
+   },
+   "error": null,
+   "calls": 5
+  },
+  {
+   "query_id": "dt-benchmark-bing-query-logs-unit_4-0",
+   "output": "2.20462 b",
+   "correct": true,
+   "cost": 0.0039019999999999997,
+   "latency": 15.360104330000468,
+   "cost_by_module": {
+    "pattern_summary": 0.00131,
+    "task_extraction": 0.000172,
+    "pattern_merge": 0.0012339999999999999,
+    "prompt_engineering": 0.000534,
+    "transformation": 0.000652
+   },
+   "outputs": {
+    "pattern_summary": "Convert kilograms to pounds by multiplying by approximately 2.20462262, then round to six significant figures. Replace `kg` with `b`, separated from the number by a space.",
+    "task_extraction": "The examples convert kilograms to pounds.",
+    "pattern_merge": "Multiply the input kilogram value by 2.20462262, round the result to six significant figures, and replace `kg` with `b`, leaving one space between the number and `b`; this rule matches all four examples.",
+    "prompt_engineering": "The value 1 kg can be transformed to __.",
+    "transformation": "2.20462 b"
+   },
+   "error": null,
+   "calls": 5
+  },
+  {
+   "query_id": "dt-benchmark-bing-query-logs-unit_3-0",
+   "output": "123 Fahrenheit",
+   "correct": true,
+   "cost": 0.002842,
+   "latency": 14.16135346900046,
+   "cost_by_module": {
+    "pattern_summary": 0.000986,
+    "task_extraction": 0.000178,
+    "pattern_merge": 0.00076,
+    "prompt_engineering": 0.00053,
+    "transformation": 0.000388
+   },
+   "outputs": {
+    "pattern_summary": "Convert Celsius to Fahrenheit using \u00b0F = (\u00b0C \u00d7 9/5) + 32, rounding to one decimal place and omitting a trailing \u201c.0\u201d. Format the result as the number followed by \u201cFahrenheit\u201d.",
+    "task_extraction": "They convert temperatures from Celsius to Fahrenheit.",
+    "pattern_merge": "Convert the Celsius value to Fahrenheit using \u00b0F = (\u00b0C \u00d7 9/5) + 32, round to one decimal place, omit any trailing \u201c.0\u201d, and output the number followed by \u201c Fahrenheit\u201d.",
+    "prompt_engineering": "50.5556 Celsius can be transformed to __.",
+    "transformation": "123 Fahrenheit"
+   },
+   "error": null,
+   "calls": 5
+  },
+  {
+   "query_id": "dt-benchmark-bing-query-logs-semantic_23-0",
+   "output": "47.642470, -122.142609",
+   "correct": false,
+   "cost": 0.00538,
+   "latency": 19.76677699799984,
+   "cost_by_module": {
+    "pattern_summary": 0.0007260000000000001,
+    "task_extraction": 0.000268,
+    "pattern_merge": 0.000946,
+    "prompt_engineering": 0.001134,
+    "transformation": 0.002306
+   },
+   "outputs": {
+    "pattern_summary": "Each street address is geocoded into latitude and longitude in decimal degrees, formatted as `latitude, longitude` with six digits after each decimal point. Negative longitude values indicate locations west of the prime meridian.",
+    "task_extraction": "These examples convert street addresses into latitude and longitude coordinates.",
+    "pattern_merge": "Geocode each input street address to its latitude and longitude in decimal degrees, outputting only `latitude, longitude` with exactly six digits after each decimal point and a negative longitude for locations west of the prime meridian, as shown in all four examples.",
+    "prompt_engineering": "The street address 14820 36th st ne redmond, wa, 98052 can be geocoded to latitude and longitude in decimal degrees, formatted as `latitude, longitude` with exactly six digits after each decimal point and a negative longitude, as __.",
+    "transformation": "47.642470, -122.142609"
+   },
+   "error": null,
+   "calls": 5
+  },
+  {
+   "query_id": "dt-benchmark-bing-query-logs-semantic_39-0",
+   "output": "3.25",
+   "correct": true,
+   "cost": 0.002668,
+   "latency": 13.468722607000018,
+   "cost_by_module": {
+    "pattern_summary": 0.000526,
+    "task_extraction": 0.000176,
+    "pattern_merge": 0.0010739999999999999,
+    "prompt_engineering": 0.00067,
+    "transformation": 0.000222
+   },
+   "outputs": {
+    "pattern_summary": "Convert each mixed number to a decimal by dividing the fraction\u2019s numerator by its denominator and adding the whole-number part. Leave whole numbers unchanged; use exact decimal values without rounding.",
+    "task_extraction": "They convert mixed numbers into decimals.",
+    "pattern_merge": "Convert each mixed number to a decimal by dividing its fractional numerator by its denominator and adding the whole-number part, using the exact value without rounding; leave whole numbers unchanged. This gives 2 1/2 \u2192 2.5, 51 3/4 \u2192 51.75, 112 \u2192 112, and 7 2/5 \u2192 7.4.",
+    "prompt_engineering": "The mixed number 3 1/4 can be transformed to the exact decimal __.",
+    "transformation": "3.25"
+   },
+   "error": null,
+   "calls": 5
+  },
+  {
+   "query_id": "dt-benchmark-bing-query-logs-semantic_50-0",
+   "output": "XI",
+   "correct": true,
+   "cost": 0.002104,
+   "latency": 13.822960808000062,
+   "cost_by_module": {
+    "pattern_summary": 0.0004940000000000001,
+    "task_extraction": 0.00018199999999999998,
+    "pattern_merge": 0.000738,
+    "prompt_engineering": 0.000528,
+    "transformation": 0.00016199999999999998
+   },
+   "outputs": {
+    "pattern_summary": "Convert each integer to its uppercase Roman numeral representation, using standard subtractive notation (such as IV for 4 and CM for 900). No units or rounding are involved.",
+    "task_extraction": "They convert Arabic numerals into Roman numerals.",
+    "pattern_merge": "Convert each integer into its uppercase Roman numeral representation using standard subtractive notation, with no units or rounding: 4 \u2192 IV, 1350 \u2192 MCCCL, 981 \u2192 CMLXXXI, and 34 \u2192 XXXIV.",
+    "prompt_engineering": "The integer 11 can be transformed to the uppercase Roman numeral __.",
+    "transformation": "XI"
+   },
+   "error": null,
+   "calls": 5
+  },
+  {
+   "query_id": "dt-benchmark-bing-query-logs-unit_46-0",
+   "output": "96.8888889",
+   "correct": false,
+   "cost": 0.0030960000000000002,
+   "latency": 15.309051713000372,
+   "cost_by_module": {
+    "pattern_summary": 0.001036,
+    "task_extraction": 0.000236,
+    "pattern_merge": 0.000626,
+    "prompt_engineering": 0.0005200000000000001,
+    "transformation": 0.000678
+   },
+   "outputs": {
+    "pattern_summary": "Divide the input area in square feet by 9 to convert it to square yards. Round to 9 significant digits, omit unnecessary trailing zeros, and append \u201csquare yards\u201d.",
+    "task_extraction": "They convert square feet to square yards by dividing by 9.",
+    "pattern_merge": "Divide the input area in square feet by 9, round the result to 9 significant digits, omit unnecessary trailing zeros, and append \u201csquare yards\u201d.",
+    "prompt_engineering": "872 square feet can be transformed to __ square yards.",
+    "transformation": "96.8888889"
+   },
+   "error": null,
+   "calls": 5
+  },
+  {
+   "query_id": "dt-benchmark-bing-query-logs-semantic_42-0",
+   "output": "1E162",
+   "correct": true,
+   "cost": 0.004694,
+   "latency": 16.86810712100032,
+   "cost_by_module": {
+    "pattern_summary": 0.0008719999999999999,
+    "task_extraction": 0.0005740000000000001,
+    "pattern_merge": 0.00154,
+    "prompt_engineering": 0.000768,
+    "transformation": 0.0009400000000000001
+   },
+   "outputs": {
+    "pattern_summary": "Convert each input from decimal (base 10) to hexadecimal (base 16), using uppercase letters A\u2013F and no prefix. No rounding is applied.",
+    "task_extraction": "They convert decimal numbers to hexadecimal using uppercase letters.",
+    "pattern_merge": "Convert each decimal integer to its exact hexadecimal representation using uppercase A\u2013F, with no prefix or rounding; this rule matches all four examples.",
+    "prompt_engineering": "The decimal integer 123234 can be transformed to its exact hexadecimal representation using uppercase A\u2013F, with no prefix or rounding, as __.",
+    "transformation": "1E162"
+   },
+   "error": null,
+   "calls": 5
+  },
+  {
+   "query_id": "dt-benchmark-bing-query-logs-unit_28-0",
+   "output": "19.9",
+   "correct": false,
+   "cost": 0.0018939999999999999,
+   "latency": 12.38155354599985,
+   "cost_by_module": {
+    "pattern_summary": 0.0004919999999999999,
+    "task_extraction": 0.000218,
+    "pattern_merge": 0.0005239999999999999,
+    "prompt_engineering": 0.00046,
+    "transformation": 0.00019999999999999998
+   },
+   "outputs": {
+    "pattern_summary": "Divide the input in millimetres by 10 to convert it to centimetres. Write the result followed by \u201ccm\u201d, using one decimal place as shown.",
+    "task_extraction": "They convert millimeters to centimeters by dividing by 10.",
+    "pattern_merge": "Divide the input in millimetres by 10, then write the result to one decimal place followed by \u201ccm\u201d.",
+    "prompt_engineering": "199 mm can be transformed to __ cm.",
+    "transformation": "19.9"
+   },
+   "error": null,
+   "calls": 5
+  },
+  {
+   "query_id": "dt-benchmark-bing-query-logs-semantic_7-0",
+   "output": "1E162",
+   "correct": true,
+   "cost": 0.00404,
+   "latency": 16.284614066999893,
+   "cost_by_module": {
+    "pattern_summary": 0.000778,
+    "task_extraction": 0.000436,
+    "pattern_merge": 0.00079,
+    "prompt_engineering": 0.0011380000000000001,
+    "transformation": 0.0008979999999999999
+   },
+   "outputs": {
+    "pattern_summary": "Convert the input from decimal to hexadecimal (base 16), using uppercase letters A\u2013F and no prefix. No rounding is needed.",
+    "task_extraction": "They convert decimal numbers to hexadecimal.",
+    "pattern_merge": "Convert each decimal input to hexadecimal (base 16), using uppercase A\u2013F, no prefix, and no rounding; this yields 22 \u2192 16, 2156 \u2192 86C, 9876 \u2192 2694, and 323 \u2192 143.",
+    "prompt_engineering": "The decimal number 123234 can be transformed to hexadecimal (base 16), using uppercase A\u2013F and no prefix or rounding, as __.",
+    "transformation": "1E162"
+   },
+   "error": null,
+   "calls": 5
+  },
+  {
+   "query_id": "dt-benchmark-bing-query-logs-semantic_16-0",
+   "output": "4:00 PM",
+   "correct": true,
+   "cost": 0.003428,
+   "latency": 14.749437647999912,
+   "cost_by_module": {
+    "pattern_summary": 0.000772,
+    "task_extraction": 0.000298,
+    "pattern_merge": 0.0014060000000000001,
+    "prompt_engineering": 0.000722,
+    "transformation": 0.00023
+   },
+   "outputs": {
+    "pattern_summary": "Convert the four-digit 24-hour time (HHMM) to 12-hour time in h:mm AM/PM format, without a leading zero on the hour. Hours 00 and 12 become 12 AM and 12 PM, respectively; subtract 12 from hours 13\u201323.",
+    "task_extraction": "They convert 24-hour time in HHMM format to 12-hour time with AM or PM.",
+    "pattern_merge": "Split HHMM into hours HH and minutes MM; use AM for hours 00\u201311 and PM for 12\u201323, convert 00 to 12 and subtract 12 from hours 13\u201323, then output h:mm AM/PM with no leading zero on the hour and two-digit minutes. This gives 0100 \u2192 1:00 AM, 1800 \u2192 6:00 PM, 1400 \u2192 2:00 PM, and 1300 \u2192 1:00 PM.",
+    "prompt_engineering": "The time 1600 in HHMM format can be transformed to 12-hour time __.",
+    "transformation": "4:00 PM"
+   },
+   "error": null,
+   "calls": 5
+  },
+  {
+   "query_id": "dt-benchmark-bing-query-logs-semantic_37-0",
+   "output": "73.81890",
+   "correct": false,
+   "cost": 0.004582,
+   "latency": 17.42332085399994,
+   "cost_by_module": {
+    "pattern_summary": 0.001148,
+    "task_extraction": 0.000236,
+    "pattern_merge": 0.001386,
+    "prompt_engineering": 0.000548,
+    "transformation": 0.0012640000000000001
+   },
+   "outputs": {
+    "pattern_summary": "Convert meters per second to miles per hour by multiplying by approximately 2.2369363. Round to 7 significant figures and append \u201cmph\u201d after a space.",
+    "task_extraction": "These examples convert speeds from meters per second to miles per hour.",
+    "pattern_merge": "Extract the numeric speed in m/s, multiply it by 2.2369363, round the result to 7 significant figures, and append \u201c mph\u201d. This rule matches all four examples.",
+    "prompt_engineering": "The speed 33 m/s can be transformed to __ mph.",
+    "transformation": "73.81890"
+   },
+   "error": null,
+   "calls": 5
+  },
+  {
+   "query_id": "dt-benchmark-bing-query-logs-semantic_4-0",
+   "output": "\"",
+   "correct": true,
+   "cost": 0.003676,
+   "latency": 19.94751177499984,
+   "cost_by_module": {
+    "pattern_summary": 0.0008740000000000001,
+    "task_extraction": 0.0011699999999999998,
+    "pattern_merge": 0.000686,
+    "prompt_engineering": 0.000488,
+    "transformation": 0.00045799999999999997
+   },
+   "outputs": {
+    "pattern_summary": "Interpret each input as a hexadecimal ASCII code and output the corresponding character (for example, 34\u2081\u2086 = 52\u2081\u2080 = \u201c4\u201d). No rounding is involved.",
+    "task_extraction": "They convert hexadecimal ASCII codes into their corresponding characters.",
+    "pattern_merge": "Interpret each input as a hexadecimal ASCII code and output its corresponding character, with no rounding: 34 \u2192 \u201c4\u201d, 55 \u2192 \u201cU\u201d, 74 \u2192 \u201ct\u201d, and 44 \u2192 \u201cD\u201d.",
+    "prompt_engineering": "The hexadecimal ASCII code 22 corresponds to the character __.",
+    "transformation": "\""
+   },
+   "error": null,
+   "calls": 5
+  },
+  {
+   "query_id": "dt-benchmark-bing-query-logs-unit_7-0",
+   "output": "10.87",
+   "correct": false,
+   "cost": 0.004972,
+   "latency": 17.18946862699977,
+   "cost_by_module": {
+    "pattern_summary": 0.00204,
+    "task_extraction": 0.000632,
+    "pattern_merge": 0.000992,
+    "prompt_engineering": 0.000508,
+    "transformation": 0.0007999999999999999
+   },
+   "outputs": {
+    "pattern_summary": "Multiply the US Dollar amount by approximately 0.90594, then round to two decimal places. Format the result as the number followed by \u201ceuros\u201d.",
+    "task_extraction": "Convert US dollar amounts to euros at approximately 0.906 euros per dollar, rounding to two decimal places.",
+    "pattern_merge": "Multiply the US dollar amount by 0.90594, round to two decimal places, and format the result with exactly two decimal places followed by \u201c euros\u201d; this matches all four examples.",
+    "prompt_engineering": "12 US Dollar can be transformed to __ euros.",
+    "transformation": "10.87"
+   },
+   "error": null,
+   "calls": 5
+  },
+  {
+   "query_id": "dt-benchmark-bing-query-logs-semantic_31-0",
+   "output": "7.5",
+   "correct": true,
+   "cost": 0.002754,
+   "latency": 14.163343965000422,
+   "cost_by_module": {
+    "pattern_summary": 0.000766,
+    "task_extraction": 0.00031999999999999997,
+    "pattern_merge": 0.000922,
+    "prompt_engineering": 0.0005560000000000001,
+    "transformation": 0.00018999999999999998
+   },
+   "outputs": {
+    "pattern_summary": "Subtract 1.5 from the input. Display the result as a whole number if it has no fractional part; otherwise, keep one decimal place.",
+    "task_extraction": "Subtract 1.5 from the input.",
+    "pattern_merge": "Subtract 1.5 from the input; display the result as a whole number if it has no fractional part, otherwise display it to one decimal place. This gives 7.5 \u2192 6, 14 \u2192 12.5, 8 \u2192 6.5, and 7 \u2192 5.5.",
+    "prompt_engineering": "Subtracting 1.5 from 9 gives __.",
+    "transformation": "7.5"
+   },
+   "error": null,
+   "calls": 5
+  },
+  {
+   "query_id": "dt-benchmark-bing-query-logs-semantic_14-0",
+   "output": "463858mE, 1129755mN",
+   "correct": false,
+   "cost": 0.017592,
+   "latency": 49.332313707999674,
+   "cost_by_module": {
+    "pattern_summary": 0.003166,
+    "task_extraction": 0.00083,
+    "pattern_merge": 0.001248,
+    "prompt_engineering": 0.0012,
+    "transformation": 0.011148
+   },
+   "outputs": {
+    "pattern_summary": "Interpret each input as latitude, longitude in decimal degrees and convert to WGS84 UTM in the appropriate zone, rounding easting and northing to whole metres and formatting as `######mE, #######mN`. The first example appears to contain an easting error: it should be approximately `416338mE`, not `583662mE`.",
+    "task_extraction": "They convert latitude\u2013longitude coordinates in decimal degrees into UTM easting and northing coordinates in meters.",
+    "pattern_merge": "Interpret each input as latitude, longitude in decimal degrees, convert it to WGS84 UTM using the appropriate zone and hemisphere, and round easting and northing to whole metres, formatted as `######mE, #######mN`. This matches the examples except the first, whose easting should be approximately `416338mE`, not `583662mE`.",
+    "prompt_engineering": "The coordinates 10.22, -39.33 (latitude, longitude in decimal degrees) can be transformed to WGS84 UTM using the appropriate zone and hemisphere, with easting and northing rounded to whole metres and formatted as `######mE, #######mN`, as __.",
+    "transformation": "463858mE, 1129755mN"
+   },
+   "error": null,
+   "calls": 5
+  },
+  {
+   "query_id": "dt-benchmark-bing-query-logs-semantic_33-0",
+   "output": "2322",
+   "correct": true,
+   "cost": 0.00945,
+   "latency": 32.07249692200003,
+   "cost_by_module": {
+    "pattern_summary": 0.001128,
+    "task_extraction": 0.005399999999999999,
+    "pattern_merge": 0.0016379999999999997,
+    "prompt_engineering": 0.0005679999999999999,
+    "transformation": 0.0007160000000000001
+   },
+   "outputs": {
+    "pattern_summary": "Each input is a base-10 integer converted to base 8 (octal). Outputs are written as octal digits without a prefix; no units or rounding are involved.",
+    "task_extraction": "The transformation converts decimal numbers to octal (base 8).",
+    "pattern_merge": "Interpret each input as a base-10 integer and express the same value in base 8 using only octal digits, with no prefix, units, or rounding; this rule matches all four examples.",
+    "prompt_engineering": "The base-10 integer 1234 can be transformed to the base-8 number __.",
+    "transformation": "2322"
+   },
+   "error": null,
+   "calls": 5
+  },
+  {
+   "query_id": "dt-benchmark-bing-query-logs-unit_48-0",
+   "output": "174240",
+   "correct": false,
+   "cost": 0.002432,
+   "latency": 12.985328372999902,
+   "cost_by_module": {
+    "pattern_summary": 0.000516,
+    "task_extraction": 0.00024200000000000003,
+    "pattern_merge": 0.000926,
+    "prompt_engineering": 0.000552,
+    "transformation": 0.000196
+   },
+   "outputs": {
+    "pattern_summary": "Multiply the input in acres by 43,560 to convert it to square feet. Write the result followed by \u201csquare feet,\u201d with no rounding needed for these examples.",
+    "task_extraction": "They convert acres to square feet by multiplying by 43,560.",
+    "pattern_merge": "Multiply the input in acres by 43,560 and write the exact result followed by \u201csquare feet,\u201d without rounding; this gives 87120, 21780, 653400, and 43560 square feet for 2, 0.5, 15, and 1 acres, respectively.",
+    "prompt_engineering": "4 acres can be transformed to __ square feet.",
+    "transformation": "174240"
+   },
+   "error": null,
+   "calls": 5
+  },
+  {
+   "query_id": "dt-benchmark-bing-query-logs-unit_1-0",
+   "output": "0.866142",
+   "correct": false,
+   "cost": 0.002836,
+   "latency": 14.487981987999774,
+   "cost_by_module": {
+    "pattern_summary": 0.000522,
+    "task_extraction": 0.00018399999999999997,
+    "pattern_merge": 0.0009499999999999999,
+    "prompt_engineering": 0.0005,
+    "transformation": 0.0006799999999999999
+   },
+   "outputs": {
+    "pattern_summary": "Convert millimeters to inches by dividing by 25.4, then round to six significant figures. Format the result as the number followed by a space and `inch`.",
+    "task_extraction": "The examples convert millimeters to inches.",
+    "pattern_merge": "Divide the input value in millimeters by 25.4, round the result to six significant figures, and output the number followed by a space and `inch`; this matches all four examples.",
+    "prompt_engineering": "22 mm can be transformed to __ inch.",
+    "transformation": "0.866142"
+   },
+   "error": null,
+   "calls": 5
+  },
+  {
+   "query_id": "dt-benchmark-bing-query-logs-semantic_3-0",
+   "output": "1/5",
+   "correct": true,
+   "cost": 0.002638,
+   "latency": 13.235453540999515,
+   "cost_by_module": {
+    "pattern_summary": 0.00044400000000000006,
+    "task_extraction": 0.00017,
+    "pattern_merge": 0.001046,
+    "prompt_engineering": 0.000742,
+    "transformation": 0.000236
+   },
+   "outputs": {
+    "pattern_summary": "Convert each decimal to an exact fraction and reduce it to lowest terms. Write the result as numerator/denominator, with no rounding.",
+    "task_extraction": "They convert decimals into simplified fractions.",
+    "pattern_merge": "Convert each decimal to an exact fraction by placing its integer digits over the corresponding power of 10, then reduce to lowest terms and write numerator/denominator without rounding; this gives 0.003 \u2192 3/1000, 0.125 \u2192 1/8, 4.5 \u2192 9/2, and 0.25 \u2192 1/4.",
+    "prompt_engineering": "The decimal 0.2 can be transformed to an exact fraction in lowest terms, written as numerator/denominator, __.",
+    "transformation": "1/5"
+   },
+   "error": null,
+   "calls": 5
+  },
+  {
+   "query_id": "dt-benchmark-bing-query-logs-unit_38-0",
+   "output": "297.15",
+   "correct": false,
+   "cost": 0.00207,
+   "latency": 11.747409209999205,
+   "cost_by_module": {
+    "pattern_summary": 0.000482,
+    "task_extraction": 0.00022600000000000002,
+    "pattern_merge": 0.000588,
+    "prompt_engineering": 0.000544,
+    "transformation": 0.00023
+   },
+   "outputs": {
+    "pattern_summary": "Add 273.15 to the Celsius input to convert it to Kelvin. Display the result with two decimal places, followed by \u201cKelvin\u201d.",
+    "task_extraction": "They convert Celsius to Kelvin by adding 273.15.",
+    "pattern_merge": "Extract the numeric Celsius value from the input, add 273.15, and display the result with exactly two decimal places followed by \u201c Kelvin\u201d.",
+    "prompt_engineering": "The temperature 24 Celsuis can be transformed to __ Kelvin.",
+    "transformation": "297.15"
+   },
+   "error": null,
+   "calls": 5
+  },
+  {
+   "query_id": "dt-benchmark-bing-query-logs-unit_32-0",
+   "output": "652.039 g",
+   "correct": true,
+   "cost": 0.0033900000000000002,
+   "latency": 13.879806574999748,
+   "cost_by_module": {
+    "pattern_summary": 0.0010060000000000002,
+    "task_extraction": 0.00026000000000000003,
+    "pattern_merge": 0.00112,
+    "prompt_engineering": 0.000472,
+    "transformation": 0.000532
+   },
+   "outputs": {
+    "pattern_summary": "Convert ounces to grams by multiplying by 28.349523125. Round to six significant figures and append \u201c g\u201d.",
+    "task_extraction": "The examples convert ounces to grams by multiplying by approximately 28.3495.",
+    "pattern_merge": "Multiply the numerical ounce value by 28.349523125, round the result to six significant figures, and append \u201c g\u201d; this reproduces all four examples.",
+    "prompt_engineering": "23 oz can be transformed to __.",
+    "transformation": "652.039 g"
+   },
+   "error": null,
+   "calls": 5
+  },
+  {
+   "query_id": "dt-benchmark-bing-query-logs-semantic_26-0",
+   "output": "22",
+   "correct": true,
+   "cost": 0.003062,
+   "latency": 14.846142418999989,
+   "cost_by_module": {
+    "pattern_summary": 0.000964,
+    "task_extraction": 0.000526,
+    "pattern_merge": 0.0008600000000000001,
+    "prompt_engineering": 0.000548,
+    "transformation": 0.000164
+   },
+   "outputs": {
+    "pattern_summary": "Each input is converted to its ASCII code, expressed as a two-digit hexadecimal number using uppercase letters: DC2 \u2192 12, RS \u2192 1E, # \u2192 23, and D \u2192 44. No rounding is involved.",
+    "task_extraction": "They convert ASCII control-character abbreviations into their hexadecimal character codes.",
+    "pattern_merge": "Interpret each input as an ASCII control-character abbreviation or a literal ASCII character, and output its ASCII code as exactly two hexadecimal digits, using uppercase A\u2013F (e.g., DC2 \u2192 12, RS \u2192 1E, # \u2192 23, D \u2192 44).",
+    "prompt_engineering": "The ASCII character \" can be transformed to its two-digit hexadecimal code __.",
+    "transformation": "22"
+   },
+   "error": null,
+   "calls": 5
+  },
+  {
+   "query_id": "dt-benchmark-bing-query-logs-unit_2-0",
+   "output": "6.56168",
+   "correct": false,
+   "cost": 0.0033299999999999996,
+   "latency": 15.321948552000322,
+   "cost_by_module": {
+    "pattern_summary": 0.001138,
+    "task_extraction": 0.00017999999999999998,
+    "pattern_merge": 0.00112,
+    "prompt_engineering": 0.0005200000000000001,
+    "transformation": 0.000372
+   },
+   "outputs": {
+    "pattern_summary": "Convert meters to feet by multiplying by 3.28084, then round to six significant figures. Format the result as the number followed by \u201cfeet\u201d.",
+    "task_extraction": "They convert measurements from meters to feet.",
+    "pattern_merge": "Multiply the input measurement in meters by 3.28084, round to six significant figures, omit unnecessary trailing decimal zeros, and append \u201c feet\u201d; this matches all four examples.",
+    "prompt_engineering": "The measurement 2 meter can be transformed to __ feet.",
+    "transformation": "6.56168"
+   },
+   "error": null,
+   "calls": 5
+  },
+  {
+   "query_id": "dt-benchmark-bing-query-logs-unit_15-0",
+   "output": "2913.39",
+   "correct": false,
+   "cost": 0.003188,
+   "latency": 14.314536982999925,
+   "cost_by_module": {
+    "pattern_summary": 0.0010279999999999998,
+    "task_extraction": 0.00015999999999999999,
+    "pattern_merge": 0.000962,
+    "prompt_engineering": 0.000482,
+    "transformation": 0.000556
+   },
+   "outputs": {
+    "pattern_summary": "Convert meters to feet by multiplying by approximately 3.28084. Round to six significant figures and append \u201cfeet\u201d.",
+    "task_extraction": "They convert meters to feet.",
+    "pattern_merge": "Multiply the input in meters by 3.28084, round the result to six significant figures, and append \u201cfeet\u201d; this rule matches all four examples.",
+    "prompt_engineering": "888 m can be transformed to __ feet.",
+    "transformation": "2913.39"
+   },
+   "error": null,
+   "calls": 5
+  },
+  {
+   "query_id": "dt-benchmark-bing-query-logs-unit_43-0",
+   "output": "1299.2126",
+   "correct": false,
+   "cost": 0.003662,
+   "latency": 11.84587537600055,
+   "cost_by_module": {
+    "pattern_summary": 0.00047999999999999996,
+    "task_extraction": 0.00027800000000000004,
+    "pattern_merge": 0.001196,
+    "prompt_engineering": 0.0005200000000000001,
+    "transformation": 0.0011879999999999998
+   },
+   "outputs": {
+    "pattern_summary": "Convert meters to inches by multiplying by 39.3700787402. Round to 9 significant digits and format as `<value> inch`.",
+    "task_extraction": "The examples convert meters to inches by multiplying by approximately 39.3700787.",
+    "pattern_merge": "Multiply the input in meters by 39.3700787402, round to 9 significant digits, remove any trailing zeros after the decimal point, and format as `<value> inch`. This produces all four example outputs.",
+    "prompt_engineering": "33 m can be transformed to __ inch.",
+    "transformation": "1299.2126"
+   },
+   "error": null,
+   "calls": 5
+  },
+  {
+   "query_id": "dt-benchmark-bing-query-logs-semantic_45-0",
+   "output": ".73",
+   "correct": true,
+   "cost": 0.002424,
+   "latency": 14.872356237000531,
+   "cost_by_module": {
+    "pattern_summary": 0.00039799999999999997,
+    "task_extraction": 0.00041600000000000003,
+    "pattern_merge": 0.0007779999999999999,
+    "prompt_engineering": 0.000504,
+    "transformation": 0.00032799999999999995
+   },
+   "outputs": {
+    "pattern_summary": "Divide the number of minutes by 60 and round to two decimal places. Omit the leading zero before the decimal point.",
+    "task_extraction": "They convert minutes to decimal hours, rounded to two decimal places.",
+    "pattern_merge": "Divide the number of minutes by 60, round to exactly two decimal places, and omit any leading zero before the decimal point; this gives 13 \u2192 .22, 43 \u2192 .72, 58 \u2192 .97, and 15 \u2192 .25.",
+    "prompt_engineering": "44 minutes can be transformed to hours as __.",
+    "transformation": ".73"
+   },
+   "error": null,
+   "calls": 5
+  },
+  {
+   "query_id": "dt-benchmark-bing-query-logs-unit_40-0",
+   "output": "0.00683508 mile",
+   "correct": true,
+   "cost": 0.003258,
+   "latency": 10.758332255999449,
+   "cost_by_module": {
+    "pattern_summary": 0.000996,
+    "task_extraction": 0.000154,
+    "pattern_merge": 0.001104,
+    "prompt_engineering": 0.000482,
+    "transformation": 0.000522
+   },
+   "outputs": {
+    "pattern_summary": "Convert meters to miles by dividing by 1,609.344, then round to six significant figures. Format the result as the number followed by `mile`.",
+    "task_extraction": "Convert meters to miles.",
+    "pattern_merge": "Divide the input in meters by 1,609.344, round the result to six significant figures, and append ` mile`; this rule matches all four examples.",
+    "prompt_engineering": "11 meter can be transformed to __.",
+    "transformation": "0.00683508 mile"
+   },
+   "error": null,
+   "calls": 5
+  },
+  {
+   "query_id": "dt-benchmark-bing-query-logs-unit_23-0",
+   "output": "48.4252 inch",
+   "correct": true,
+   "cost": 0.002944,
+   "latency": 14.305937375000212,
+   "cost_by_module": {
+    "pattern_summary": 0.000558,
+    "task_extraction": 0.000172,
+    "pattern_merge": 0.001142,
+    "prompt_engineering": 0.000578,
+    "transformation": 0.000494
+   },
+   "outputs": {
+    "pattern_summary": "Convert centimeters to inches by dividing by 2.54, then round to six significant digits, omitting trailing zeros. Format the result as a number followed by a space and `inch`.",
+    "task_extraction": "The examples convert centimeters to inches.",
+    "pattern_merge": "Divide the input value in centimeters by 2.54, round to six significant digits, omit trailing zeros after the decimal point, and append a space followed by `inch`. This gives 0.393701 inch, 38.9764 inch, 144.488 inch, and 12.9921 inch for 1, 99, 367, and 33 cm, respectively, matching all examples.",
+    "prompt_engineering": "123 cm can be transformed to __.",
+    "transformation": "48.4252 inch"
+   },
+   "error": null,
+   "calls": 5
+  },
+  {
+   "query_id": "dt-benchmark-bing-query-logs-semantic_35-0",
+   "output": "Mar 11, 2021",
+   "correct": true,
+   "cost": 0.002536,
+   "latency": 11.754395554999974,
+   "cost_by_module": {
+    "pattern_summary": 0.000576,
+    "task_extraction": 0.00028000000000000003,
+    "pattern_merge": 0.00075,
+    "prompt_engineering": 0.000642,
+    "transformation": 0.000288
+   },
+   "outputs": {
+    "pattern_summary": "Interpret the input as a date in YYYYMMDD format, then format it as \u201cMon DD, YYYY\u201d using the three-letter English month abbreviation and a zero-padded two-digit day.",
+    "task_extraction": "They convert dates from YYYYMMDD format to abbreviated month, day, and year.",
+    "pattern_merge": "Interpret the input as YYYYMMDD and output \u201cMon DD, YYYY,\u201d replacing MM with its three-letter English month abbreviation and keeping the day zero-padded to two digits; this rule matches all four examples.",
+    "prompt_engineering": "The date 20210311 can be transformed to the format \u201cMon DD, YYYY\u201d as __.",
+    "transformation": "Mar 11, 2021"
+   },
+   "error": null,
+   "calls": 5
+  },
+  {
+   "query_id": "dt-benchmark-bing-query-logs-unit_35-0",
+   "output": "12.18 dollar",
+   "correct": true,
+   "cost": 0.00406,
+   "latency": 12.427238971999941,
+   "cost_by_module": {
+    "pattern_summary": 0.000972,
+    "task_extraction": 0.0008380000000000001,
+    "pattern_merge": 0.000946,
+    "prompt_engineering": 0.00047599999999999997,
+    "transformation": 0.000828
+   },
+   "outputs": {
+    "pattern_summary": "Multiply the euro amount by 1.1075 to convert it to dollars, then round to two decimal places. Format the result as \u201c[amount] dollar,\u201d keeping trailing zeros.",
+    "task_extraction": "Convert euros to dollars by multiplying by 1.1075 and rounding to two decimal places.",
+    "pattern_merge": "Multiply the euro amount by 1.1075, round to two decimal places, and format the result as \u201c[amount] dollar,\u201d always keeping two decimal digits, including trailing zeros.",
+    "prompt_engineering": "11 euro can be transformed to __.",
+    "transformation": "12.18 dollar"
+   },
+   "error": null,
+   "calls": 5
+  },
+  {
+   "query_id": "dt-benchmark-bing-query-logs-semantic_41-0",
+   "output": "Cannot be uniquely determined from the provided examples.",
+   "correct": false,
+   "cost": 0.011606,
+   "latency": 33.379412385999785,
+   "cost_by_module": {
+    "pattern_summary": 0.00442,
+    "task_extraction": 0.003902,
+    "pattern_merge": 0.000936,
+    "prompt_engineering": 0.001118,
+    "transformation": 0.00123
+   },
+   "outputs": {
+    "pattern_summary": "Convert each latitude\u2013longitude pair from NAD27 to WGS84, applying location-dependent datum shifts. Keep latitude first and longitude second, in decimal degrees rounded to seven decimal places.",
+    "task_extraction": "These examples convert latitude\u2013longitude coordinates from NAD27 to WGS84.",
+    "pattern_merge": "Interpret each input as a NAD27 latitude\u2013longitude pair and transform it to WGS84 using location-dependent datum shifts, preserving latitude-first order and formatting both decimal-degree coordinates to seven decimal places. The transformation must reproduce all four example outputs at that precision.",
+    "prompt_engineering": "The NAD27 latitude\u2013longitude pair 36.889139, -76.1234 can be transformed to WGS84 using location-dependent datum shifts that reproduce all four example outputs, preserving latitude-first order and formatting both decimal-degree coordinates to seven decimal places, as __.",
+    "transformation": "Cannot be uniquely determined from the provided examples."
+   },
+   "error": null,
+   "calls": 5
+  },
+  {
+   "query_id": "dt-benchmark-bing-query-logs-semantic_19-0",
+   "output": "23 hrs, 31 mins, 21 secs",
+   "correct": true,
+   "cost": 0.0034360000000000003,
+   "latency": 14.165899696999986,
+   "cost_by_module": {
+    "pattern_summary": 0.000736,
+    "task_extraction": 0.00048,
+    "pattern_merge": 0.000858,
+    "prompt_engineering": 0.0009260000000000001,
+    "transformation": 0.00043599999999999997
+   },
+   "outputs": {
+    "pattern_summary": "Convert the input time into hours, minutes, and seconds, rounding fractional seconds to the nearest whole second. Format it as `H hrs, M mins, S secs`, without leading zeros and using the same labels for all values.",
+    "task_extraction": "Convert each timestamp to hours, minutes, and seconds, rounding to the nearest whole second.",
+    "pattern_merge": "Round the timestamp to the nearest whole second, carrying any overflow into minutes and hours, then format it as `H hrs, M mins, S secs` with no leading zeros and the same labels for every value.",
+    "prompt_engineering": "The timestamp 23:31:21.4322211, rounded to the nearest whole second and formatted as `H hrs, M mins, S secs` with no leading zeros, becomes __.",
+    "transformation": "23 hrs, 31 mins, 21 secs"
+   },
+   "error": null,
+   "calls": 5
+  },
+  {
+   "query_id": "dt-benchmark-bing-query-logs-semantic_47-0",
+   "output": "2:11 AM,Thu,May 21,2015",
+   "correct": true,
+   "cost": 0.0035640000000000003,
+   "latency": 13.758170910000445,
+   "cost_by_module": {
+    "pattern_summary": 0.0007620000000000001,
+    "task_extraction": 0.000348,
+    "pattern_merge": 0.001116,
+    "prompt_engineering": 0.000852,
+    "transformation": 0.000486
+   },
+   "outputs": {
+    "pattern_summary": "Add one hour to the input time, advancing the weekday and date if midnight is crossed. Preserve the 12-hour AM/PM format and comma-separated weekday, month, day, and year, with no rounding.",
+    "task_extraction": "The transformation adds one hour to the timestamp, updating the day and date if needed.",
+    "pattern_merge": "Add exactly one hour to the input timestamp without changing the minutes, advancing the weekday and calendar date\u2014including month and year when necessary\u2014if midnight is crossed. Preserve the 12-hour AM/PM format and comma-separated layout `h:mm AM/PM,ddd,Mon D,YYYY`, as shown in all examples.",
+    "prompt_engineering": "Adding exactly one hour to 1:11 AM,Thu,May 21,2015 gives __.",
+    "transformation": "2:11 AM,Thu,May 21,2015"
+   },
+   "error": null,
+   "calls": 5
+  },
+  {
+   "query_id": "dt-benchmark-bing-query-logs-semantic_17-0",
+   "output": "54,67,71",
+   "correct": true,
+   "cost": 0.006124,
+   "latency": 20.406371909999507,
+   "cost_by_module": {
+    "pattern_summary": 0.0015660000000000001,
+    "task_extraction": 0.001128,
+    "pattern_merge": 0.001234,
+    "prompt_engineering": 0.0013279999999999998,
+    "transformation": 0.000868
+   },
+   "outputs": {
+    "pattern_summary": "Interpret the four comma-separated inputs as CMYK values from 0 to 1. Convert to RGB using R = 255(1\u2212C)(1\u2212K), G = 255(1\u2212M)(1\u2212K), and B = 255(1\u2212Y)(1\u2212K), rounding each to the nearest integer and outputting them comma-separated.",
+    "task_extraction": "They convert normalized CMYK values to RGB values on a 0\u2013255 scale, rounding to the nearest integer.",
+    "pattern_merge": "Interpret the four comma-separated inputs as normalized C, M, Y, K values, then compute R = round(255(1\u2212C)(1\u2212K)), G = round(255(1\u2212M)(1\u2212K)), and B = round(255(1\u2212Y)(1\u2212K)). Output R,G,B as comma-separated integers; this rule matches all four examples.",
+    "prompt_engineering": "The normalized CMYK values 0.53,0.42,0.38,0.55 can be transformed using R = round(255(1\u2212C)(1\u2212K)), G = round(255(1\u2212M)(1\u2212K)), and B = round(255(1\u2212Y)(1\u2212K)) into the comma-separated RGB integers __.",
+    "transformation": "54,67,71"
+   },
+   "error": null,
+   "calls": 5
+  },
+  {
+   "query_id": "dt-benchmark-bing-query-logs-unit_6-0",
+   "output": "6.7056",
+   "correct": false,
+   "cost": 0.002146,
+   "latency": 8.607389005999721,
+   "cost_by_module": {
+    "pattern_summary": 0.00047999999999999996,
+    "task_extraction": 0.00018199999999999998,
+    "pattern_merge": 0.0006100000000000001,
+    "prompt_engineering": 0.000486,
+    "transformation": 0.000388
+   },
+   "outputs": {
+    "pattern_summary": "Multiply the input in feet by 0.3048 to convert it to meters. Display the result to four decimal places, followed by \u201c m\u201d.",
+    "task_extraction": "They convert lengths from feet to meters.",
+    "pattern_merge": "Multiply the input length in feet by 0.3048, round the result to four decimal places, and append \u201c m\u201d; this rule matches all four examples.",
+    "prompt_engineering": "22 feet can be transformed to __ m.",
+    "transformation": "6.7056"
+   },
+   "error": null,
+   "calls": 5
+  },
+  {
+   "query_id": "dt-benchmark-bing-query-logs-semantic_6-0",
+   "output": "#228B22",
+   "correct": true,
+   "cost": 0.002706,
+   "latency": 13.967418883999926,
+   "cost_by_module": {
+    "pattern_summary": 0.000574,
+    "task_extraction": 0.000212,
+    "pattern_merge": 0.001008,
+    "prompt_engineering": 0.00067,
+    "transformation": 0.000242
+   },
+   "outputs": {
+    "pattern_summary": "Interpret the input as red, green, and blue values in decimal. Convert each to two-digit uppercase hexadecimal, concatenate them in RGB order, and prefix with `#`; no rounding is needed.",
+    "task_extraction": "These examples convert RGB color values into hexadecimal color codes.",
+    "pattern_merge": "Interpret the three comma-separated decimal values as red, green, and blue; convert each to two-digit uppercase hexadecimal, concatenate them in RGB order, and prefix with `#`, without rounding. This yields `#FFFFFF`, `#EE82EE`, `#9370DB`, and `#DB7093` for the four examples, respectively.",
+    "prompt_engineering": "The RGB values 34,139,34 can be transformed into the hexadecimal color code __.",
+    "transformation": "#228B22"
+   },
+   "error": null,
+   "calls": 5
+  },
+  {
+   "query_id": "dt-benchmark-bing-query-logs-semantic_49-0",
+   "output": "(10.19902, 4.12067)",
+   "correct": true,
+   "cost": 0.004958,
+   "latency": 12.563106096999945,
+   "cost_by_module": {
+    "pattern_summary": 0.000814,
+    "task_extraction": 0.0006299999999999999,
+    "pattern_merge": 0.0015179999999999998,
+    "prompt_engineering": 0.001064,
+    "transformation": 0.000932
+   },
+   "outputs": {
+    "pattern_summary": "Each input is a pair (radius, angle in degrees), converted to Cartesian coordinates using \\(x=r\\cos\\theta\\) and \\(y=r\\sin\\theta\\). Output \\((x,y)\\) with both values rounded to five decimal places, including trailing zeros.",
+    "task_extraction": "They convert polar coordinates (radius, angle in degrees) to Cartesian coordinates (x, y).",
+    "pattern_merge": "For any input \\((r,\\theta)\\), output \\(\\left(r\\cos(\\theta\\pi/180),\\,r\\sin(\\theta\\pi/180)\\right)\\), rounding each coordinate to exactly five decimal places and retaining trailing zeros; this matches all four examples.",
+    "prompt_engineering": "The input (11, 22) can be transformed using \\(\\left(r\\cos(\\theta\\pi/180),\\,r\\sin(\\theta\\pi/180)\\right)\\), rounding each coordinate to exactly five decimal places and retaining trailing zeros, to __.",
+    "transformation": "(10.19902, 4.12067)"
+   },
+   "error": null,
+   "calls": 5
+  },
+  {
+   "query_id": "dt-benchmark-bing-query-logs-semantic_48-0",
+   "output": "$22,880.00",
+   "correct": true,
+   "cost": 0.003128,
+   "latency": 15.687709016000554,
+   "cost_by_module": {
+    "pattern_summary": 0.000628,
+    "task_extraction": 0.000306,
+    "pattern_merge": 0.00125,
+    "prompt_engineering": 0.000682,
+    "transformation": 0.000262
+   },
+   "outputs": {
+    "pattern_summary": "Multiply the hourly rate by 2,080 hours (40 hours per week \u00d7 52 weeks) to get annual pay. Format the result in dollars with a dollar sign, comma thousands separators, and two decimal places.",
+    "task_extraction": "The examples convert hourly wages into annual salaries based on 40 hours per week for 52 weeks.",
+    "pattern_merge": "Multiply the hourly wage by 2,080 (40 hours per week \u00d7 52 weeks), then format the annual salary with a dollar sign, comma thousands separators, and two decimal places. This gives $24,960.00, $31,200.00, $83,200.00, and $45,760.00 for hourly wages of $12, $15, $40, and $22, respectively, matching all examples.",
+    "prompt_engineering": "An hourly wage of $11/hour can be transformed into an annual salary of __.",
+    "transformation": "$22,880.00"
+   },
+   "error": null,
+   "calls": 5
+  },
+  {
+   "query_id": "dt-benchmark-bing-query-logs-semantic_38-0",
+   "output": "38.05793 -92.53473",
+   "correct": false,
+   "cost": 0.018964,
+   "latency": 48.25326434300041,
+   "cost_by_module": {
+    "pattern_summary": 0.001238,
+    "task_extraction": 0.00049,
+    "pattern_merge": 0.003278,
+    "prompt_engineering": 0.000998,
+    "transformation": 0.012960000000000001
+   },
+   "outputs": {
+    "pattern_summary": "Convert each MGRS reference (grid zone, 100 km square, and five-digit easting/northing offsets in metres) to WGS 84 latitude and longitude. Output latitude first, then longitude, in decimal degrees rounded to five decimal places; negative longitude indicates west.",
+    "task_extraction": "These examples convert MGRS grid references into latitude and longitude in decimal degrees.",
+    "pattern_merge": "Interpret each input as an MGRS reference comprising a grid zone, 100 km square, and five-digit easting and northing offsets in metres, and convert it to WGS 84 latitude and longitude. Output latitude first and longitude second, separated by whitespace and rounded to exactly five decimal places, using negative longitude for west; this matches all four examples.",
+    "prompt_engineering": "The MGRS reference 15S WC 40817 12345 can be transformed to WGS 84 latitude and longitude, rounded to exactly five decimal places and separated by whitespace, as __.",
+    "transformation": "38.05793 -92.53473"
+   },
+   "error": null,
+   "calls": 5
+  },
+  {
+   "query_id": "dt-benchmark-bing-query-logs-semantic_8-0",
+   "output": "cannot be determined uniquely without the UTM zone, hemisphere, and datum",
+   "correct": false,
+   "cost": 0.009044,
+   "latency": 18.832246520999433,
+   "cost_by_module": {
+    "pattern_summary": 0.001422,
+    "task_extraction": 0.000538,
+    "pattern_merge": 0.002724,
+    "prompt_engineering": 0.00123,
+    "transformation": 0.00313
+   },
+   "outputs": {
+    "pattern_summary": "Convert the UTM easting and northing in metres to latitude and longitude, formatting latitude first as `xx.xxN`, then longitude as `xx.xxE`, rounded to two decimal places. The appropriate UTM zone and datum must also be known; they are not specified in the inputs.",
+    "task_extraction": "They convert UTM easting and northing coordinates in meters into latitude and longitude in decimal degrees.",
+    "pattern_merge": "Convert UTM easting and northing to latitude and longitude using the specified zone, hemisphere, and datum, then round to two decimals and format latitude first as `xx.xxN`, followed by longitude as `xx.xxE`. The inputs omit required reference information; under WGS84, examples 2\u20134 match zones 44N, 34N, and 37N respectively, but example 1 in zone 38N gives approximately `32.44N, 45.89E`, not `32.44N, 44.11E`.",
+    "prompt_engineering": "The UTM coordinates 715740mE, 2581625mN can be transformed to latitude and longitude, rounded to two decimals and formatted as `xx.xxN, xx.xxE`, as __, provided the zone, hemisphere, and datum are specified.",
+    "transformation": "cannot be determined uniquely without the UTM zone, hemisphere, and datum"
+   },
+   "error": null,
+   "calls": 5
+  },
+  {
+   "query_id": "dt-benchmark-bing-query-logs-semantic_32-0",
+   "output": "07/07/2007",
+   "correct": true,
+   "cost": 0.00546,
+   "latency": 19.35667385400029,
+   "cost_by_module": {
+    "pattern_summary": 0.001088,
+    "task_extraction": 0.000506,
+    "pattern_merge": 0.0011279999999999999,
+    "prompt_engineering": 0.000678,
+    "transformation": 0.0020599999999999998
+   },
+   "outputs": {
+    "pattern_summary": "Interpret the input as an Excel serial date (days since December 30, 1899, for these dates) and format it as MM/DD/YYYY, with leading zeros for the month and day.",
+    "task_extraction": "Convert Excel serial date numbers into dates formatted as MM/DD/YYYY.",
+    "pattern_merge": "Add the input number of days to December 30, 1899, then format the resulting date as MM/DD/YYYY, using leading zeros for the month and day; this matches all four examples.",
+    "prompt_engineering": "Adding 39270 days to December 30, 1899, and formatting the resulting date as MM/DD/YYYY gives __.",
+    "transformation": "07/07/2007"
+   },
+   "error": null,
+   "calls": 5
+  },
+  {
+   "query_id": "dt-benchmark-bing-query-logs-unit_8-0",
+   "output": "838.2 mm",
+   "correct": true,
+   "cost": 0.002578,
+   "latency": 15.796187300000383,
+   "cost_by_module": {
+    "pattern_summary": 0.00049,
+    "task_extraction": 0.000248,
+    "pattern_merge": 0.000918,
+    "prompt_engineering": 0.000526,
+    "transformation": 0.000396
+   },
+   "outputs": {
+    "pattern_summary": "Multiply the input in inches by 25.4 to convert it to millimeters. Write the result followed by \u201cmm,\u201d omitting any trailing decimal zero.",
+    "task_extraction": "These examples convert inches to millimeters by multiplying by 25.4.",
+    "pattern_merge": "Multiply the input in inches by 25.4, omit any trailing decimal zeros and any resulting decimal point, and append a space followed by \u201cmm\u201d. This gives 76.2 mm, 431.8 mm, 2540 mm, and 330.2 mm for the four examples, respectively.",
+    "prompt_engineering": "33 inch can be transformed to __.",
+    "transformation": "838.2 mm"
+   },
+   "error": null,
+   "calls": 5
+  },
+  {
+   "query_id": "dt-benchmark-bing-query-logs-unit_42-0",
+   "output": "15.375",
+   "correct": false,
+   "cost": 0.001916,
+   "latency": 8.444605618999958,
+   "cost_by_module": {
+    "pattern_summary": 0.00048400000000000006,
+    "task_extraction": 0.00020999999999999998,
+    "pattern_merge": 0.000552,
+    "prompt_engineering": 0.000468,
+    "transformation": 0.000202
+   },
+   "outputs": {
+    "pattern_summary": "Divide the input number of ounces by 8 to convert it to cups. Format the result as a decimal without unnecessary trailing zeros, followed by \u201ccup\u201d.",
+    "task_extraction": "They convert ounces to cups by dividing by 8.",
+    "pattern_merge": "Divide the input number of ounces by 8, then write the result as a decimal without unnecessary trailing zeros, followed by \u201c cup\u201d.",
+    "prompt_engineering": "123 oz can be transformed to __ cup.",
+    "transformation": "15.375"
+   },
+   "error": null,
+   "calls": 5
+  },
+  {
+   "query_id": "dt-benchmark-bing-query-logs-semantic_10-0",
+   "output": "7",
+   "correct": true,
+   "cost": 0.002362,
+   "latency": 11.144529008000063,
+   "cost_by_module": {
+    "pattern_summary": 0.00049,
+    "task_extraction": 0.000158,
+    "pattern_merge": 0.000966,
+    "prompt_engineering": 0.00058,
+    "transformation": 0.000168
+   },
+   "outputs": {
+    "pattern_summary": "Convert the input from binary (base 2) to hexadecimal (base 16), using uppercase letters A\u2013F. Omit leading zeros; no rounding is needed.",
+    "task_extraction": "They convert binary numbers to hexadecimal.",
+    "pattern_merge": "Interpret the input as a binary integer and convert it to hexadecimal using uppercase A\u2013F, omitting leading zeros (but outputting 0 for zero), with no rounding. This gives 101010 \u2192 2A, 11111111 \u2192 FF, 0000101 \u2192 5, and 11 \u2192 3, matching all examples.",
+    "prompt_engineering": "The binary integer 111 can be transformed to the hexadecimal number __.",
+    "transformation": "7"
+   },
+   "error": null,
+   "calls": 5
+  },
+  {
+   "query_id": "dt-benchmark-bing-query-logs-unit_14-0",
+   "output": "5.44310844",
+   "correct": false,
+   "cost": 0.006112,
+   "latency": 21.865781008999875,
+   "cost_by_module": {
+    "pattern_summary": 0.002658,
+    "task_extraction": 0.000596,
+    "pattern_merge": 0.0015919999999999999,
+    "prompt_engineering": 0.000696,
+    "transformation": 0.00057
+   },
+   "outputs": {
+    "pattern_summary": "Interpret \u201cb\u201d as pounds and multiply by approximately 0.45359237 to convert to kilograms. Output the value followed by \u201c kg\u201d, rounded to about nine significant digits (the examples have minor last-digit discrepancies).",
+    "task_extraction": "They convert pounds (b) to kilograms (kg) by multiplying by 0.45359237.",
+    "pattern_merge": "Interpret an input \u201cx b\u201d as x pounds, multiply x by 0.45359237, and output the result rounded to approximately nine significant digits followed by \u201c kg\u201d. This matches the examples up to minor last-digit discrepancies: 18 b and 101 b round to 8.16466266 kg and 45.8128294 kg, respectively.",
+    "prompt_engineering": "12 pounds multiplied by 0.45359237 and rounded to approximately nine significant digits becomes __ kg.",
+    "transformation": "5.44310844"
+   },
+   "error": null,
+   "calls": 5
+  },
+  {
+   "query_id": "dt-benchmark-bing-query-logs-semantic_2-0",
+   "output": "1.2345E4",
+   "correct": true,
+   "cost": 0.003412,
+   "latency": 15.510753303000456,
+   "cost_by_module": {
+    "pattern_summary": 0.000692,
+    "task_extraction": 0.000246,
+    "pattern_merge": 0.001396,
+    "prompt_engineering": 0.000804,
+    "transformation": 0.000274
+   },
+   "outputs": {
+    "pattern_summary": "Convert each number to scientific notation with one nonzero digit before the decimal point, followed by uppercase `E` and the exponent of 10. Omit trailing zeros in the coefficient and any `+` sign on the exponent; no rounding is shown.",
+    "task_extraction": "They convert numbers to scientific notation using E for the power of ten.",
+    "pattern_merge": "Write each number as a coefficient with exactly one nonzero digit before the decimal point, followed by uppercase `E` and the integer power of ten needed to preserve its value; omit trailing fractional zeros, an unnecessary decimal point, and any `+` sign in the exponent, without rounding. This gives 1234 \u2192 1.234E3, 23912000 \u2192 2.3912E7, 98100 \u2192 9.81E4, and 110 \u2192 1.1E2.",
+    "prompt_engineering": "The number 12345 can be written in scientific notation, using uppercase E and no + sign in the exponent, as __.",
+    "transformation": "1.2345E4"
+   },
+   "error": null,
+   "calls": 5
+  },
+  {
+   "query_id": "dt-benchmark-bing-query-logs-semantic_40-0",
+   "output": "7",
+   "correct": true,
+   "cost": 0.002478,
+   "latency": 8.54984492099993,
+   "cost_by_module": {
+    "pattern_summary": 0.000528,
+    "task_extraction": 0.000376,
+    "pattern_merge": 0.0008340000000000001,
+    "prompt_engineering": 0.00057,
+    "transformation": 0.00016999999999999999
+   },
+   "outputs": {
+    "pattern_summary": "Each input is a binary (base-2) number converted to its decimal (base-10) integer representation. Leading zeros do not affect the value; no units or rounding are involved.",
+    "task_extraction": "They convert binary numbers to decimal integers.",
+    "pattern_merge": "Interpret each input as a base-2 number and output its base-10 integer value, ignoring leading zeros and adding no units or rounding: 010101 \u2192 21, 111101 \u2192 61, 1011010 \u2192 90, and 11 \u2192 3.",
+    "prompt_engineering": "The binary number 111 can be transformed to the base-10 integer __.",
+    "transformation": "7"
+   },
+   "error": null,
+   "calls": 5
+  },
+  {
+   "query_id": "dt-benchmark-bing-query-logs-semantic_21-0",
+   "output": "0011 0011 0011 0011",
+   "correct": true,
+   "cost": 0.002644,
+   "latency": 13.850852974999725,
+   "cost_by_module": {
+    "pattern_summary": 0.0005539999999999999,
+    "task_extraction": 0.000256,
+    "pattern_merge": 0.000678,
+    "prompt_engineering": 0.000768,
+    "transformation": 0.000388
+   },
+   "outputs": {
+    "pattern_summary": "Convert each hexadecimal digit to its 4-bit binary equivalent, retaining leading zeros. Separate each 4-bit group with a space; no units or rounding apply.",
+    "task_extraction": "They convert each hexadecimal digit into its 4-bit binary representation.",
+    "pattern_merge": "Replace each hexadecimal digit with its 4-bit binary equivalent, preserving leading zeros and the original digit order, and separate the resulting 4-bit groups with single spaces.",
+    "prompt_engineering": "The hexadecimal number 3333 can be transformed into 4-bit binary groups, preserving leading zeros and digit order and separating groups with single spaces, as __.",
+    "transformation": "0011 0011 0011 0011"
+   },
+   "error": null,
+   "calls": 5
+  },
+  {
+   "query_id": "dt-benchmark-bing-query-logs-semantic_18-0",
+   "output": "42",
+   "correct": true,
+   "cost": 0.002436,
+   "latency": 8.766273356000056,
+   "cost_by_module": {
+    "pattern_summary": 0.00046999999999999993,
+    "task_extraction": 0.000338,
+    "pattern_merge": 0.000882,
+    "prompt_engineering": 0.000576,
+    "transformation": 0.00016999999999999999
+   },
+   "outputs": {
+    "pattern_summary": "Interpret the input as a binary (base-2) number and convert it to decimal (base 10). Output the resulting integer with no units or rounding.",
+    "task_extraction": "They convert binary numbers to decimal.",
+    "pattern_merge": "Interpret the input as a binary (base-2) number and output its exact decimal (base-10) integer value, with no units or rounding; this gives 11111 \u2192 31, 10101001 \u2192 169, 100001101 \u2192 269, and 111 \u2192 7.",
+    "prompt_engineering": "The binary number 101010 can be transformed to the decimal integer __.",
+    "transformation": "42"
+   },
+   "error": null,
+   "calls": 5
+  },
+  {
+   "query_id": "dt-benchmark-bing-query-logs-unit_33-0",
+   "output": "1016 mm",
+   "correct": true,
+   "cost": 0.002512,
+   "latency": 9.927263638999648,
+   "cost_by_module": {
+    "pattern_summary": 0.000448,
+    "task_extraction": 0.00023600000000000002,
+    "pattern_merge": 0.0009660000000000001,
+    "prompt_engineering": 0.000646,
+    "transformation": 0.000216
+   },
+   "outputs": {
+    "pattern_summary": "Multiply the input in inches by 25.4 to convert it to millimeters. Append \u201cmm\u201d and omit any trailing decimal zero.",
+    "task_extraction": "They convert inches to millimeters by multiplying by 25.4.",
+    "pattern_merge": "Multiply the input in inches by 25.4, remove any trailing decimal zeros and an unnecessary decimal point, then append \u201c mm\u201d. This gives 101.6 mm, 1270 mm, 10896.6 mm, and 127 mm for inputs 4, 50, 429, and 5 inches, respectively.",
+    "prompt_engineering": "Multiplying 40 inches by 25.4 and appending \u201c mm\u201d gives __.",
+    "transformation": "1016 mm"
+   },
+   "error": null,
+   "calls": 5
+  },
+  {
+   "query_id": "dt-benchmark-bing-query-logs-semantic_1-0",
+   "output": "22.3728 hours",
+   "correct": true,
+   "cost": 0.0033,
+   "latency": 14.950637580000148,
+   "cost_by_module": {
+    "pattern_summary": 0.000604,
+    "task_extraction": 0.000564,
+    "pattern_merge": 0.00078,
+    "prompt_engineering": 0.000748,
+    "transformation": 0.0006039999999999999
+   },
+   "outputs": {
+    "pattern_summary": "Convert the input time from hours:minutes:seconds to decimal hours using hours + minutes/60 + seconds/3600. Round to four decimal places, omit leading zeros, and append \u201c hours\u201d.",
+    "task_extraction": "They convert hours:minutes:seconds into decimal hours rounded to four decimal places.",
+    "pattern_merge": "Convert hours:minutes:seconds to decimal hours using hours + minutes/60 + seconds/3600, round and display exactly four decimal places without unnecessary leading zeros, and append \u201c hours\u201d; this matches all four examples.",
+    "prompt_engineering": "The time 22:22:22 can be converted to decimal hours, rounded to exactly four decimal places and followed by \u201c hours\u201d, as __.",
+    "transformation": "22.3728 hours"
+   },
+   "error": null,
+   "calls": 5
+  },
+  {
+   "query_id": "dt-benchmark-bing-query-logs-semantic_36-0",
+   "output": "March",
+   "correct": true,
+   "cost": 0.001872,
+   "latency": 15.045967181000378,
+   "cost_by_module": {
+    "pattern_summary": 0.000372,
+    "task_extraction": 0.000188,
+    "pattern_merge": 0.0006659999999999999,
+    "prompt_engineering": 0.000498,
+    "transformation": 0.000148
+   },
+   "outputs": {
+    "pattern_summary": "Convert the input number (1\u201312) to its corresponding month name, written in full with an initial capital letter.",
+    "task_extraction": "The examples convert month numbers into their corresponding month names.",
+    "pattern_merge": "Convert each input integer from 1 to 12 into its full corresponding month name with an initial capital letter; thus 4 \u2192 April, 7 \u2192 July, 12 \u2192 December, and 10 \u2192 October.",
+    "prompt_engineering": "The integer 3 can be transformed to the month name __.",
+    "transformation": "March"
+   },
+   "error": null,
+   "calls": 5
+  },
+  {
+   "query_id": "dt-benchmark-bing-query-logs-unit_13-0",
+   "output": "5.44311",
+   "correct": false,
+   "cost": 0.004078,
+   "latency": 18.18393468100021,
+   "cost_by_module": {
+    "pattern_summary": 0.00122,
+    "task_extraction": 0.000562,
+    "pattern_merge": 0.001124,
+    "prompt_engineering": 0.000494,
+    "transformation": 0.000678
+   },
+   "outputs": {
+    "pattern_summary": "Interpret \u201cb\u201d as pounds and multiply the value by 0.45359237 to convert to kilograms. Round to six significant figures and append \u201c kg\u201d.",
+    "task_extraction": "They convert weights from pounds (b) to kilograms (kg).",
+    "pattern_merge": "Interpret \u201cb\u201d as pounds, multiply the numerical value by 0.45359237, round to six significant figures, and append \u201c kg\u201d; this rule matches all four examples.",
+    "prompt_engineering": "12 b can be transformed to __ kg.",
+    "transformation": "5.44311"
+   },
+   "error": null,
+   "calls": 5
+  },
+  {
+   "query_id": "dt-benchmark-bing-query-logs-unit_30-0",
+   "output": "55.88",
+   "correct": false,
+   "cost": 0.002084,
+   "latency": 14.106297429000733,
+   "cost_by_module": {
+    "pattern_summary": 0.000464,
+    "task_extraction": 0.000238,
+    "pattern_merge": 0.000594,
+    "prompt_engineering": 0.00047599999999999997,
+    "transformation": 0.000312
+   },
+   "outputs": {
+    "pattern_summary": "Multiply the input in inches by 2.54 to convert it to centimeters. Display the result to two decimal places, followed by \u201ccm\u201d.",
+    "task_extraction": "The examples convert inches to centimeters by multiplying by 2.54.",
+    "pattern_merge": "Multiply the input in inches by 2.54, round the result to two decimal places, and append \u201c cm\u201d; this rule matches all four examples.",
+    "prompt_engineering": "22 inch can be transformed to __ cm.",
+    "transformation": "55.88"
+   },
+   "error": null,
+   "calls": 5
+  },
+  {
+   "query_id": "dt-benchmark-bing-query-logs-unit_19-0",
+   "output": "1.61417",
+   "correct": false,
+   "cost": 0.003872,
+   "latency": 17.032143370000085,
+   "cost_by_module": {
+    "pattern_summary": 0.00176,
+    "task_extraction": 0.00018199999999999998,
+    "pattern_merge": 0.000902,
+    "prompt_engineering": 0.0005,
+    "transformation": 0.000528
+   },
+   "outputs": {
+    "pattern_summary": "Divide the millimeter value by 25.4 to convert it to inches. Round to six significant digits, omit trailing zeros, and append ` inch`.",
+    "task_extraction": "The examples convert millimeters to inches.",
+    "pattern_merge": "Divide the input value in millimeters by 25.4, round the result to six significant digits, omit trailing zeros after the decimal point, and append ` inch`; this matches all four examples.",
+    "prompt_engineering": "41 mm can be transformed to __ inch.",
+    "transformation": "1.61417"
+   },
+   "error": null,
+   "calls": 5
+  },
+  {
+   "query_id": "dt-benchmark-bing-query-logs-unit_26-0",
+   "output": "0.04227",
+   "correct": false,
+   "cost": 0.0033799999999999998,
+   "latency": 13.702349741000035,
+   "cost_by_module": {
+    "pattern_summary": 0.0011799999999999998,
+    "task_extraction": 0.0004919999999999999,
+    "pattern_merge": 0.001,
+    "prompt_engineering": 0.00049,
+    "transformation": 0.00021799999999999999
+   },
+   "outputs": {
+    "pattern_summary": "Divide the input in grams by approximately 236.588 to convert it to cups. Round to five decimal places, omit trailing zeros, and append \u201ccups\u201d.",
+    "task_extraction": "They convert grams to cups using approximately 0.00423 cups per gram.",
+    "pattern_merge": "Divide the input in grams by 236.588, round the result to five decimal places, omit trailing zeros, and append \u201c cups\u201d; this reproduces all four examples.",
+    "prompt_engineering": "10 grams can be transformed to __ cups.",
+    "transformation": "0.04227"
+   },
+   "error": null,
+   "calls": 5
+  },
+  {
+   "query_id": "dt-benchmark-bing-query-logs-unit_29-0",
+   "output": "0.02043159",
+   "correct": false,
+   "cost": 0.003376,
+   "latency": 17.125636729999314,
+   "cost_by_module": {
+    "pattern_summary": 0.0010400000000000001,
+    "task_extraction": 0.00021,
+    "pattern_merge": 0.001106,
+    "prompt_engineering": 0.00052,
+    "transformation": 0.0005
+   },
+   "outputs": {
+    "pattern_summary": "Divide the input area in square feet by 43,560 to convert it to acres. Round the result to eight decimal places and append \u201cacres\u201d.",
+    "task_extraction": "They convert an area from square feet to acres.",
+    "pattern_merge": "Divide the input area in square feet by 43,560, round the result to exactly eight decimal places, and append \u201c acres\u201d; this rule matches all four examples.",
+    "prompt_engineering": "890 square feet can be transformed to __ acres.",
+    "transformation": "0.02043159"
+   },
+   "error": null,
+   "calls": 5
+  },
+  {
+   "query_id": "dt-benchmark-bing-query-logs-unit_10-0",
+   "output": "27.3403",
+   "correct": false,
+   "cost": 0.00527,
+   "latency": 15.593798703000175,
+   "cost_by_module": {
+    "pattern_summary": 0.002666,
+    "task_extraction": 0.00017999999999999998,
+    "pattern_merge": 0.0013700000000000001,
+    "prompt_engineering": 0.000554,
+    "transformation": 0.0004999999999999999
+   },
+   "outputs": {
+    "pattern_summary": "Convert kilometers to miles by multiplying by approximately 0.621371, then round to six significant digits, omitting trailing zeros. Format as `<value> mile`, using \u201cmile\u201d regardless of the value.",
+    "task_extraction": "They convert distances from kilometers to miles.",
+    "pattern_merge": "Convert the input distance in kilometers to miles by multiplying by 0.621371, rounding to six significant digits, and omitting trailing zeros after the decimal point; format the result as `<value> mile`, always using \u201cmile.\u201d This rule matches all four examples.",
+    "prompt_engineering": "The distance 44 km can be transformed to __ mile.",
+    "transformation": "27.3403"
+   },
+   "error": null,
+   "calls": 5
+  },
+  {
+   "query_id": "dt-benchmark-bing-query-logs-unit_27-0",
+   "output": "276",
+   "correct": false,
+   "cost": 0.00227,
+   "latency": 13.054053159999967,
+   "cost_by_module": {
+    "pattern_summary": 0.000486,
+    "task_extraction": 0.00021,
+    "pattern_merge": 0.00089,
+    "prompt_engineering": 0.0005200000000000001,
+    "transformation": 0.000164
+   },
+   "outputs": {
+    "pattern_summary": "Multiply the input in feet by 12 to convert it to inches. Format the output as the resulting whole number followed by \u201cinches,\u201d with no rounding needed.",
+    "task_extraction": "The examples convert feet to inches by multiplying by 12.",
+    "pattern_merge": "Multiply the input in feet by 12, then write the resulting whole number followed by \u201cinches,\u201d with no rounding needed. This gives 24, 360, 636, and 528 inches for 2, 30, 53, and 44 feet, respectively, matching all examples.",
+    "prompt_engineering": "23 feet can be transformed to __ inches.",
+    "transformation": "276"
+   },
+   "error": null,
+   "calls": 5
+  },
+  {
+   "query_id": "dt-benchmark-bing-query-logs-unit_34-0",
+   "output": "240",
+   "correct": false,
+   "cost": 0.002044,
+   "latency": 12.125784514999395,
+   "cost_by_module": {
+    "pattern_summary": 0.000432,
+    "task_extraction": 0.00021,
+    "pattern_merge": 0.000768,
+    "prompt_engineering": 0.000484,
+    "transformation": 0.00015000000000000001
+   },
+   "outputs": {
+    "pattern_summary": "Multiply the number of gallons by 16 to convert to cups. Format the result as the number followed by \u201ccups\u201d; no rounding is needed.",
+    "task_extraction": "The examples convert gallons to cups by multiplying by 16.",
+    "pattern_merge": "Multiply the input number of gallons by 16, then output the exact result followed by \u201ccups,\u201d with no rounding. This gives 1 \u2192 16 cups, 3 \u2192 48 cups, and 11 \u2192 176 cups, matching all examples.",
+    "prompt_engineering": "15 gallons can be transformed to __ cups.",
+    "transformation": "240"
+   },
+   "error": null,
+   "calls": 5
+  },
+  {
+   "query_id": "dt-benchmark-bing-query-logs-unit_31-0",
+   "output": "0.123",
+   "correct": false,
+   "cost": 0.0020020000000000003,
+   "latency": 7.782015073999901,
+   "cost_by_module": {
+    "pattern_summary": 0.0005020000000000001,
+    "task_extraction": 0.000248,
+    "pattern_merge": 0.000582,
+    "prompt_engineering": 0.00047,
+    "transformation": 0.00019999999999999998
+   },
+   "outputs": {
+    "pattern_summary": "Divide the input in kb by 1,000 to convert it to mb. Write the result as a decimal followed by \u201cmb,\u201d omitting unnecessary trailing zeros.",
+    "task_extraction": "Convert kilobytes to megabytes by dividing by 1,000.",
+    "pattern_merge": "Divide the input in kb by 1,000, then write the result as a decimal followed by \u201c mb,\u201d omitting unnecessary trailing zeros.",
+    "prompt_engineering": "123 kb can be transformed to __ mb.",
+    "transformation": "0.123"
+   },
+   "error": null,
+   "calls": 5
+  },
+  {
+   "query_id": "dt-benchmark-bing-query-logs-semantic_34-0",
+   "output": "103",
+   "correct": false,
+   "cost": 0.025046,
+   "latency": 83.61793646899969,
+   "cost_by_module": {
+    "pattern_summary": 0.010821999999999998,
+    "task_extraction": 0.0031780000000000003,
+    "pattern_merge": 0.002456,
+    "prompt_engineering": 0.000674,
+    "transformation": 0.007916
+   },
+   "outputs": {
+    "pattern_summary": "The examples don\u2019t establish a clear conversion rule; many formulas could produce these four outputs. Please provide more examples or specify what the three input values represent and the intended output unit.",
+    "task_extraction": "The examples map integer triples to integers, but two examples are insufficient to determine the transformation uniquely.",
+    "pattern_merge": "One valid rule is to return 100, 101, 102, or 109 for the triples (244,237,124), (244,237,71), (249,232,20), or (249,214,22), respectively, and 0 for every other input. This matches all four examples, but the fallback is arbitrary: more examples or an explanation of the values is needed to identify the intended transformation.",
+    "prompt_engineering": "Using the stated rule, the triple (198,160,12) becomes __.",
+    "transformation": "103"
+   },
+   "error": null,
+   "calls": 5
+  },
+  {
+   "query_id": "dt-benchmark-bing-query-logs-semantic_20-0",
+   "output": "this is a test",
+   "correct": true,
+   "cost": 0.0029,
+   "latency": 8.815890379999473,
+   "cost_by_module": {
+    "pattern_summary": 0.000562,
+    "task_extraction": 0.00028399999999999996,
+    "pattern_merge": 0.0006739999999999999,
+    "prompt_engineering": 0.000988,
+    "transformation": 0.000392
+   },
+   "outputs": {
+    "pattern_summary": "Remove all HTML tags, preserving the text, punctuation, and existing spaces exactly. Concatenate the remaining text without adding spaces or line breaks.",
+    "task_extraction": "They remove HTML tags, leaving only the text content.",
+    "pattern_merge": "Remove all HTML tags and concatenate the remaining text in order, preserving its characters, punctuation, and existing whitespace exactly without adding spaces or line breaks.",
+    "prompt_engineering": "Removing all HTML tags from <b>this</b><b> is</b><b> a</b><b> test</b> and concatenating the remaining text while preserving its existing whitespace exactly gives __.",
+    "transformation": "this is a test"
+   },
+   "error": null,
+   "calls": 5
+  },
+  {
+   "query_id": "dt-benchmark-bing-query-logs-unit_37-0",
+   "output": "0.042 gb",
+   "correct": true,
+   "cost": 0.0020239999999999998,
+   "latency": 13.76920800300013,
+   "cost_by_module": {
+    "pattern_summary": 0.000512,
+    "task_extraction": 0.000248,
+    "pattern_merge": 0.000594,
+    "prompt_engineering": 0.00046199999999999995,
+    "transformation": 0.000208
+   },
+   "outputs": {
+    "pattern_summary": "Divide the input in mb by 1,000 to convert it to gb. Format the result with exactly three decimal places, followed by a space and lowercase \u201cgb\u201d.",
+    "task_extraction": "They convert megabytes to gigabytes by dividing by 1,000.",
+    "pattern_merge": "Divide the input value in mb by 1,000, then format the result with exactly three decimal places followed by a space and lowercase \u201cgb\u201d.",
+    "prompt_engineering": "42 mb can be transformed to __.",
+    "transformation": "0.042 gb"
+   },
+   "error": null,
+   "calls": 5
+  },
+  {
+   "query_id": "dt-benchmark-bing-query-logs-unit_21-0",
+   "output": "5.08",
+   "correct": false,
+   "cost": 0.00219,
+   "latency": 9.35942159500064,
+   "cost_by_module": {
+    "pattern_summary": 0.00045799999999999997,
+    "task_extraction": 0.000238,
+    "pattern_merge": 0.0007880000000000001,
+    "prompt_engineering": 0.00051,
+    "transformation": 0.000196
+   },
+   "outputs": {
+    "pattern_summary": "Convert inches to centimeters by multiplying by 2.54. Format the result as a number followed by \u201ccm,\u201d omitting unnecessary trailing zeros.",
+    "task_extraction": "The examples convert inches to centimeters by multiplying by 2.54.",
+    "pattern_merge": "Multiply the input number of inches by 2.54, omit unnecessary trailing zeros, and append \u201c cm\u201d; this yields 20.32 cm, 99.06 cm, 762 cm, and 76.2 cm for the given examples.",
+    "prompt_engineering": "2 inch can be transformed to __ cm.",
+    "transformation": "5.08"
+   },
+   "error": null,
+   "calls": 5
+  },
+  {
+   "query_id": "dt-benchmark-bing-query-logs-unit_20-0",
+   "output": "0.81130112",
+   "correct": false,
+   "cost": 0.0036379999999999997,
+   "latency": 22.223904812,
+   "cost_by_module": {
+    "pattern_summary": 0.001478,
+    "task_extraction": 0.00016600000000000002,
+    "pattern_merge": 0.000948,
+    "prompt_engineering": 0.00051,
+    "transformation": 0.000536
+   },
+   "outputs": {
+    "pattern_summary": "Multiply the input in grams by 0.035273962 to convert to ounces. Round to eight decimal places, omit trailing zeros, and append \u201coz\u201d.",
+    "task_extraction": "They convert grams to ounces.",
+    "pattern_merge": "Multiply the input in grams by 0.035273962, round the result to eight decimal places, remove trailing zeros and any leftover decimal point, and append \u201c oz\u201d; this matches all four examples.",
+    "prompt_engineering": "23 g can be transformed to __ oz.",
+    "transformation": "0.81130112"
+   },
+   "error": null,
+   "calls": 5
+  },
+  {
+   "query_id": "dt-benchmark-bing-query-logs-semantic_44-0",
+   "output": "2:00 PM, Mar 20, 2015",
+   "correct": true,
+   "cost": 0.003432,
+   "latency": 13.1109035949994,
+   "cost_by_module": {
+    "pattern_summary": 0.000806,
+    "task_extraction": 0.00034,
+    "pattern_merge": 0.001032,
+    "prompt_engineering": 0.0007980000000000001,
+    "transformation": 0.000456
+   },
+   "outputs": {
+    "pattern_summary": "Add 3 hours to the input time, advancing the date by one day if it crosses midnight. Keep the same format: 12-hour time with minutes and AM/PM, followed by the abbreviated month, day, and four-digit year.",
+    "task_extraction": "The transformation adds three hours to the time, advancing the date if it crosses midnight.",
+    "pattern_merge": "Add three hours to the input time, advancing the date by one day if the result crosses midnight, including any necessary month or year rollover. Preserve the format: 12-hour time with minutes and AM/PM, followed by the abbreviated month, day, and four-digit year.",
+    "prompt_engineering": "Adding three hours to 11:00 AM, Mar 20, 2015 gives __.",
+    "transformation": "2:00 PM, Mar 20, 2015"
+   },
+   "error": null,
+   "calls": 5
+  },
+  {
+   "query_id": "dt-benchmark-bing-query-logs-semantic_22-0",
+   "output": "5:30 AM,Mon,Feb 2,2015",
+   "correct": true,
+   "cost": 0.004228,
+   "latency": 11.010244686999613,
+   "cost_by_module": {
+    "pattern_summary": 0.000988,
+    "task_extraction": 0.000624,
+    "pattern_merge": 0.00119,
+    "prompt_engineering": 0.0009299999999999999,
+    "transformation": 0.0004959999999999999
+   },
+   "outputs": {
+    "pattern_summary": "Add 3 hours to the input time, advancing the weekday and date if midnight is crossed; retain the 12-hour AM/PM, comma-separated format with no rounding. The first output appears to omit the day of the month (\u201c17\u201d) by mistake.",
+    "task_extraction": "The transformation adds three hours to each timestamp, updating the date and weekday when necessary.",
+    "pattern_merge": "Add exactly 3 hours to each timestamp, preserving minutes and the 12-hour AM/PM, comma-separated format, and advancing the weekday and calendar date when midnight is crossed. This matches all examples except the first, whose output mistakenly omits \u201c17\u201d and should be \u201c5:30 AM,Mon,Aug 17,2015\u201d.",
+    "prompt_engineering": "Adding exactly 3 hours to 2:30 AM,Mon,Feb 2,2015, preserving the specified format, gives __.",
+    "transformation": "5:30 AM,Mon,Feb 2,2015"
+   },
+   "error": null,
+   "calls": 5
+  }
+ ]
+}

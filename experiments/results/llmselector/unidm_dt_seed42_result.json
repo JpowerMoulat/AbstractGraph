@@ -1,0 +1,355 @@
+{
+ "benchmark": "unidm_dt",
+ "split": "bing",
+ "version": "unidm_dt-55ec01384347",
+ "search": {
+  "gamma": 2.0,
+  "alpha": 1.0,
+  "beta": 2.0,
+  "seed": 42,
+  "cap": 10,
+  "diagnoser_model": "claude-haiku-5-5"
+ },
+ "effort": "low",
+ "model_pool": [
+  {
+   "name": "qwen3.7-flash",
+   "vendor": "Dashscope",
+   "price_in": 0.03,
+   "price_out": 0.13
+  },
+  {
+   "name": "deepseek-v4.1-flash",
+   "vendor": "Dashscope",
+   "price_in": 0.15,
+   "price_out": 0.6
+  },
+  {
+   "name": "claude-haiku-5-5",
+   "vendor": "Anthropic",
+   "price_in": 0.1,
+   "price_out": 0.5
+  },
+  {
+   "name": "gpt-6.1-sol",
+   "vendor": "OpenAI",
+   "price_in": 2.0,
+   "price_out": 10.0
+  }
+ ],
+ "modules": [
+  "pattern_summary",
+  "task_extraction",
+  "pattern_merge",
+  "prompt_engineering",
+  "transformation"
+ ],
+ "queries": 102,
+ "stop_reason": "converged",
+ "stop_detail": "the allocation did not change over the last 6 steps",
+ "final": {
+  "config": {
+   "pattern_summary": "gpt-6.1-sol",
+   "task_extraction": "qwen3.7-flash",
+   "pattern_merge": "qwen3.7-flash",
+   "prompt_engineering": "claude-haiku-5-5",
+   "transformation": "gpt-6.1-sol"
+  },
+  "observed_queries": 102,
+  "observed_accuracy": 0.8431372549019608,
+  "observed_mean_cost": 0.0023056546078431372
+ },
+ "allocation_trace": [
+  [
+   "deepseek-v4.1-flash",
+   "qwen3.7-flash",
+   "claude-haiku-5-5",
+   "qwen3.7-flash",
+   "deepseek-v4.1-flash"
+  ],
+  [
+   "gpt-6.1-sol",
+   "qwen3.7-flash",
+   "claude-haiku-5-5",
+   "qwen3.7-flash",
+   "deepseek-v4.1-flash"
+  ],
+  [
+   "gpt-6.1-sol",
+   "qwen3.7-flash",
+   "claude-haiku-5-5",
+   "qwen3.7-flash",
+   "deepseek-v4.1-flash"
+  ],
+  [
+   "gpt-6.1-sol",
+   "qwen3.7-flash",
+   "deepseek-v4.1-flash",
+   "qwen3.7-flash",
+   "deepseek-v4.1-flash"
+  ],
+  [
+   "gpt-6.1-sol",
+   "qwen3.7-flash",
+   "deepseek-v4.1-flash",
+   "qwen3.7-flash",
+   "deepseek-v4.1-flash"
+  ],
+  [
+   "gpt-6.1-sol",
+   "qwen3.7-flash",
+   "deepseek-v4.1-flash",
+   "qwen3.7-flash",
+   "gpt-6.1-sol"
+  ],
+  [
+   "gpt-6.1-sol",
+   "qwen3.7-flash",
+   "deepseek-v4.1-flash",
+   "qwen3.7-flash",
+   "gpt-6.1-sol"
+  ],
+  [
+   "gpt-6.1-sol",
+   "qwen3.7-flash",
+   "deepseek-v4.1-flash",
+   "qwen3.7-flash",
+   "gpt-6.1-sol"
+  ],
+  [
+   "gpt-6.1-sol",
+   "qwen3.7-flash",
+   "qwen3.7-flash",
+   "qwen3.7-flash",
+   "gpt-6.1-sol"
+  ],
+  [
+   "gpt-6.1-sol",
+   "qwen3.7-flash",
+   "qwen3.7-flash",
+   "claude-haiku-5-5",
+   "gpt-6.1-sol"
+  ],
+  [
+   "gpt-6.1-sol",
+   "qwen3.7-flash",
+   "qwen3.7-flash",
+   "claude-haiku-5-5",
+   "gpt-6.1-sol"
+  ],
+  [
+   "gpt-6.1-sol",
+   "qwen3.7-flash",
+   "qwen3.7-flash",
+   "claude-haiku-5-5",
+   "gpt-6.1-sol"
+  ],
+  [
+   "gpt-6.1-sol",
+   "qwen3.7-flash",
+   "qwen3.7-flash",
+   "claude-haiku-5-5",
+   "gpt-6.1-sol"
+  ],
+  [
+   "gpt-6.1-sol",
+   "qwen3.7-flash",
+   "qwen3.7-flash",
+   "claude-haiku-5-5",
+   "gpt-6.1-sol"
+  ],
+  [
+   "gpt-6.1-sol",
+   "qwen3.7-flash",
+   "qwen3.7-flash",
+   "claude-haiku-5-5",
+   "gpt-6.1-sol"
+  ]
+ ],
+ "steps": [
+  {
+   "step": 1,
+   "module": "pattern_summary",
+   "from": [
+    "deepseek-v4.1-flash",
+    "qwen3.7-flash",
+    "claude-haiku-5-5",
+    "qwen3.7-flash",
+    "deepseek-v4.1-flash"
+   ],
+   "spend_after": 5.928199050000005
+  },
+  {
+   "step": 2,
+   "module": "task_extraction",
+   "from": [
+    "gpt-6.1-sol",
+    "qwen3.7-flash",
+    "claude-haiku-5-5",
+    "qwen3.7-flash",
+    "deepseek-v4.1-flash"
+   ],
+   "spend_after": 5.928199050000005
+  },
+  {
+   "step": 3,
+   "module": "pattern_merge",
+   "from": [
+    "gpt-6.1-sol",
+    "qwen3.7-flash",
+    "claude-haiku-5-5",
+    "qwen3.7-flash",
+    "deepseek-v4.1-flash"
+   ],
+   "spend_after": 5.928199050000005
+  },
+  {
+   "step": 4,
+   "module": "prompt_engineering",
+   "from": [
+    "gpt-6.1-sol",
+    "qwen3.7-flash",
+    "deepseek-v4.1-flash",
+    "qwen3.7-flash",
+    "deepseek-v4.1-flash"
+   ],
+   "spend_after": 5.928199050000005
+  },
+  {
+   "step": 5,
+   "module": "transformation",
+   "from": [
+    "gpt-6.1-sol",
+    "qwen3.7-flash",
+    "deepseek-v4.1-flash",
+    "qwen3.7-flash",
+    "deepseek-v4.1-flash"
+   ],
+   "spend_after": 5.928199050000005
+  },
+  {
+   "step": 6,
+   "module": "pattern_summary",
+   "from": [
+    "gpt-6.1-sol",
+    "qwen3.7-flash",
+    "deepseek-v4.1-flash",
+    "qwen3.7-flash",
+    "gpt-6.1-sol"
+   ],
+   "spend_after": 5.928199050000005
+  },
+  {
+   "step": 7,
+   "module": "task_extraction",
+   "from": [
+    "gpt-6.1-sol",
+    "qwen3.7-flash",
+    "deepseek-v4.1-flash",
+    "qwen3.7-flash",
+    "gpt-6.1-sol"
+   ],
+   "spend_after": 5.928199050000005
+  },
+  {
+   "step": 8,
+   "module": "pattern_merge",
+   "from": [
+    "gpt-6.1-sol",
+    "qwen3.7-flash",
+    "deepseek-v4.1-flash",
+    "qwen3.7-flash",
+    "gpt-6.1-sol"
+   ],
+   "spend_after": 5.928199050000005
+  },
+  {
+   "step": 9,
+   "module": "prompt_engineering",
+   "from": [
+    "gpt-6.1-sol",
+    "qwen3.7-flash",
+    "qwen3.7-flash",
+    "qwen3.7-flash",
+    "gpt-6.1-sol"
+   ],
+   "spend_after": 5.928199050000005
+  },
+  {
+   "step": 10,
+   "module": "transformation",
+   "from": [
+    "gpt-6.1-sol",
+    "qwen3.7-flash",
+    "qwen3.7-flash",
+    "claude-haiku-5-5",
+    "gpt-6.1-sol"
+   ],
+   "spend_after": 5.928199050000005
+  },
+  {
+   "step": 11,
+   "module": "pattern_summary",
+   "from": [
+    "gpt-6.1-sol",
+    "qwen3.7-flash",
+    "qwen3.7-flash",
+    "claude-haiku-5-5",
+    "gpt-6.1-sol"
+   ],
+   "spend_after": 6.077263620000005
+  },
+  {
+   "step": 12,
+   "module": "task_extraction",
+   "from": [
+    "gpt-6.1-sol",
+    "qwen3.7-flash",
+    "qwen3.7-flash",
+    "claude-haiku-5-5",
+    "gpt-6.1-sol"
+   ],
+   "spend_after": 6.544437100000005
+  },
+  {
+   "step": 13,
+   "module": "pattern_merge",
+   "from": [
+    "gpt-6.1-sol",
+    "qwen3.7-flash",
+    "qwen3.7-flash",
+    "claude-haiku-5-5",
+    "gpt-6.1-sol"
+   ],
+   "spend_after": 7.050212800000006
+  },
+  {
+   "step": 14,
+   "module": "prompt_engineering",
+   "from": [
+    "gpt-6.1-sol",
+    "qwen3.7-flash",
+    "qwen3.7-flash",
+    "claude-haiku-5-5",
+    "gpt-6.1-sol"
+   ],
+   "spend_after": 7.050212800000006
+  }
+ ],
+ "billed": {
+  "pipeline": 5.417134800000003,
+  "diagnoser": 1.6330780000000025,
+  "total": 7.050212800000006
+ },
+ "attempts": 2,
+ "run_log": "/home/jonie/AbstractGraph/experiments/logs/llmselector_unidm_dt_20261125-112305_ac0dfa.jsonl",
+ "code": {
+  "abstract_graph.py": "164fc31a5973",
+  "run_log.py": "dacaef284406",
+  "llmselector.py": "3e6f4af9db41",
+  "unidm_dt.py": "3d2e7b8ef240",
+  "core.py": "c7e32d25973e",
+  "optimizer.py": "eed33c29bd45",
+  "diagnoser.py": "4a95179ed765"
+ }
+}

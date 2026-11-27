@@ -1,0 +1,10 @@
+.venv/
+__pycache__/
+*.egg-info/
+.env
+*.sqlite-wal
+*.sqlite-shm
+# BIRD databases: 1.4 GB, over GitHub's file limit; fetched again by experiments/fetch_data.py
+experiments/data/bird/databases/
+# Dry runs make no real LLM calls
+experiments/logs/*_dry.jsonl

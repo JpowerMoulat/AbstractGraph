@@ -1,0 +1,218 @@
+{
+ "benchmark": "unidm_di",
+ "split": "valid",
+ "version": "unidm_di-d82759e2c2d4",
+ "search": {
+  "gamma": 2.0,
+  "alpha": 1.0,
+  "beta": 2.0,
+  "seed": 43,
+  "cap": 4,
+  "diagnoser_model": "claude-haiku-5-5"
+ },
+ "effort": "low",
+ "model_pool": [
+  {
+   "name": "qwen3.7-flash",
+   "vendor": "Dashscope",
+   "price_in": 0.03,
+   "price_out": 0.13
+  },
+  {
+   "name": "deepseek-v4.1-flash",
+   "vendor": "Dashscope",
+   "price_in": 0.15,
+   "price_out": 0.6
+  },
+  {
+   "name": "claude-haiku-5-5",
+   "vendor": "Anthropic",
+   "price_in": 0.1,
+   "price_out": 0.5
+  },
+  {
+   "name": "gpt-6.1-sol",
+   "vendor": "OpenAI",
+   "price_in": 2.0,
+   "price_out": 10.0
+  }
+ ],
+ "modules": [
+  "data_parsing",
+  "prompt_engineering",
+  "imputation"
+ ],
+ "queries": 156,
+ "stop_reason": "converged",
+ "stop_detail": "the allocation did not change over the last 4 steps",
+ "final": {
+  "config": {
+   "data_parsing": "qwen3.7-flash",
+   "prompt_engineering": "claude-haiku-5-5",
+   "imputation": "claude-haiku-5-5"
+  },
+  "observed_queries": 156,
+  "observed_accuracy": 0.782051282051282,
+  "observed_mean_cost": 0.0003621826923076923
+ },
+ "allocation_trace": [
+  [
+   "qwen3.7-flash",
+   "deepseek-v4.1-flash",
+   "qwen3.7-flash"
+  ],
+  [
+   "qwen3.7-flash",
+   "deepseek-v4.1-flash",
+   "qwen3.7-flash"
+  ],
+  [
+   "qwen3.7-flash",
+   "deepseek-v4.1-flash",
+   "qwen3.7-flash"
+  ],
+  [
+   "qwen3.7-flash",
+   "deepseek-v4.1-flash",
+   "gpt-6.1-sol"
+  ],
+  [
+   "qwen3.7-flash",
+   "deepseek-v4.1-flash",
+   "gpt-6.1-sol"
+  ],
+  [
+   "qwen3.7-flash",
+   "claude-haiku-5-5",
+   "gpt-6.1-sol"
+  ],
+  [
+   "qwen3.7-flash",
+   "claude-haiku-5-5",
+   "claude-haiku-5-5"
+  ],
+  [
+   "qwen3.7-flash",
+   "claude-haiku-5-5",
+   "claude-haiku-5-5"
+  ],
+  [
+   "qwen3.7-flash",
+   "claude-haiku-5-5",
+   "claude-haiku-5-5"
+  ],
+  [
+   "qwen3.7-flash",
+   "claude-haiku-5-5",
+   "claude-haiku-5-5"
+  ]
+ ],
+ "steps": [
+  {
+   "step": 1,
+   "module": "data_parsing",
+   "from": [
+    "qwen3.7-flash",
+    "deepseek-v4.1-flash",
+    "qwen3.7-flash"
+   ],
+   "spend_after": 0.8673085699999994
+  },
+  {
+   "step": 2,
+   "module": "prompt_engineering",
+   "from": [
+    "qwen3.7-flash",
+    "deepseek-v4.1-flash",
+    "qwen3.7-flash"
+   ],
+   "spend_after": 1.5045042399999988
+  },
+  {
+   "step": 3,
+   "module": "imputation",
+   "from": [
+    "qwen3.7-flash",
+    "deepseek-v4.1-flash",
+    "qwen3.7-flash"
+   ],
+   "spend_after": 1.684707939999997
+  },
+  {
+   "step": 4,
+   "module": "data_parsing",
+   "from": [
+    "qwen3.7-flash",
+    "deepseek-v4.1-flash",
+    "gpt-6.1-sol"
+   ],
+   "spend_after": 1.9823697399999967
+  },
+  {
+   "step": 5,
+   "module": "prompt_engineering",
+   "from": [
+    "qwen3.7-flash",
+    "deepseek-v4.1-flash",
+    "gpt-6.1-sol"
+   ],
+   "spend_after": 2.2605242399999974
+  },
+  {
+   "step": 6,
+   "module": "imputation",
+   "from": [
+    "qwen3.7-flash",
+    "claude-haiku-5-5",
+    "gpt-6.1-sol"
+   ],
+   "spend_after": 2.3584582899999993
+  },
+  {
+   "step": 7,
+   "module": "data_parsing",
+   "from": [
+    "qwen3.7-flash",
+    "claude-haiku-5-5",
+    "claude-haiku-5-5"
+   ],
+   "spend_after": 2.735893290000002
+  },
+  {
+   "step": 8,
+   "module": "prompt_engineering",
+   "from": [
+    "qwen3.7-flash",
+    "claude-haiku-5-5",
+    "claude-haiku-5-5"
+   ],
+   "spend_after": 2.766958790000002
+  },
+  {
+   "step": 9,
+   "module": "imputation",
+   "from": [
+    "qwen3.7-flash",
+    "claude-haiku-5-5",
+    "claude-haiku-5-5"
+   ],
+   "spend_after": 2.766958790000002
+  }
+ ],
+ "billed": {
+  "pipeline": 1.842973889999994,
+  "diagnoser": 0.9239849000000016,
+  "total": 2.7669587899999954
+ },
+ "attempts": 1,
+ "run_log": "/home/jonie/AbstractGraph/experiments/logs/llmselector_unidm_di_20261125-003515_18082e.jsonl",
+ "code": {
+  "abstract_graph.py": "164fc31a5973",
+  "run_log.py": "dacaef284406",
+  "llmselector.py": "3e6f4af9db41",
+  "unidm_di.py": "4013e9876dab",
+  "core.py": "c7e32d25973e",
+  "optimizer.py": "eed33c29bd45",
+  "diagnoser.py": "4a95179ed765"
+ }
+}
