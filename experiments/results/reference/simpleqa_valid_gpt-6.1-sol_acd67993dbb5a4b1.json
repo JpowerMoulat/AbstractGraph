@@ -1,0 +1,2549 @@
+{
+ "benchmark": "simpleqa",
+ "version": "simpleqa-37972c484c1b",
+ "split": "valid",
+ "model": "gpt-6.1-sol",
+ "price_in": 2.0,
+ "price_out": 10.0,
+ "effort": "low",
+ "queries": 120,
+ "assignment": {
+  "analyst": "gpt-6.1-sol",
+  "generator": "gpt-6.1-sol",
+  "verifier": "gpt-6.1-sol",
+  "formatter": "gpt-6.1-sol"
+ },
+ "summary": {
+  "queries": 120,
+  "accuracy": 0.5833333333333334,
+  "mean_cost": 0.004290766666666667,
+  "mean_latency": 15.416045229483386,
+  "errors": 0
+ },
+ "billed": 0.5148919999999999,
+ "attempts": 1,
+ "created": "2026-11-27 12:21:29",
+ "run_log": "/home/jonie/AbstractGraph/experiments/logs/reference_simpleqa_20261127-122009_5a9b32.jsonl",
+ "results": [
+  {
+   "query_id": "sq-3641",
+   "output": "Answer: 85.31%",
+   "correct": true,
+   "cost": 0.0030239999999999998,
+   "latency": 14.362088136000239,
+   "cost_by_module": {
+    "analyst": 0.0005659999999999999,
+    "generator": 0.00125,
+    "verifier": 0.00096,
+    "formatter": 0.000248
+   },
+   "outputs": {
+    "analyst": "Type: Number (percentage).\nConditions: The voter turnout in the 1989 Argentine general election.\nPrecision: The reported turnout percentage, including any decimal places.",
+    "generator": "1. 85.31% -- Reported voter turnout for the election.",
+    "verifier": "85.31%",
+    "formatter": "Answer: 85.31%"
+   },
+   "error": null,
+   "calls": 4
+  },
+  {
+   "query_id": "sq-3880",
+   "output": "Answer: Ankara",
+   "correct": true,
+   "cost": 0.005848,
+   "latency": 22.69335164899985,
+   "cost_by_module": {
+    "analyst": 0.00053,
+    "generator": 0.002126,
+    "verifier": 0.002986,
+    "formatter": 0.000206
+   },
+   "outputs": {
+    "analyst": "Type: Place (city).\nConditions: The city where mathematician Iossif Ostrovskii died.\nPrecision: City name only.",
+    "generator": "1. Kharkiv -- Most likely his place of death.\n2. Ankara -- Alternative; he worked at Bilkent University.",
+    "verifier": "Ankara",
+    "formatter": "Answer: Ankara"
+   },
+   "error": null,
+   "calls": 4
+  },
+  {
+   "query_id": "sq-3933",
+   "output": "Answer: 1616",
+   "correct": true,
+   "cost": 0.002414,
+   "latency": 13.03635956800008,
+   "cost_by_module": {
+    "analyst": 0.0005200000000000001,
+    "generator": 0.001014,
+    "verifier": 0.0006540000000000001,
+    "formatter": 0.000226
+   },
+   "outputs": {
+    "analyst": "Type: Date.\nConditions: The founding year of the municipality of San Jer\u00f3nimo in Antioquia, Colombia.\nPrecision: Year only.",
+    "generator": "1. 1616 -- Founded by Francisco de Herrera y Campuzano.",
+    "verifier": "1616",
+    "formatter": "Answer: 1616"
+   },
+   "error": null,
+   "calls": 4
+  },
+  {
+   "query_id": "sq-3503",
+   "output": "Answer: Marais Viljoen",
+   "correct": true,
+   "cost": 0.002768,
+   "latency": 12.342688032999831,
+   "cost_by_module": {
+    "analyst": 0.0007160000000000001,
+    "generator": 0.0009140000000000001,
+    "verifier": 0.0008979999999999999,
+    "formatter": 0.00023999999999999998
+   },
+   "outputs": {
+    "analyst": "Type: A person\u2019s name and surname.\nConditions: A former President of South Africa who died on January 4, 2007, and received a state funeral.\nPrecision: The person\u2019s given name and surname.",
+    "generator": "1. Marais Viljoen -- Former South African State President; died January 4, 2007, and received a state funeral.",
+    "verifier": "Marais Viljoen",
+    "formatter": "Answer: Marais Viljoen"
+   },
+   "error": null,
+   "calls": 4
+  },
+  {
+   "query_id": "sq-4254",
+   "output": "Answer: Fenerbah\u00e7e",
+   "correct": false,
+   "cost": 0.004722,
+   "latency": 16.028113117999965,
+   "cost_by_module": {
+    "analyst": 0.000504,
+    "generator": 0.002206,
+    "verifier": 0.0017719999999999997,
+    "formatter": 0.00023999999999999998
+   },
+   "outputs": {
+    "analyst": "Type: A team.\nConditions: Won the 2013\u201314 CEV Challenge Cup.\nPrecision: The team\u2019s name.",
+    "generator": "1. Fenerbah\u00e7e -- Won the men\u2019s 2013\u201314 CEV Challenge Cup.\n2. Zarechie Odintsovo -- Won the women\u2019s 2013\u201314 CEV Challenge Cup.",
+    "verifier": "Fenerbah\u00e7e",
+    "formatter": "Answer: Fenerbah\u00e7e"
+   },
+   "error": null,
+   "calls": 4
+  },
+  {
+   "query_id": "sq-182",
+   "output": "Answer: Season 1, Episode 2",
+   "correct": false,
+   "cost": 0.0053560000000000005,
+   "latency": 24.923466479000126,
+   "cost_by_module": {
+    "analyst": 0.000672,
+    "generator": 0.0022040000000000002,
+    "verifier": 0.0022040000000000002,
+    "formatter": 0.000276
+   },
+   "outputs": {
+    "analyst": "Type: A season number and episode number.\nConditions: The episode of the British drama series Happy Valley in which Kirsten McAskill is murdered by Royce.\nPrecision: The exact season and episode numbers.",
+    "generator": "1. Season 1, Episode 2 -- Tommy Lee Royce kills Kirsten during a traffic stop.",
+    "verifier": "Season 1, Episode 2",
+    "formatter": "Answer: Season 1, Episode 2"
+   },
+   "error": null,
+   "calls": 4
+  },
+  {
+   "query_id": "sq-38",
+   "output": "Answer: Alexandra Nazarova and Maxim Nikitin",
+   "correct": false,
+   "cost": 0.010748,
+   "latency": 47.18811878100041,
+   "cost_by_module": {
+    "analyst": 0.000702,
+    "generator": 0.007216,
+    "verifier": 0.002552,
+    "formatter": 0.000278
+   },
+   "outputs": {
+    "analyst": "Type: Two people\u2019s names.\nConditions: The figure-skating pair who placed 21st in ice dance at the Beijing 2022 Winter Olympics.\nPrecision: Each skater\u2019s first name and surname.",
+    "generator": "1. Alexandra Nazarova and Maxim Nikitin -- Ukrainian ice dancers who placed 21st at Beijing 2022.",
+    "verifier": "Alexandra Nazarova and Maxim Nikitin",
+    "formatter": "Answer: Alexandra Nazarova and Maxim Nikitin"
+   },
+   "error": null,
+   "calls": 4
+  },
+  {
+   "query_id": "sq-3860",
+   "output": "Answer: 1917",
+   "correct": true,
+   "cost": 0.002002,
+   "latency": 11.987447114000133,
+   "cost_by_module": {
+    "analyst": 0.000474,
+    "generator": 0.0007000000000000001,
+    "verifier": 0.000602,
+    "formatter": 0.000226
+   },
+   "outputs": {
+    "analyst": "Type: Date.\nConditions: The year Leo Strauss graduated from the Gymnasium Philippinum.\nPrecision: Year only.",
+    "generator": "1. 1917 -- Graduated from Gymnasium Philippinum in Marburg.",
+    "verifier": "1917",
+    "formatter": "Answer: 1917"
+   },
+   "error": null,
+   "calls": 4
+  },
+  {
+   "query_id": "sq-754",
+   "output": "Answer: Leukemia",
+   "correct": true,
+   "cost": 0.002246,
+   "latency": 11.56849400900046,
+   "cost_by_module": {
+    "analyst": 0.000516,
+    "generator": 0.000912,
+    "verifier": 0.0006000000000000001,
+    "formatter": 0.00021799999999999999
+   },
+   "outputs": {
+    "analyst": "Type: A cause of death.\nConditions: Must be the cause of Stephen Resnick\u2019s death.\nPrecision: The specific reported medical cause.",
+    "generator": "1. Leukemia -- Reported cause of his death on January 2, 2013.",
+    "verifier": "Leukemia",
+    "formatter": "Answer: Leukemia"
+   },
+   "error": null,
+   "calls": 4
+  },
+  {
+   "query_id": "sq-3497",
+   "output": "Answer: 1949",
+   "correct": true,
+   "cost": 0.00311,
+   "latency": 13.720173198999873,
+   "cost_by_module": {
+    "analyst": 0.0006460000000000001,
+    "generator": 0.00139,
+    "verifier": 0.000848,
+    "formatter": 0.000226
+   },
+   "outputs": {
+    "analyst": "Type: Date.\nConditions: The publication date of Pauline Gracia Beery Mack\u2019s \u201cCalories Make a Difference: Report of Studies on Three Groups of Children.\u201d\nPrecision: Year only.",
+    "generator": "1. 1949 -- Recalled publication year of Mack\u2019s report.",
+    "verifier": "1949",
+    "formatter": "Answer: 1949"
+   },
+   "error": null,
+   "calls": 4
+  },
+  {
+   "query_id": "sq-229",
+   "output": "Answer: 3 episodes",
+   "correct": false,
+   "cost": 0.006162,
+   "latency": 28.715710712000146,
+   "cost_by_module": {
+    "analyst": 0.000526,
+    "generator": 0.002402,
+    "verifier": 0.0030080000000000003,
+    "formatter": 0.000226
+   },
+   "outputs": {
+    "analyst": "Type: Number of episodes.\nConditions: Episodes of \u201cRoar\u201d in which Gabrielle Fitzpatrick starred.\nPrecision: Exact episode count.",
+    "generator": "1. 2 episodes -- Played Molly in the 1997 series.\n2. 3 episodes -- Alternative recollection of her recurring role.",
+    "verifier": "3 episodes",
+    "formatter": "Answer: 3 episodes"
+   },
+   "error": null,
+   "calls": 4
+  },
+  {
+   "query_id": "sq-509",
+   "output": "Answer: Guy Montgomery",
+   "correct": true,
+   "cost": 0.005396,
+   "latency": 19.325425280000673,
+   "cost_by_module": {
+    "analyst": 0.000692,
+    "generator": 0.002466,
+    "verifier": 0.002022,
+    "formatter": 0.000216
+   },
+   "outputs": {
+    "analyst": "Type: A person.\nConditions: Rose Matafeo joined them in July 2020 on the comedy show Tiny Tour of Aotearoa, traveling across New Zealand.\nPrecision: The person\u2019s full name.",
+    "generator": "1. Guy Montgomery -- New Zealand comedian associated with the Tiny Tour of Aotearoa.\n2. Alice Snedden -- Matafeo\u2019s frequent comedy collaborator and podcast co-host.\n3. Guy Williams -- New Zealand comedian and television presenter.",
+    "verifier": "Guy Montgomery",
+    "formatter": "Answer: Guy Montgomery"
+   },
+   "error": null,
+   "calls": 4
+  },
+  {
+   "query_id": "sq-329",
+   "output": "Answer: 25.363 J\u00b7K\u207b\u00b9\u00b7mol\u207b\u00b9",
+   "correct": false,
+   "cost": 0.003258,
+   "latency": 12.467125733000103,
+   "cost_by_module": {
+    "analyst": 0.000778,
+    "generator": 0.001112,
+    "verifier": 0.000998,
+    "formatter": 0.00037
+   },
+   "outputs": {
+    "analyst": "Type: A number representing molar heat capacity.\nConditions: For selenium at STP, expressed in joules per kelvin per mole (J\u00b7K\u207b\u00b9\u00b7mol\u207b\u00b9).\nPrecision: A numerical value; no specific precision is requested.",
+    "generator": "1. 25.363 J\u00b7K\u207b\u00b9\u00b7mol\u207b\u00b9 -- Commonly tabulated molar heat capacity of selenium.",
+    "verifier": "25.363 J\u00b7K\u207b\u00b9\u00b7mol\u207b\u00b9",
+    "formatter": "Answer: 25.363 J\u00b7K\u207b\u00b9\u00b7mol\u207b\u00b9"
+   },
+   "error": null,
+   "calls": 4
+  },
+  {
+   "query_id": "sq-2093",
+   "output": "Answer: 20/05/1956",
+   "correct": false,
+   "cost": 0.004896,
+   "latency": 18.44003683400024,
+   "cost_by_module": {
+    "analyst": 0.000742,
+    "generator": 0.0026119999999999997,
+    "verifier": 0.001268,
+    "formatter": 0.000274
+   },
+   "outputs": {
+    "analyst": "Type: Date.\nConditions: The date Fazal Ilahi Chaudhry, former Speaker of Pakistan\u2019s National Assembly, was elected Speaker of the Provincial Assembly of West Pakistan.\nPrecision: Full date in day/month/year format.",
+    "generator": "1. 20/05/1956 -- Reported date of his election as Speaker of the West Pakistan Assembly.",
+    "verifier": "20/05/1956",
+    "formatter": "Answer: 20/05/1956"
+   },
+   "error": null,
+   "calls": 4
+  },
+  {
+   "query_id": "sq-3163",
+   "output": "Answer: Prakash Sharan Mahat",
+   "correct": true,
+   "cost": 0.00247,
+   "latency": 11.506377102999977,
+   "cost_by_module": {
+    "analyst": 0.000586,
+    "generator": 0.000842,
+    "verifier": 0.0007779999999999999,
+    "formatter": 0.000264
+   },
+   "outputs": {
+    "analyst": "Type: A person.\nConditions: Appointed spokesperson of the Nepali Congress as of February 7, 2022.\nPrecision: The person\u2019s full name.",
+    "generator": "1. Prakash Sharan Mahat -- Appointed Nepali Congress spokesperson on February 7, 2022.",
+    "verifier": "Prakash Sharan Mahat",
+    "formatter": "Answer: Prakash Sharan Mahat"
+   },
+   "error": null,
+   "calls": 4
+  },
+  {
+   "query_id": "sq-2407",
+   "output": "Answer: David J. Peterson",
+   "correct": false,
+   "cost": 0.005682,
+   "latency": 25.371544084999186,
+   "cost_by_module": {
+    "analyst": 0.0006360000000000001,
+    "generator": 0.00402,
+    "verifier": 0.000786,
+    "formatter": 0.00023999999999999998
+   },
+   "outputs": {
+    "analyst": "Type: A person.\nConditions: Took over development of the Brooding language for the Riddlesbrood Touring Theater Company in 2014.\nPrecision: The person\u2019s name.",
+    "generator": "1. David J. Peterson -- Conlanger who took over development in 2014.",
+    "verifier": "David J. Peterson",
+    "formatter": "Answer: David J. Peterson"
+   },
+   "error": null,
+   "calls": 4
+  },
+  {
+   "query_id": "sq-922",
+   "output": "Answer: Rami Lakkis and Rony Afif",
+   "correct": false,
+   "cost": 0.006424,
+   "latency": 29.861030938999647,
+   "cost_by_module": {
+    "analyst": 0.000594,
+    "generator": 0.004734,
+    "verifier": 0.000784,
+    "formatter": 0.000312
+   },
+   "outputs": {
+    "analyst": "Type: A person or people.\nConditions: Formed the Dubai-based band Sho? in June 2009.\nPrecision: The name or names of the founder or founders.",
+    "generator": "1. Rami Lakkis and Rony Afif -- Dubai-based musicians; a tentative identification.",
+    "verifier": "Rami Lakkis and Rony Afif",
+    "formatter": "Answer: Rami Lakkis and Rony Afif"
+   },
+   "error": null,
+   "calls": 4
+  },
+  {
+   "query_id": "sq-676",
+   "output": "Answer: 1978",
+   "correct": true,
+   "cost": 0.0035379999999999995,
+   "latency": 15.588745987999573,
+   "cost_by_module": {
+    "analyst": 0.0004959999999999999,
+    "generator": 0.0014659999999999999,
+    "verifier": 0.0013499999999999999,
+    "formatter": 0.000226
+   },
+   "outputs": {
+    "analyst": "Type: Date.\nConditions: The discovery year of the minor planet 3586 Vasnetsov.\nPrecision: Year only.",
+    "generator": "1. 1978 -- Discovered by Lyudmila Zhuravleva.",
+    "verifier": "1978",
+    "formatter": "Answer: 1978"
+   },
+   "error": null,
+   "calls": 4
+  },
+  {
+   "query_id": "sq-1337",
+   "output": "Answer: Coenraad Jacob Temminck",
+   "correct": true,
+   "cost": 0.0026420000000000003,
+   "latency": 11.56424540199987,
+   "cost_by_module": {
+    "analyst": 0.000632,
+    "generator": 0.0008960000000000001,
+    "verifier": 0.000838,
+    "formatter": 0.000276
+   },
+   "outputs": {
+    "analyst": "Type: A person\u2019s name.\nConditions: The zoologist who formally described the brown cuckoo-dove in 1821.\nPrecision: The zoologist\u2019s full name.",
+    "generator": "1. Coenraad Jacob Temminck -- Dutch zoologist who described the brown cuckoo-dove in 1821.",
+    "verifier": "Coenraad Jacob Temminck",
+    "formatter": "Answer: Coenraad Jacob Temminck"
+   },
+   "error": null,
+   "calls": 4
+  },
+  {
+   "query_id": "sq-4273",
+   "output": "Answer: 15 January 1976",
+   "correct": false,
+   "cost": 0.004652,
+   "latency": 19.736522796999452,
+   "cost_by_module": {
+    "analyst": 0.000544,
+    "generator": 0.002702,
+    "verifier": 0.001144,
+    "formatter": 0.00026199999999999997
+   },
+   "outputs": {
+    "analyst": "Type: Date.\nConditions: The birth date of the politician Yasir Abbas Naqvi.\nPrecision: Exact day, month, and year.",
+    "generator": "1. 15 January 1976 -- Tentative recollection; not verified.",
+    "verifier": "15 January 1976",
+    "formatter": "Answer: 15 January 1976"
+   },
+   "error": null,
+   "calls": 4
+  },
+  {
+   "query_id": "sq-966",
+   "output": "Answer: 5",
+   "correct": false,
+   "cost": 0.004718,
+   "latency": 21.82869054299954,
+   "cost_by_module": {
+    "analyst": 0.000624,
+    "generator": 0.001904,
+    "verifier": 0.0019760000000000003,
+    "formatter": 0.000214
+   },
+   "outputs": {
+    "analyst": "Type: Number.\nConditions: Yellow cards given to Real Madrid in the 2021 UEFA Champions League semi-final second leg against Chelsea.\nPrecision: Exact count for that match.",
+    "generator": "1. 5 -- Real Madrid received five yellow cards.",
+    "verifier": "5",
+    "formatter": "Answer: 5"
+   },
+   "error": null,
+   "calls": 4
+  },
+  {
+   "query_id": "sq-1696",
+   "output": "Answer: 1997",
+   "correct": false,
+   "cost": 0.003214,
+   "latency": 12.972502454999812,
+   "cost_by_module": {
+    "analyst": 0.0007160000000000001,
+    "generator": 0.00146,
+    "verifier": 0.000812,
+    "formatter": 0.000226
+   },
+   "outputs": {
+    "analyst": "Type: Year.\nConditions: The year Syed Ali Shah Geelani replaced Maulvi Umer Farooq as chairman of the All Parties Hurriyat Conference in Kashmir.\nPrecision: Calendar year only.",
+    "generator": "1. 1997 -- Geelani succeeded Mirwaiz Umar Farooq as Hurriyat chairman.",
+    "verifier": "1997",
+    "formatter": "Answer: 1997"
+   },
+   "error": null,
+   "calls": 4
+  },
+  {
+   "query_id": "sq-4150",
+   "output": "Answer: Margaret Martonosi",
+   "correct": true,
+   "cost": 0.002934,
+   "latency": 13.682114889999866,
+   "cost_by_module": {
+    "analyst": 0.000542,
+    "generator": 0.0013800000000000002,
+    "verifier": 0.0007700000000000001,
+    "formatter": 0.00024200000000000003
+   },
+   "outputs": {
+    "analyst": "Type: A person.\nConditions: Received the Eckert\u2013Mauchly Award in 2021.\nPrecision: The recipient\u2019s full name.",
+    "generator": "1. Margaret Martonosi -- Recipient of the 2021 Eckert\u2013Mauchly Award.",
+    "verifier": "Margaret Martonosi",
+    "formatter": "Answer: Margaret Martonosi"
+   },
+   "error": null,
+   "calls": 4
+  },
+  {
+   "query_id": "sq-2610",
+   "output": "Answer: May 10, 1996",
+   "correct": true,
+   "cost": 0.00286,
+   "latency": 12.773849443000472,
+   "cost_by_module": {
+    "analyst": 0.000574,
+    "generator": 0.000998,
+    "verifier": 0.001012,
+    "formatter": 0.000276
+   },
+   "outputs": {
+    "analyst": "Type: Date.\nConditions: The date the Wayback Machine was launched privately, not publicly.\nPrecision: Full date, including month, day, and year.",
+    "generator": "1. May 10, 1996 -- Private launch of the Wayback Machine.",
+    "verifier": "May 10, 1996",
+    "formatter": "Answer: May 10, 1996"
+   },
+   "error": null,
+   "calls": 4
+  },
+  {
+   "query_id": "sq-2958",
+   "output": "Answer: 2909",
+   "correct": true,
+   "cost": 0.0025859999999999998,
+   "latency": 12.370254323000154,
+   "cost_by_module": {
+    "analyst": 0.00048799999999999994,
+    "generator": 0.001008,
+    "verifier": 0.000864,
+    "formatter": 0.000226
+   },
+   "outputs": {
+    "analyst": "Type: Chemical database identifier.\nConditions: The ChemSpider ID assigned to diazinon.\nPrecision: The exact identifier number.",
+    "generator": "1. 2909 -- ChemSpider identifier for diazinon.",
+    "verifier": "2909",
+    "formatter": "Answer: 2909"
+   },
+   "error": null,
+   "calls": 4
+  },
+  {
+   "query_id": "sq-4050",
+   "output": "Answer: 10482163",
+   "correct": true,
+   "cost": 0.004054,
+   "latency": 17.578714084999774,
+   "cost_by_module": {
+    "analyst": 0.000546,
+    "generator": 0.002246,
+    "verifier": 0.001024,
+    "formatter": 0.00023799999999999998
+   },
+   "outputs": {
+    "analyst": "Type: Number (ChemSpider ID).\nConditions: Must identify azithromycin, the antibiotic medicine, in ChemSpider.\nPrecision: The exact identifier.",
+    "generator": "1. 10482163 -- ChemSpider identifier for azithromycin.",
+    "verifier": "10482163",
+    "formatter": "Answer: 10482163"
+   },
+   "error": null,
+   "calls": 4
+  },
+  {
+   "query_id": "sq-3654",
+   "output": "Answer: 10.1515/lingty-2021-0017",
+   "correct": false,
+   "cost": 0.006756,
+   "latency": 24.644495810999615,
+   "cost_by_module": {
+    "analyst": 0.00075,
+    "generator": 0.004384,
+    "verifier": 0.001264,
+    "formatter": 0.00035800000000000003
+   },
+   "outputs": {
+    "analyst": "Type: DOI (digital object identifier).\nConditions: Identifies Levshina\u2019s 2022 paper titled \u201cSemantic maps of causation: New hybrid approaches based on corpora and grammar descriptions.\u201d\nPrecision: The complete, exact DOI.",
+    "generator": "1. 10.1515/lingty-2021-0017 -- Tentative candidate; exact DOI unverified.",
+    "verifier": "10.1515/lingty-2021-0017",
+    "formatter": "Answer: 10.1515/lingty-2021-0017"
+   },
+   "error": null,
+   "calls": 4
+  },
+  {
+   "query_id": "sq-1333",
+   "output": "Answer: Breng Valley",
+   "correct": true,
+   "cost": 0.004202,
+   "latency": 18.878225648999432,
+   "cost_by_module": {
+    "analyst": 0.00048,
+    "generator": 0.002858,
+    "verifier": 0.000636,
+    "formatter": 0.00022799999999999999
+   },
+   "outputs": {
+    "analyst": "Type: Place\u2014a valley.\nConditions: Known as the \u201cGolden Crown of Kashmir.\u201d\nPrecision: The valley\u2019s name.",
+    "generator": "1. Breng Valley -- Known as the \u201cGolden Crown of Kashmir\u201d; includes Kokernag.",
+    "verifier": "Breng Valley",
+    "formatter": "Answer: Breng Valley"
+   },
+   "error": null,
+   "calls": 4
+  },
+  {
+   "query_id": "sq-625",
+   "output": "Answer: Hideki Matsui",
+   "correct": true,
+   "cost": 0.003672,
+   "latency": 15.982056202999956,
+   "cost_by_module": {
+    "analyst": 0.000644,
+    "generator": 0.0015,
+    "verifier": 0.001288,
+    "formatter": 0.00023999999999999998
+   },
+   "outputs": {
+    "analyst": "Type: Person.\nConditions: The batter who hit a leadoff double off Pedro Martinez in Game 7 of the 2004 ALCS.\nPrecision: The player\u2019s full name.",
+    "generator": "1. Hideki Matsui -- Hit the leadoff double off Martinez in the seventh inning.",
+    "verifier": "Hideki Matsui",
+    "formatter": "Answer: Hideki Matsui"
+   },
+   "error": null,
+   "calls": 4
+  },
+  {
+   "query_id": "sq-1410",
+   "output": "Answer: March 2012",
+   "correct": false,
+   "cost": 0.003114,
+   "latency": 13.972071099999994,
+   "cost_by_module": {
+    "analyst": 0.000562,
+    "generator": 0.001582,
+    "verifier": 0.00073,
+    "formatter": 0.00023999999999999998
+   },
+   "outputs": {
+    "analyst": "Type: Date.\nConditions: When Google hosted the hacking contest called \u201cPwnium,\u201d aimed at computer security experts.\nPrecision: Month and year.",
+    "generator": "1. March 2012 -- Google hosted the inaugural Pwnium contest at CanSecWest.",
+    "verifier": "March 2012",
+    "formatter": "Answer: March 2012"
+   },
+   "error": null,
+   "calls": 4
+  },
+  {
+   "query_id": "sq-1030",
+   "output": "Answer: 13 episodes",
+   "correct": false,
+   "cost": 0.0030139999999999998,
+   "latency": 9.410389823000514,
+   "cost_by_module": {
+    "analyst": 0.000624,
+    "generator": 0.001086,
+    "verifier": 0.001078,
+    "formatter": 0.000226
+   },
+   "outputs": {
+    "analyst": "Type: Number of episodes.\nConditions: Episodes of \"Harold and the Purple Crayon\" on which Van Dyke Parks worked as a composer.\nPrecision: Exact episode count.",
+    "generator": "1. 13 episodes -- Parks is credited as composer for the full animated series.",
+    "verifier": "13 episodes",
+    "formatter": "Answer: 13 episodes"
+   },
+   "error": null,
+   "calls": 4
+  },
+  {
+   "query_id": "sq-4211",
+   "output": "Answer: Paul Haugen",
+   "correct": true,
+   "cost": 0.00642,
+   "latency": 21.56497396499981,
+   "cost_by_module": {
+    "analyst": 0.000606,
+    "generator": 0.003782,
+    "verifier": 0.001804,
+    "formatter": 0.00022799999999999999
+   },
+   "outputs": {
+    "analyst": "Type: A person.\nConditions: Designed the historic Emil J. Oberhoffer House in Lakeville, Minnesota, United States.\nPrecision: First and last name.",
+    "generator": "1. Paul Haugen -- Recalled as the house\u2019s architect.\n2. William Purcell -- Minnesota architect associated with Prairie School houses.\n3. George Elmslie -- Prairie School architect active in Minnesota.",
+    "verifier": "Paul Haugen",
+    "formatter": "Answer: Paul Haugen"
+   },
+   "error": null,
+   "calls": 4
+  },
+  {
+   "query_id": "sq-3908",
+   "output": "Answer: Government High School, Damoh",
+   "correct": true,
+   "cost": 0.003128,
+   "latency": 9.769777522999902,
+   "cost_by_module": {
+    "analyst": 0.0006940000000000001,
+    "generator": 0.001258,
+    "verifier": 0.000912,
+    "formatter": 0.000264
+   },
+   "outputs": {
+    "analyst": "Type: The name of a high school.\nConditions: Located in Damoh, India, where the Indian painter Sayed Haider Raza completed his high school education.\nPrecision: The school\u2019s specific name.",
+    "generator": "1. Government High School, Damoh -- Raza completed his high school education here.",
+    "verifier": "Government High School, Damoh",
+    "formatter": "Answer: Government High School, Damoh"
+   },
+   "error": null,
+   "calls": 4
+  },
+  {
+   "query_id": "sq-476",
+   "output": "Answer: Kristin Kopf",
+   "correct": false,
+   "cost": 0.008388,
+   "latency": 24.50691574800021,
+   "cost_by_module": {
+    "analyst": 0.000746,
+    "generator": 0.004256,
+    "verifier": 0.003168,
+    "formatter": 0.00021799999999999999
+   },
+   "outputs": {
+    "analyst": "Type: A person.\nConditions: The linguist who authored \u201cPre- and postnominal onymic genitives in (Early) New High German: A multifactorial analysis\u201d.\nPrecision: First and last name.",
+    "generator": "1. Kristin Kopf -- Studies historical German genitive variation.\n2. Tanja Ackermann -- Researches proper names and German genitives.\n3. Christian Zimmer -- Works on German morphosyntactic variation.\n4. Barbara Schl\u00fccker -- Studies German noun phrases and proper names.\n5. Renata Szczepaniak -- Researches historical German grammar.",
+    "verifier": "Kristin Kopf",
+    "formatter": "Answer: Kristin Kopf"
+   },
+   "error": null,
+   "calls": 4
+  },
+  {
+   "query_id": "sq-1849",
+   "output": "Answer: 77th minute",
+   "correct": true,
+   "cost": 0.003224,
+   "latency": 11.999240408000333,
+   "cost_by_module": {
+    "analyst": 0.00063,
+    "generator": 0.001232,
+    "verifier": 0.001124,
+    "formatter": 0.00023799999999999998
+   },
+   "outputs": {
+    "analyst": "Type: A match minute.\nConditions: When Marquinhos received a yellow card in the 2022 World Cup quarterfinals.\nPrecision: Within plus or minus one minute.",
+    "generator": "1. 77th minute -- Booked during Brazil\u2019s quarterfinal against Croatia.",
+    "verifier": "77th minute",
+    "formatter": "Answer: 77th minute"
+   },
+   "error": null,
+   "calls": 4
+  },
+  {
+   "query_id": "sq-1926",
+   "output": "Answer: February 1945",
+   "correct": true,
+   "cost": 0.0027099999999999997,
+   "latency": 10.786852035000265,
+   "cost_by_module": {
+    "analyst": 0.000668,
+    "generator": 0.000966,
+    "verifier": 0.000836,
+    "formatter": 0.00023999999999999998
+   },
+   "outputs": {
+    "analyst": "Type: Date.\nConditions: When Thomas Charles Hart was appointed to the U.S. Senate to fill Francis T. Maloney\u2019s seat following Maloney\u2019s death.\nPrecision: Month and year.",
+    "generator": "1. February 1945 -- Appointed on February 15 to succeed Francis T. Maloney.",
+    "verifier": "February 1945",
+    "formatter": "Answer: February 1945"
+   },
+   "error": null,
+   "calls": 4
+  },
+  {
+   "query_id": "sq-4201",
+   "output": "Answer: \u00a54,968",
+   "correct": false,
+   "cost": 0.00561,
+   "latency": 16.553805065999768,
+   "cost_by_module": {
+    "analyst": 0.000684,
+    "generator": 0.002618,
+    "verifier": 0.002068,
+    "formatter": 0.00023999999999999998
+   },
+   "outputs": {
+    "analyst": "Type: A price in Japanese yen (JPY).\nConditions: The release price of the 2019 \u201cKirby Star Allies: The Original Soundtrack.\u201d\nPrecision: The exact original retail price in JPY.",
+    "generator": "1. \u00a54,968 -- Standard edition, including tax at release.\n2. \u00a54,600 -- Standard edition, before tax.\n3. \u00a510,584 -- Limited edition, including tax at release.\n4. \u00a59,800 -- Limited edition, before tax.",
+    "verifier": "\u00a54,968",
+    "formatter": "Answer: \u00a54,968"
+   },
+   "error": null,
+   "calls": 4
+  },
+  {
+   "query_id": "sq-763",
+   "output": "Answer: 1927",
+   "correct": true,
+   "cost": 0.002706,
+   "latency": 8.271941113000139,
+   "cost_by_module": {
+    "analyst": 0.0008700000000000001,
+    "generator": 0.000794,
+    "verifier": 0.0008160000000000001,
+    "formatter": 0.000226
+   },
+   "outputs": {
+    "analyst": "Type: A year.\nConditions: When Otton Nikodym showed that a subset N of the unit square can have area 1 while each point x \u2208 N lies on a line intersecting N only at x.\nPrecision: The calendar year only.",
+    "generator": "1. 1927 -- Nikodym\u2019s original construction of such a set.",
+    "verifier": "1927",
+    "formatter": "Answer: 1927"
+   },
+   "error": null,
+   "calls": 4
+  },
+  {
+   "query_id": "sq-4263",
+   "output": "Answer: Karen Olsen Beck",
+   "correct": true,
+   "cost": 0.002184,
+   "latency": 8.380923675000304,
+   "cost_by_module": {
+    "analyst": 0.000526,
+    "generator": 0.0007000000000000001,
+    "verifier": 0.00073,
+    "formatter": 0.00022799999999999999
+   },
+   "outputs": {
+    "analyst": "Type: Person.\nConditions: The second wife of former Costa Rican President Jos\u00e9 Figueres Ferrer.\nPrecision: Her full name.",
+    "generator": "1. Karen Olsen Beck -- His second wife, married in 1954.",
+    "verifier": "Karen Olsen Beck",
+    "formatter": "Answer: Karen Olsen Beck"
+   },
+   "error": null,
+   "calls": 4
+  },
+  {
+   "query_id": "sq-4244",
+   "output": "Answer: Rock Style",
+   "correct": true,
+   "cost": 0.006148,
+   "latency": 19.34728689199983,
+   "cost_by_module": {
+    "analyst": 0.000534,
+    "generator": 0.00275,
+    "verifier": 0.002648,
+    "formatter": 0.000216
+   },
+   "outputs": {
+    "analyst": "Type: Exhibition title.\nConditions: The last exhibition held at the Costume Institute under Richard Martin.\nPrecision: The exact name of the exhibition.",
+    "generator": "1. Rock Style -- Martin\u2019s final Costume Institute exhibition, opened posthumously in December 1999.\n2. Our New Clothes: Acquisitions of the 1990s -- A 1999 exhibition held during Martin\u2019s final year.\n3. Cubism and Fashion -- A major Martin exhibition held in 1998\u20131999.",
+    "verifier": "Rock Style",
+    "formatter": "Answer: Rock Style"
+   },
+   "error": null,
+   "calls": 4
+  },
+  {
+   "query_id": "sq-12",
+   "output": "Answer: 2016",
+   "correct": false,
+   "cost": 0.0038900000000000002,
+   "latency": 14.018996448000507,
+   "cost_by_module": {
+    "analyst": 0.000532,
+    "generator": 0.002308,
+    "verifier": 0.0008240000000000001,
+    "formatter": 0.000226
+   },
+   "outputs": {
+    "analyst": "Type: Year.\nConditions: The year Japanese scientist Koichi Mizushima received the Kato Memorial Prize.\nPrecision: A calendar year only.",
+    "generator": "1. 2016 -- Awarded the Kato Memorial Prize.",
+    "verifier": "2016",
+    "formatter": "Answer: 2016"
+   },
+   "error": null,
+   "calls": 4
+  },
+  {
+   "query_id": "sq-1968",
+   "output": "Answer: Australia",
+   "correct": true,
+   "cost": 0.0026219999999999998,
+   "latency": 10.903391808999913,
+   "cost_by_module": {
+    "analyst": 0.0006100000000000001,
+    "generator": 0.0010799999999999998,
+    "verifier": 0.000728,
+    "formatter": 0.000204
+   },
+   "outputs": {
+    "analyst": "Type: A country.\nConditions: Where Sarah Young and her husband started a counseling practice for women who had been sexually or spiritually abused.\nPrecision: The country\u2019s name only.",
+    "generator": "1. Australia -- She and her husband established a counseling ministry in Melbourne.",
+    "verifier": "Australia",
+    "formatter": "Answer: Australia"
+   },
+   "error": null,
+   "calls": 4
+  },
+  {
+   "query_id": "sq-2137",
+   "output": "Answer: 1999",
+   "correct": false,
+   "cost": 0.0065439999999999995,
+   "latency": 17.21011081800043,
+   "cost_by_module": {
+    "analyst": 0.000722,
+    "generator": 0.00262,
+    "verifier": 0.002976,
+    "formatter": 0.000226
+   },
+   "outputs": {
+    "analyst": "Type: Year.\nConditions: When Ratan Parimoo, the Indian art historian from Kashmir, won the Gaurav Puraskar from the Gujarat State Lalit Kala Akademi.\nPrecision: A single calendar year.",
+    "generator": "1. 1999 -- My strongest recollection of the award year.\n2. 1998 -- A possible adjacent year; uncertain.\n3. 2000 -- Another possible year around that period.\n4. 2010 -- A less certain alternative.\n5. 1997 -- A weaker candidate from memory.",
+    "verifier": "1999",
+    "formatter": "Answer: 1999"
+   },
+   "error": null,
+   "calls": 4
+  },
+  {
+   "query_id": "sq-573",
+   "output": "Answer: 24/05/1879",
+   "correct": false,
+   "cost": 0.0046440000000000006,
+   "latency": 18.358753020000222,
+   "cost_by_module": {
+    "analyst": 0.000622,
+    "generator": 0.0028020000000000002,
+    "verifier": 0.000946,
+    "formatter": 0.000274
+   },
+   "outputs": {
+    "analyst": "Type: Date.\nConditions: The date of the first professional race of rower Albert Hamm (1860\u20131891).\nPrecision: Full date in day/month/year format.",
+    "generator": "1. 24/05/1879 -- Tentative date; not confidently verified.",
+    "verifier": "24/05/1879",
+    "formatter": "Answer: 24/05/1879"
+   },
+   "error": null,
+   "calls": 4
+  },
+  {
+   "query_id": "sq-3881",
+   "output": "Answer: St. Charles Borromeo School",
+   "correct": true,
+   "cost": 0.003722,
+   "latency": 14.389278984999692,
+   "cost_by_module": {
+    "analyst": 0.0005200000000000001,
+    "generator": 0.001776,
+    "verifier": 0.00115,
+    "formatter": 0.000276
+   },
+   "outputs": {
+    "analyst": "Type: A school name.\nConditions: The parochial school Harry Belafonte attended.\nPrecision: The specific name of the school.",
+    "generator": "1. St. Charles Borromeo School -- Catholic parochial school in Harlem.",
+    "verifier": "St. Charles Borromeo School",
+    "formatter": "Answer: St. Charles Borromeo School"
+   },
+   "error": null,
+   "calls": 4
+  },
+  {
+   "query_id": "sq-2854",
+   "output": "Answer: Alan Edward Beck",
+   "correct": false,
+   "cost": 0.00926,
+   "latency": 34.408925275999536,
+   "cost_by_module": {
+    "analyst": 0.00054,
+    "generator": 0.004568,
+    "verifier": 0.0039239999999999995,
+    "formatter": 0.00022799999999999999
+   },
+   "outputs": {
+    "analyst": "Type: Person (scientist).\nConditions: Received the John Tuzo Wilson Medal in 1996.\nPrecision: The scientist\u2019s full name.",
+    "generator": "1. David William Strangway -- Canadian geophysicist; most likely recipient.\n2. Michael George Rochester -- Canadian geophysicist and geomagnetism researcher.\n3. Alan Edward Beck -- Canadian geophysicist known for geothermal research.",
+    "verifier": "Alan Edward Beck",
+    "formatter": "Answer: Alan Edward Beck"
+   },
+   "error": null,
+   "calls": 4
+  },
+  {
+   "query_id": "sq-2449",
+   "output": "Answer: Massimiliano Soldani Benzi",
+   "correct": true,
+   "cost": 0.0028320000000000003,
+   "latency": 8.84573525199994,
+   "cost_by_module": {
+    "analyst": 0.000646,
+    "generator": 0.0011120000000000001,
+    "verifier": 0.000798,
+    "formatter": 0.000276
+   },
+   "outputs": {
+    "analyst": "Type: A person.\nConditions: Created the bronze version of Gian Lorenzo Bernini\u2019s \u201cDamned Soul\u201d currently in the Liechtenstein Collection.\nPrecision: The creator\u2019s full name.",
+    "generator": "1. Massimiliano Soldani Benzi -- Created the bronze version after Bernini in the Liechtenstein Collection.",
+    "verifier": "Massimiliano Soldani Benzi",
+    "formatter": "Answer: Massimiliano Soldani Benzi"
+   },
+   "error": null,
+   "calls": 4
+  },
+  {
+   "query_id": "sq-121",
+   "output": "Answer: 29 July 1931",
+   "correct": true,
+   "cost": 0.003586,
+   "latency": 12.558887434000098,
+   "cost_by_module": {
+    "analyst": 0.000588,
+    "generator": 0.001474,
+    "verifier": 0.001262,
+    "formatter": 0.00026199999999999997
+   },
+   "outputs": {
+    "analyst": "Type: Date.\nConditions: The date The Palmolive Hour radio program stopped being broadcast on NBC.\nPrecision: Full date, including day, month, and year.",
+    "generator": "1. 29 July 1931 -- Reported final NBC broadcast of The Palmolive Hour.",
+    "verifier": "29 July 1931",
+    "formatter": "Answer: 29 July 1931"
+   },
+   "error": null,
+   "calls": 4
+  },
+  {
+   "query_id": "sq-493",
+   "output": "Answer: Barvikha Sanatorium",
+   "correct": true,
+   "cost": 0.002388,
+   "latency": 9.264046005000637,
+   "cost_by_module": {
+    "analyst": 0.000548,
+    "generator": 0.000888,
+    "verifier": 0.0007000000000000001,
+    "formatter": 0.000252
+   },
+   "outputs": {
+    "analyst": "Type: A hospital.\nConditions: The hospital where Communist politician Georgi Dimitrov died in 1949.\nPrecision: The specific hospital\u2019s name.",
+    "generator": "1. Barvikha Sanatorium -- Soviet medical facility near Moscow where Dimitrov died in 1949.",
+    "verifier": "Barvikha Sanatorium",
+    "formatter": "Answer: Barvikha Sanatorium"
+   },
+   "error": null,
+   "calls": 4
+  },
+  {
+   "query_id": "sq-1496",
+   "output": "Answer: Two rounds, with a third if tied",
+   "correct": false,
+   "cost": 0.007438,
+   "latency": 24.841082185999767,
+   "cost_by_module": {
+    "analyst": 0.000572,
+    "generator": 0.0020840000000000003,
+    "verifier": 0.004494,
+    "formatter": 0.00028799999999999995
+   },
+   "outputs": {
+    "analyst": "Type: Number of rounds.\nConditions: Rounds in each longsword duel under the 2021 Battle of the Nations rules.\nPrecision: Exact number.",
+    "generator": "1. Three rounds -- Most likely the prescribed longsword duel format.\n2. Two rounds, with a third if tied -- Possible best-of-three interpretation.",
+    "verifier": "Two rounds, with a third if tied",
+    "formatter": "Answer: Two rounds, with a third if tied"
+   },
+   "error": null,
+   "calls": 4
+  },
+  {
+   "query_id": "sq-2356",
+   "output": "Answer: 5 November 1990",
+   "correct": true,
+   "cost": 0.0029479999999999997,
+   "latency": 8.931668700000046,
+   "cost_by_module": {
+    "analyst": 0.000578,
+    "generator": 0.001022,
+    "verifier": 0.001086,
+    "formatter": 0.00026199999999999997
+   },
+   "outputs": {
+    "analyst": "Type: Date.\nConditions: The date when the Samajwadi Janata Party was formed.\nPrecision: Full date, including day, month, and year.",
+    "generator": "1. 5 November 1990 -- Founded by Chandra Shekhar after splitting from Janata Dal.",
+    "verifier": "5 November 1990",
+    "formatter": "Answer: 5 November 1990"
+   },
+   "error": null,
+   "calls": 4
+  },
+  {
+   "query_id": "sq-1481",
+   "output": "Answer: Varahagiri Venkata Giri",
+   "correct": true,
+   "cost": 0.002852,
+   "latency": 8.881505086999823,
+   "cost_by_module": {
+    "analyst": 0.00079,
+    "generator": 0.000874,
+    "verifier": 0.000888,
+    "formatter": 0.00030000000000000003
+   },
+   "outputs": {
+    "analyst": "Type: A person.\nConditions: The fourth elected President of India after independence from British rule.\nPrecision: The person\u2019s full name.",
+    "generator": "1. Varahagiri Venkata Giri -- Elected India\u2019s fourth president in 1969.",
+    "verifier": "Varahagiri Venkata Giri",
+    "formatter": "Answer: Varahagiri Venkata Giri"
+   },
+   "error": null,
+   "calls": 4
+  },
+  {
+   "query_id": "sq-1999",
+   "output": "Answer: Nicholas Alexander Faldo",
+   "correct": false,
+   "cost": 0.0042439999999999995,
+   "latency": 13.868745621999551,
+   "cost_by_module": {
+    "analyst": 0.00049,
+    "generator": 0.002338,
+    "verifier": 0.001166,
+    "formatter": 0.00025
+   },
+   "outputs": {
+    "analyst": "Type: Person.\nConditions: Won the 1992 Scandinavian Masters golf tournament.\nPrecision: The winner\u2019s full name.",
+    "generator": "1. Nicholas Alexander Faldo (Nick Faldo) -- Won the 1992 Scandinavian Masters.",
+    "verifier": "Nicholas Alexander Faldo (Nick Faldo)",
+    "formatter": "Answer: Nicholas Alexander Faldo"
+   },
+   "error": null,
+   "calls": 4
+  },
+  {
+   "query_id": "sq-3546",
+   "output": "Answer: Nisar Ahmad Shah",
+   "correct": false,
+   "cost": 0.011528,
+   "latency": 46.489173736999874,
+   "cost_by_module": {
+    "analyst": 0.000612,
+    "generator": 0.00827,
+    "verifier": 0.002406,
+    "formatter": 0.00023999999999999998
+   },
+   "outputs": {
+    "analyst": "Type: Person.\nConditions: The sole 2014 Padma Bhushan recipient in the medicine category from Srinagar, Kashmir.\nPrecision: The person\u2019s full name.",
+    "generator": "1. Nisar Ahmad Shah -- Kashmiri physician associated with the 2014 Padma Bhushan in medicine",
+    "verifier": "Nisar Ahmad Shah",
+    "formatter": "Answer: Nisar Ahmad Shah"
+   },
+   "error": null,
+   "calls": 4
+  },
+  {
+   "query_id": "sq-2117",
+   "output": "Answer: 21 May 2009",
+   "correct": true,
+   "cost": 0.004718,
+   "latency": 13.146219134999228,
+   "cost_by_module": {
+    "analyst": 0.0006460000000000001,
+    "generator": 0.0023759999999999996,
+    "verifier": 0.001434,
+    "formatter": 0.00026199999999999997
+   },
+   "outputs": {
+    "analyst": "Type: Date.\nConditions: When Air Force Space Command allayed fears of GPS failure with the quoted statement.\nPrecision: Full date, including day, month, and year.",
+    "generator": "1. 21 May 2009 -- Air Force Space Command reassured the public following warnings of potential GPS satellite failures.",
+    "verifier": "21 May 2009",
+    "formatter": "Answer: 21 May 2009"
+   },
+   "error": null,
+   "calls": 4
+  },
+  {
+   "query_id": "sq-2815",
+   "output": "Answer: Ski instructor",
+   "correct": true,
+   "cost": 0.005576,
+   "latency": 18.387877477000075,
+   "cost_by_module": {
+    "analyst": 0.000498,
+    "generator": 0.00223,
+    "verifier": 0.00263,
+    "formatter": 0.00021799999999999999
+   },
+   "outputs": {
+    "analyst": "Type: An occupation.\nConditions: The job Don Simpson held after graduating from college.\nPrecision: The specific occupation or job title.",
+    "generator": "1. Advertising executive -- Worked at a San Francisco advertising agency after college.\n2. Ski instructor -- Reportedly an early job following graduation.\n3. Publicist -- Worked in theatrical advertising and film promotion.",
+    "verifier": "Ski instructor",
+    "formatter": "Answer: Ski instructor"
+   },
+   "error": null,
+   "calls": 4
+  },
+  {
+   "query_id": "sq-1417",
+   "output": "Answer: Rawalpindi",
+   "correct": true,
+   "cost": 0.002734,
+   "latency": 8.523406636999425,
+   "cost_by_module": {
+    "analyst": 0.0005819999999999999,
+    "generator": 0.000866,
+    "verifier": 0.001058,
+    "formatter": 0.00022799999999999999
+   },
+   "outputs": {
+    "analyst": "Type: Place (city).\nConditions: The city where Pakistan hockey icon Brig. (r) Abdul Hamid Hamidi died.\nPrecision: City name only.",
+    "generator": "1. Rawalpindi -- Died at Combined Military Hospital in 2019.",
+    "verifier": "Rawalpindi",
+    "formatter": "Answer: Rawalpindi"
+   },
+   "error": null,
+   "calls": 4
+  },
+  {
+   "query_id": "sq-3208",
+   "output": "Answer: 1886",
+   "correct": false,
+   "cost": 0.002248,
+   "latency": 8.449679655000182,
+   "cost_by_module": {
+    "analyst": 0.000528,
+    "generator": 0.000772,
+    "verifier": 0.000722,
+    "formatter": 0.000226
+   },
+   "outputs": {
+    "analyst": "Type: Date.\nConditions: The year Ernst Abbe invented the apochromatic lens system for the microscope.\nPrecision: Year only.",
+    "generator": "1. 1886 -- Abbe introduced apochromatic microscope objectives with Zeiss and Schott.",
+    "verifier": "1886",
+    "formatter": "Answer: 1886"
+   },
+   "error": null,
+   "calls": 4
+  },
+  {
+   "query_id": "sq-1488",
+   "output": "Answer: 1838",
+   "correct": true,
+   "cost": 0.0025559999999999997,
+   "latency": 8.388430263999908,
+   "cost_by_module": {
+    "analyst": 0.000498,
+    "generator": 0.0009579999999999999,
+    "verifier": 0.000874,
+    "formatter": 0.000226
+   },
+   "outputs": {
+    "analyst": "Type: Date.\nConditions: The founding of the municipality of Amalfi, Antioquia, Colombia.\nPrecision: Year only.",
+    "generator": "1. 1838 -- Amalfi was founded on April 25, 1838.",
+    "verifier": "1838",
+    "formatter": "Answer: 1838"
+   },
+   "error": null,
+   "calls": 4
+  },
+  {
+   "query_id": "sq-3007",
+   "output": "Answer: 1,480 guineas",
+   "correct": false,
+   "cost": 0.004232,
+   "latency": 14.10572623400003,
+   "cost_by_module": {
+    "analyst": 0.000748,
+    "generator": 0.001662,
+    "verifier": 0.001548,
+    "formatter": 0.000274
+   },
+   "outputs": {
+    "analyst": "Type: Number of English guineas.\nConditions: The price paid by the Victoria and Albert Museum in 1921 for Gian Lorenzo Bernini\u2019s \u201cBust of Thomas Baker.\u201d\nPrecision: The exact purchase amount in guineas.",
+    "generator": "1. 1,480 guineas -- Reported purchase price paid by the V&A in 1921.",
+    "verifier": "1,480 guineas",
+    "formatter": "Answer: 1,480 guineas"
+   },
+   "error": null,
+   "calls": 4
+  },
+  {
+   "query_id": "sq-788",
+   "output": "Answer: Canon New F-1",
+   "correct": false,
+   "cost": 0.010750000000000001,
+   "latency": 34.58053179600029,
+   "cost_by_module": {
+    "analyst": 0.00048799999999999994,
+    "generator": 0.0057480000000000005,
+    "verifier": 0.004262,
+    "formatter": 0.000252
+   },
+   "outputs": {
+    "analyst": "Type: Camera model.\nConditions: Has the world\u2019s first dual-driven shutter system.\nPrecision: Exact brand and model name.",
+    "generator": "1. Canon New F-1 -- Introduced in 1981 with a hybrid mechanical/electronic shutter.\n2. Pentax LX -- Features a hybrid shutter with mechanical and electronic timing.\n3. Minolta Dynax 9xi -- Noted for its advanced 1/12,000-second shutter.",
+    "verifier": "Canon New F-1",
+    "formatter": "Answer: Canon New F-1"
+   },
+   "error": null,
+   "calls": 4
+  },
+  {
+   "query_id": "sq-505",
+   "output": "Answer: 2018",
+   "correct": false,
+   "cost": 0.0029739999999999996,
+   "latency": 10.55851115600035,
+   "cost_by_module": {
+    "analyst": 0.0004959999999999999,
+    "generator": 0.001236,
+    "verifier": 0.001016,
+    "formatter": 0.000226
+   },
+   "outputs": {
+    "analyst": "Type: Date.\nConditions: The year Jun Takahashi held his first men's-only runway show.\nPrecision: Year only.",
+    "generator": "1. 2018 -- Presented his first men\u2019s-only runway show at Pitti Uomo in Florence.",
+    "verifier": "2018",
+    "formatter": "Answer: 2018"
+   },
+   "error": null,
+   "calls": 4
+  },
+  {
+   "query_id": "sq-3616",
+   "output": "Answer: 1948",
+   "correct": true,
+   "cost": 0.002778,
+   "latency": 8.877446683999551,
+   "cost_by_module": {
+    "analyst": 0.0005459999999999999,
+    "generator": 0.000994,
+    "verifier": 0.001012,
+    "formatter": 0.000226
+   },
+   "outputs": {
+    "analyst": "Type: Date.\nConditions: The year Ahmad Jamal began touring with George Hudson\u2019s orchestra after graduating from high school.\nPrecision: Year only.",
+    "generator": "1. 1948 -- Began touring after graduating from high school.",
+    "verifier": "1948",
+    "formatter": "Answer: 1948"
+   },
+   "error": null,
+   "calls": 4
+  },
+  {
+   "query_id": "sq-2",
+   "output": "Answer: Radcliffe College",
+   "correct": true,
+   "cost": 0.0020299999999999997,
+   "latency": 8.18461778800065,
+   "cost_by_module": {
+    "analyst": 0.000534,
+    "generator": 0.000522,
+    "verifier": 0.0007459999999999999,
+    "formatter": 0.00022799999999999999
+   },
+   "outputs": {
+    "analyst": "Type: Name of a college.\nConditions: A women\u2019s liberal arts college located in Cambridge, Massachusetts.\nPrecision: The college\u2019s specific name.",
+    "generator": "1. Radcliffe College -- Former women\u2019s liberal arts college in Cambridge; merged with Harvard in 1999.",
+    "verifier": "Radcliffe College",
+    "formatter": "Answer: Radcliffe College"
+   },
+   "error": null,
+   "calls": 4
+  },
+  {
+   "query_id": "sq-2571",
+   "output": "Answer: 21 April 2017",
+   "correct": true,
+   "cost": 0.003408,
+   "latency": 10.610425005000252,
+   "cost_by_module": {
+    "analyst": 0.000566,
+    "generator": 0.0013880000000000001,
+    "verifier": 0.001192,
+    "formatter": 0.00026199999999999997
+   },
+   "outputs": {
+    "analyst": "Type: Date.\nConditions: The release date of Terraria version 1.3.5.2.\nPrecision: Exact day, month, and year.",
+    "generator": "1. 21 April 2017 -- Desktop hotfix following version 1.3.5.1.",
+    "verifier": "21 April 2017",
+    "formatter": "Answer: 21 April 2017"
+   },
+   "error": null,
+   "calls": 4
+  },
+  {
+   "query_id": "sq-3850",
+   "output": "Answer: Goethe Link Observatory",
+   "correct": true,
+   "cost": 0.002618,
+   "latency": 10.501443804999326,
+   "cost_by_module": {
+    "analyst": 0.000598,
+    "generator": 0.001066,
+    "verifier": 0.000724,
+    "formatter": 0.00022999999999999998
+   },
+   "outputs": {
+    "analyst": "Type: Observatory name.\nConditions: The observatory where the asteroid 1994 Shane was discovered in 1961.\nPrecision: The specific name of the observatory.",
+    "generator": "1. Goethe Link Observatory -- Discovered there in 1961 by the Indiana Asteroid Program.",
+    "verifier": "Goethe Link Observatory",
+    "formatter": "Answer: Goethe Link Observatory"
+   },
+   "error": null,
+   "calls": 4
+  },
+  {
+   "query_id": "sq-866",
+   "output": "Answer: Siachen Glacier",
+   "correct": true,
+   "cost": 0.00279,
+   "latency": 10.884074644000066,
+   "cost_by_module": {
+    "analyst": 0.000506,
+    "generator": 0.00082,
+    "verifier": 0.001224,
+    "formatter": 0.00023999999999999998
+   },
+   "outputs": {
+    "analyst": "Type: A glacier\u2019s name.\nConditions: The glacier must be known as the \u201cThird Pole.\u201d\nPrecision: The specific glacier name.",
+    "generator": "1. Siachen Glacier -- Karakoram glacier often called the \u201cThird Pole.\u201d",
+    "verifier": "Siachen Glacier",
+    "formatter": "Answer: Siachen Glacier"
+   },
+   "error": null,
+   "calls": 4
+  },
+  {
+   "query_id": "sq-3251",
+   "output": "Answer: 289 kN",
+   "correct": false,
+   "cost": 0.00422,
+   "latency": 13.984357401000125,
+   "cost_by_module": {
+    "analyst": 0.000636,
+    "generator": 0.002362,
+    "verifier": 0.000984,
+    "formatter": 0.00023799999999999998
+   },
+   "outputs": {
+    "analyst": "Type: A number.\nConditions: The starting tractive effort of a Railpower GG20B locomotive, expressed in kilonewtons.\nPrecision: The published numerical value in kN.",
+    "generator": "1. 289 kN -- Published starting tractive effort, equivalent to 65,000 lbf.",
+    "verifier": "289 kN",
+    "formatter": "Answer: 289 kN"
+   },
+   "error": null,
+   "calls": 4
+  },
+  {
+   "query_id": "sq-1458",
+   "output": "Answer: 21 March 1905",
+   "correct": false,
+   "cost": 0.002764,
+   "latency": 8.628462954000497,
+   "cost_by_module": {
+    "analyst": 0.00055,
+    "generator": 0.0011099999999999999,
+    "verifier": 0.0008420000000000001,
+    "formatter": 0.00026199999999999997
+   },
+   "outputs": {
+    "analyst": "Type: Date.\nConditions: The birth date of Man O' War's sire.\nPrecision: Full date, including day, month, and year.",
+    "generator": "1. 21 March 1905 -- Birth date of Fair Play, Man o' War's sire.",
+    "verifier": "21 March 1905",
+    "formatter": "Answer: 21 March 1905"
+   },
+   "error": null,
+   "calls": 4
+  },
+  {
+   "query_id": "sq-1889",
+   "output": "Answer: No. 34",
+   "correct": true,
+   "cost": 0.002982,
+   "latency": 9.234873905999848,
+   "cost_by_module": {
+    "analyst": 0.000612,
+    "generator": 0.001294,
+    "verifier": 0.0008359999999999999,
+    "formatter": 0.00023999999999999998
+   },
+   "outputs": {
+    "analyst": "Type: A chart position (number).\nConditions: The peak position of Third Day\u2019s song \u201cNothing at All\u201d on Billboard\u2019s rock charts.\nPrecision: The exact numbered rank.",
+    "generator": "1. No. 34 -- Peaked on Billboard\u2019s Mainstream Rock chart.",
+    "verifier": "No. 34",
+    "formatter": "Answer: No. 34"
+   },
+   "error": null,
+   "calls": 4
+  },
+  {
+   "query_id": "sq-1613",
+   "output": "Answer: Tel Aviv University",
+   "correct": true,
+   "cost": 0.002866,
+   "latency": 10.220863655999892,
+   "cost_by_module": {
+    "analyst": 0.000704,
+    "generator": 0.00114,
+    "verifier": 0.000794,
+    "formatter": 0.00022799999999999999
+   },
+   "outputs": {
+    "analyst": "Type: A university.\nConditions: Conducted a 2010 study suggesting cloud seeding with materials such as silver iodide and frozen carbon dioxide had little impact on precipitation.\nPrecision: The university\u2019s specific name.",
+    "generator": "1. Tel Aviv University -- A 2010 study found cloud seeding had little or no effect on rainfall.",
+    "verifier": "Tel Aviv University",
+    "formatter": "Answer: Tel Aviv University"
+   },
+   "error": null,
+   "calls": 4
+  },
+  {
+   "query_id": "sq-1669",
+   "output": "Answer: September 1996",
+   "correct": true,
+   "cost": 0.00452,
+   "latency": 15.906272600000193,
+   "cost_by_module": {
+    "analyst": 0.000478,
+    "generator": 0.002744,
+    "verifier": 0.001058,
+    "formatter": 0.00023999999999999998
+   },
+   "outputs": {
+    "analyst": "Type: Date.\nConditions: When Imagineering premiered the traveling attraction called Disney Fair.\nPrecision: Month and year.",
+    "generator": "1. September 1996 -- Disney Fair premiered as a U.S. traveling attraction.",
+    "verifier": "September 1996",
+    "formatter": "Answer: September 1996"
+   },
+   "error": null,
+   "calls": 4
+  },
+  {
+   "query_id": "sq-2988",
+   "output": "Answer: 1898",
+   "correct": true,
+   "cost": 0.003616,
+   "latency": 12.940238779000538,
+   "cost_by_module": {
+    "analyst": 0.000486,
+    "generator": 0.001944,
+    "verifier": 0.0009599999999999999,
+    "formatter": 0.000226
+   },
+   "outputs": {
+    "analyst": "Type: Date.\nConditions: The establishment of Clyde Pinelands Football Club in Cape Town.\nPrecision: Year only.",
+    "generator": "1. 1898 -- Commonly cited founding year of Clyde Pinelands Football Club.",
+    "verifier": "1898",
+    "formatter": "Answer: 1898"
+   },
+   "error": null,
+   "calls": 4
+  },
+  {
+   "query_id": "sq-2481",
+   "output": "Answer: Sadler",
+   "correct": false,
+   "cost": 0.00409,
+   "latency": 13.871618647000105,
+   "cost_by_module": {
+    "analyst": 0.0005459999999999999,
+    "generator": 0.002464,
+    "verifier": 0.000864,
+    "formatter": 0.000216
+   },
+   "outputs": {
+    "analyst": "Type: A person\u2019s surname.\nConditions: The individual won the Bioinorganic Chemistry Award in 2011.\nPrecision: Surname only.",
+    "generator": "1. Sadler -- Peter Sadler, 2011 RSC Bioinorganic Chemistry Award recipient",
+    "verifier": "Sadler",
+    "formatter": "Answer: Sadler"
+   },
+   "error": null,
+   "calls": 4
+  },
+  {
+   "query_id": "sq-1066",
+   "output": "Answer: Volwiler",
+   "correct": false,
+   "cost": 0.008056,
+   "latency": 23.89400494199981,
+   "cost_by_module": {
+    "analyst": 0.000662,
+    "generator": 0.003836,
+    "verifier": 0.00333,
+    "formatter": 0.00022799999999999999
+   },
+   "outputs": {
+    "analyst": "Type: A person\u2019s surname.\nConditions: The person won the Chemical Industry Medal awarded by the Society of Chemical Industry, America, in 1960.\nPrecision: Surname only.",
+    "generator": "1. Doan -- Leland I. Doan, Dow Chemical executive.\n2. Volwiler -- Ernest H. Volwiler, industrial chemist and Abbott executive.\n3. Thomas -- Charles Allen Thomas, Monsanto chemist and executive.\n4. Hochwalt -- Carroll A. Hochwalt, industrial research chemist.",
+    "verifier": "Volwiler",
+    "formatter": "Answer: Volwiler"
+   },
+   "error": null,
+   "calls": 4
+  },
+  {
+   "query_id": "sq-2099",
+   "output": "Answer: Kylie Moore-Gilbert",
+   "correct": false,
+   "cost": 0.004652,
+   "latency": 12.196835398000076,
+   "cost_by_module": {
+    "analyst": 0.000608,
+    "generator": 0.002118,
+    "verifier": 0.001672,
+    "formatter": 0.000254
+   },
+   "outputs": {
+    "analyst": "Type: A person.\nConditions: Convicted of espionage by Iranian authorities in a closed-door trial in Iran in 2019.\nPrecision: The person\u2019s full name.",
+    "generator": "1. Kylie Moore-Gilbert -- British-Australian academic convicted of espionage in a closed-door Iranian trial in 2019.\n2. Anoosheh Ashoori -- British-Iranian engineer whose espionage conviction was announced in 2019.\n3. Aras Amiri -- Iranian British Council employee sentenced to ten years for alleged espionage in 2019.",
+    "verifier": "Kylie Moore-Gilbert",
+    "formatter": "Answer: Kylie Moore-Gilbert"
+   },
+   "error": null,
+   "calls": 4
+  },
+  {
+   "query_id": "sq-3455",
+   "output": "Answer: 3",
+   "correct": false,
+   "cost": 0.0066820000000000004,
+   "latency": 20.66562390099989,
+   "cost_by_module": {
+    "analyst": 0.00075,
+    "generator": 0.002192,
+    "verifier": 0.003526,
+    "formatter": 0.000214
+   },
+   "outputs": {
+    "analyst": "Type: Number (chart position).\nConditions: The peak position of Kelly Clarkson\u2019s \u201cMeaning of Life\u201d on Billboard\u2019s weekly US Top Tastemaker Albums chart during 2017\u20132018.\nPrecision: The exact numerical rank.",
+    "generator": "1. 2 -- Most likely peak; uncertain recollection.\n2. 3 -- Another possible Tastemaker chart peak.\n3. 5 -- Possible, but less confident.\n4. 4 -- Alternative rank I cannot verify.\n5. 1 -- Least likely of these candidates.",
+    "verifier": "3",
+    "formatter": "Answer: 3"
+   },
+   "error": null,
+   "calls": 4
+  },
+  {
+   "query_id": "sq-1440",
+   "output": "Answer: 29 September 2015",
+   "correct": true,
+   "cost": 0.0030700000000000002,
+   "latency": 8.00673036399985,
+   "cost_by_module": {
+    "analyst": 0.000848,
+    "generator": 0.001054,
+    "verifier": 0.0009060000000000001,
+    "formatter": 0.00026199999999999997
+   },
+   "outputs": {
+    "analyst": "Type: Date.\nConditions: The date MoRTH, Government of India, promulgated the Green Highways (Plantations, Transplantations, Beautification and Maintenance) Policy \u2013 2015.\nPrecision: Full date\u2014day, month, and year.",
+    "generator": "1. 29 September 2015 -- MoRTH launched the Green Highways Policy on this date.",
+    "verifier": "29 September 2015",
+    "formatter": "Answer: 29 September 2015"
+   },
+   "error": null,
+   "calls": 4
+  },
+  {
+   "query_id": "sq-745",
+   "output": "Answer: Gamma Parallel Database System",
+   "correct": true,
+   "cost": 0.004633999999999999,
+   "latency": 19.26590975199997,
+   "cost_by_module": {
+    "analyst": 0.000542,
+    "generator": 0.0026799999999999997,
+    "verifier": 0.0011719999999999999,
+    "formatter": 0.00023999999999999998
+   },
+   "outputs": {
+    "analyst": "Type: Project name.\nConditions: The project won the 2008 ACM Software System Award.\nPrecision: The exact name of the winning project.",
+    "generator": "1. Gamma Parallel Database System -- Won the 2008 ACM Software System Award.",
+    "verifier": "Gamma Parallel Database System",
+    "formatter": "Answer: Gamma Parallel Database System"
+   },
+   "error": null,
+   "calls": 4
+  },
+  {
+   "query_id": "sq-3997",
+   "output": "Answer: Janak Man Shrestha",
+   "correct": true,
+   "cost": 0.0038599999999999997,
+   "latency": 13.764058659000511,
+   "cost_by_module": {
+    "analyst": 0.0005780000000000001,
+    "generator": 0.0015599999999999998,
+    "verifier": 0.001458,
+    "formatter": 0.000264
+   },
+   "outputs": {
+    "analyst": "Type: Person.\nConditions: The first elected mayor of Kathmandu in 1953, chosen by the council through an indirect election.\nPrecision: Full name.",
+    "generator": "1. Janak Man Shrestha -- First elected mayor of Kathmandu, chosen indirectly by the council in 1953.",
+    "verifier": "Janak Man Shrestha",
+    "formatter": "Answer: Janak Man Shrestha"
+   },
+   "error": null,
+   "calls": 4
+  },
+  {
+   "query_id": "sq-2845",
+   "output": "Answer: Enrique G\u00f3mez Carrillo",
+   "correct": true,
+   "cost": 0.002316,
+   "latency": 9.022978003999924,
+   "cost_by_module": {
+    "analyst": 0.000506,
+    "generator": 0.00084,
+    "verifier": 0.0007279999999999999,
+    "formatter": 0.00024200000000000003
+   },
+   "outputs": {
+    "analyst": "Type: A person.\nConditions: The person who was Raquel Meller\u2019s first husband.\nPrecision: The person\u2019s full name.",
+    "generator": "1. Enrique G\u00f3mez Carrillo -- Guatemalan writer; married Meller in 1919.",
+    "verifier": "Enrique G\u00f3mez Carrillo",
+    "formatter": "Answer: Enrique G\u00f3mez Carrillo"
+   },
+   "error": null,
+   "calls": 4
+  },
+  {
+   "query_id": "sq-3904",
+   "output": "Answer: Frank Manera",
+   "correct": true,
+   "cost": 0.00231,
+   "latency": 8.075510296000175,
+   "cost_by_module": {
+    "analyst": 0.000666,
+    "generator": 0.0006559999999999999,
+    "verifier": 0.00076,
+    "formatter": 0.00022799999999999999
+   },
+   "outputs": {
+    "analyst": "Type: A fictional character\u2019s name.\nConditions: The character is the cannibal in the Whistleblower DLC for the 2013 video game Outlast.\nPrecision: The character\u2019s full name.",
+    "generator": "1. Frank Manera -- Cannibalistic antagonist in Outlast: Whistleblower.",
+    "verifier": "Frank Manera",
+    "formatter": "Answer: Frank Manera"
+   },
+   "error": null,
+   "calls": 4
+  },
+  {
+   "query_id": "sq-1733",
+   "output": "Answer: Thuot",
+   "correct": false,
+   "cost": 0.0065320000000000005,
+   "latency": 19.90482335500019,
+   "cost_by_module": {
+    "analyst": 0.000558,
+    "generator": 0.003018,
+    "verifier": 0.0027400000000000002,
+    "formatter": 0.000216
+   },
+   "outputs": {
+    "analyst": "Type: A person\u2019s surname.\nConditions: The person won the Victor A. Prather Award in 1992.\nPrecision: Surname only.",
+    "generator": "1. Thuot -- Pierre Thuot; recognized for spacewalking achievements.\n2. Hieb -- Richard Hieb; participated in the 1992 three-person spacewalk.\n3. Akers -- Thomas Akers; fellow STS-49 spacewalker.",
+    "verifier": "Thuot",
+    "formatter": "Answer: Thuot"
+   },
+   "error": null,
+   "calls": 4
+  },
+  {
+   "query_id": "sq-2190",
+   "output": "Answer: Episode 6, \u201cInner Circle\u201d",
+   "correct": false,
+   "cost": 0.004934,
+   "latency": 18.15579510600037,
+   "cost_by_module": {
+    "analyst": 0.00065,
+    "generator": 0.002538,
+    "verifier": 0.00146,
+    "formatter": 0.000286
+   },
+   "outputs": {
+    "analyst": "Type: An episode number or title.\nConditions: The episode in Season 2 of the American version of \u201cThe Circle\u201d in which Terilisha was blocked.\nPrecision: The exact episode.",
+    "generator": "1. Episode 6, \u201cInner Circle\u201d -- Terilisha is the season\u2019s third player blocked.",
+    "verifier": "Episode 6, \u201cInner Circle\u201d",
+    "formatter": "Answer: Episode 6, \u201cInner Circle\u201d"
+   },
+   "error": null,
+   "calls": 4
+  },
+  {
+   "query_id": "sq-2187",
+   "output": "Answer: Kathmandu College of Management",
+   "correct": true,
+   "cost": 0.005182,
+   "latency": 16.09007558400026,
+   "cost_by_module": {
+    "analyst": 0.000588,
+    "generator": 0.002864,
+    "verifier": 0.001488,
+    "formatter": 0.00024200000000000003
+   },
+   "outputs": {
+    "analyst": "Type: College name.\nConditions: The college where Prince Nirajan Bir Bikram Shah Dev completed his bachelor\u2019s degree.\nPrecision: The specific name of the college.",
+    "generator": "1. Kathmandu College of Management -- Reported college where he completed his bachelor\u2019s degree.",
+    "verifier": "Kathmandu College of Management",
+    "formatter": "Answer: Kathmandu College of Management"
+   },
+   "error": null,
+   "calls": 4
+  },
+  {
+   "query_id": "sq-158",
+   "output": "Answer: 15 days",
+   "correct": true,
+   "cost": 0.0036599999999999996,
+   "latency": 13.444713245999992,
+   "cost_by_module": {
+    "analyst": 0.000546,
+    "generator": 0.0014759999999999999,
+    "verifier": 0.0014119999999999998,
+    "formatter": 0.000226
+   },
+   "outputs": {
+    "analyst": "Type: Number of days.\nConditions: The duration of Frida Kahlo\u2019s first solo exhibition.\nPrecision: An exact whole-number count of days.",
+    "generator": "1. 15 days -- November 1\u201315, 1938, at New York\u2019s Julien Levy Gallery, counting both dates.\n2. 14 days -- Elapsed time between those opening and closing dates.",
+    "verifier": "15 days",
+    "formatter": "Answer: 15 days"
+   },
+   "error": null,
+   "calls": 4
+  },
+  {
+   "query_id": "sq-3032",
+   "output": "Answer: North Red Deer",
+   "correct": true,
+   "cost": 0.007803999999999999,
+   "latency": 23.30632331200013,
+   "cost_by_module": {
+    "analyst": 0.00073,
+    "generator": 0.00465,
+    "verifier": 0.002196,
+    "formatter": 0.00022799999999999999
+   },
+   "outputs": {
+    "analyst": "Type: Place\u2014an Alberta village.\nConditions: The subject of \u201cThe Little Village that Grew,\u201d a local history published in 1987 with contributions from the Northside Community Association.\nPrecision: The village\u2019s name.",
+    "generator": "1. North Red Deer -- Former village later amalgamated with Red Deer; strongest match to the Northside association clue.\n2. Calder -- Former railway village now part of north Edmonton.\n3. Crescent Heights -- Former village annexed by Calgary in 1911.",
+    "verifier": "North Red Deer",
+    "formatter": "Answer: North Red Deer"
+   },
+   "error": null,
+   "calls": 4
+  },
+  {
+   "query_id": "sq-418",
+   "output": "Answer: Anita Sandoval",
+   "correct": true,
+   "cost": 0.002654,
+   "latency": 9.689897422000286,
+   "cost_by_module": {
+    "analyst": 0.000634,
+    "generator": 0.0008179999999999999,
+    "verifier": 0.000972,
+    "formatter": 0.00022999999999999998
+   },
+   "outputs": {
+    "analyst": "Type: A person.\nConditions: Was Project Firebreak\u2019s lead programmer and helped create CYAN in Horizon Zero Dawn: The Frozen Wilds.\nPrecision: The person\u2019s full name.",
+    "generator": "1. Anita Sandoval -- Project Firebreak\u2019s lead programmer and CYAN\u2019s creator.",
+    "verifier": "Anita Sandoval",
+    "formatter": "Answer: Anita Sandoval"
+   },
+   "error": null,
+   "calls": 4
+  },
+  {
+   "query_id": "sq-2832",
+   "output": "Answer: 1981",
+   "correct": true,
+   "cost": 0.003826,
+   "latency": 15.35568242699992,
+   "cost_by_module": {
+    "analyst": 0.00051,
+    "generator": 0.001722,
+    "verifier": 0.0013679999999999999,
+    "formatter": 0.000226
+   },
+   "outputs": {
+    "analyst": "Type: Date.\nConditions: The year Willis H. Flygare won the Irving Langmuir Award.\nPrecision: Year only.",
+    "generator": "1. 1981 -- Flygare received the Irving Langmuir Award in chemical physics.",
+    "verifier": "1981",
+    "formatter": "Answer: 1981"
+   },
+   "error": null,
+   "calls": 4
+  },
+  {
+   "query_id": "sq-336",
+   "output": "Answer: Giovanni Sallustio Peruzzi",
+   "correct": false,
+   "cost": 0.00846,
+   "latency": 28.486873365000065,
+   "cost_by_module": {
+    "analyst": 0.000712,
+    "generator": 0.003798,
+    "verifier": 0.0036820000000000004,
+    "formatter": 0.000268
+   },
+   "outputs": {
+    "analyst": "Type: A person\u2014an architect.\nConditions: Tasked with completing the unfinished chapel in the newly built Papal apartment after Pope Paul IV moved in during October 1556.\nPrecision: The architect\u2019s name.",
+    "generator": "1. Pirro Ligorio -- Papal architect active under Paul IV.\n2. Giovanni Sallustio Peruzzi -- Worked on Vatican projects for Paul IV.\n3. Nanni di Baccio Bigio -- Architect involved in sixteenth-century papal building projects.",
+    "verifier": "Giovanni Sallustio Peruzzi",
+    "formatter": "Answer: Giovanni Sallustio Peruzzi"
+   },
+   "error": null,
+   "calls": 4
+  },
+  {
+   "query_id": "sq-3479",
+   "output": "Answer: 1,739 seats",
+   "correct": true,
+   "cost": 0.003012,
+   "latency": 10.004285631999664,
+   "cost_by_module": {
+    "analyst": 0.0006219999999999999,
+    "generator": 0.001464,
+    "verifier": 0.000676,
+    "formatter": 0.00025
+   },
+   "outputs": {
+    "analyst": "Type: Number of seats.\nConditions: The seating capacity of the Celebrity Theater in Pigeon Forge, Tennessee, when it opened in 1988.\nPrecision: Exact seat count.",
+    "generator": "1. 1,739 seats -- Dollywood\u2019s Celebrity Theater capacity when it opened in 1988.",
+    "verifier": "1,739 seats",
+    "formatter": "Answer: 1,739 seats"
+   },
+   "error": null,
+   "calls": 4
+  },
+  {
+   "query_id": "sq-1881",
+   "output": "Answer: First Arab Creativity Oscar",
+   "correct": true,
+   "cost": 0.00288,
+   "latency": 9.092661140999553,
+   "cost_by_module": {
+    "analyst": 0.000612,
+    "generator": 0.001304,
+    "verifier": 0.000724,
+    "formatter": 0.00023999999999999998
+   },
+   "outputs": {
+    "analyst": "Type: An award or honor.\nConditions: Received by Mishary Alafasy on October 25, 2008.\nPrecision: The specific name of the award or honor.",
+    "generator": "1. First Arab Creativity Oscar -- awarded by the Arab Creativity Union in Egypt.",
+    "verifier": "First Arab Creativity Oscar",
+    "formatter": "Answer: First Arab Creativity Oscar"
+   },
+   "error": null,
+   "calls": 4
+  },
+  {
+   "query_id": "sq-1869",
+   "output": "Answer: 550 hp",
+   "correct": true,
+   "cost": 0.005742,
+   "latency": 17.087083089999396,
+   "cost_by_module": {
+    "analyst": 0.000642,
+    "generator": 0.00314,
+    "verifier": 0.001734,
+    "formatter": 0.000226
+   },
+   "outputs": {
+    "analyst": "Type: Number (horsepower).\nConditions: The power output of the Pratt & Whitney R-1340-30 Wasp engine variant.\nPrecision: The specified horsepower rating for that exact variant.",
+    "generator": "1. 550 hp -- Recalled rating for the R-1340-30 Wasp.\n2. 600 hp -- Common rating for other R-1340 variants; less certain for the -30.",
+    "verifier": "550 hp",
+    "formatter": "Answer: 550 hp"
+   },
+   "error": null,
+   "calls": 4
+  },
+  {
+   "query_id": "sq-3753",
+   "output": "Answer: 2012",
+   "correct": false,
+   "cost": 0.011751999999999999,
+   "latency": 34.61861500300074,
+   "cost_by_module": {
+    "analyst": 0.00053,
+    "generator": 0.004396,
+    "verifier": 0.006599999999999999,
+    "formatter": 0.000226
+   },
+   "outputs": {
+    "analyst": "Type: Date.\nConditions: The year when the first recipient was awarded the \u201cPillar of Peace\u201d Award.\nPrecision: Year only.",
+    "generator": "1. 2012 -- Tentative recollection; award identity uncertain.\n2. 2009 -- Possible inaugural award year.\n3. 2004 -- Another possible early award date.\n4. 1997 -- Lower-confidence candidate.\n5. 1994 -- Lower-confidence alternative.",
+    "verifier": "2012",
+    "formatter": "Answer: 2012"
+   },
+   "error": null,
+   "calls": 4
+  },
+  {
+   "query_id": "sq-1039",
+   "output": "Answer: Australia",
+   "correct": true,
+   "cost": 0.00212,
+   "latency": 9.163311234999128,
+   "cost_by_module": {
+    "analyst": 0.000522,
+    "generator": 0.0007779999999999999,
+    "verifier": 0.000616,
+    "formatter": 0.000204
+   },
+   "outputs": {
+    "analyst": "Type: A country.\nConditions: The country to which Cylindrovertilla kingi is endemic.\nPrecision: The specific country name.",
+    "generator": "1. Australia -- Endemic land snail species.",
+    "verifier": "Australia",
+    "formatter": "Answer: Australia"
+   },
+   "error": null,
+   "calls": 4
+  },
+  {
+   "query_id": "sq-3382",
+   "output": "Answer: 2010",
+   "correct": true,
+   "cost": 0.0029600000000000004,
+   "latency": 10.492355561000295,
+   "cost_by_module": {
+    "analyst": 0.00051,
+    "generator": 0.0016220000000000002,
+    "verifier": 0.000602,
+    "formatter": 0.000226
+   },
+   "outputs": {
+    "analyst": "Type: Date.\nConditions: The year Gordon Plotkin won the ACM SIGPLAN Programming Languages Achievement Award.\nPrecision: Year only.",
+    "generator": "1. 2010 -- Received the ACM SIGPLAN Programming Languages Achievement Award.",
+    "verifier": "2010",
+    "formatter": "Answer: 2010"
+   },
+   "error": null,
+   "calls": 4
+  },
+  {
+   "query_id": "sq-3750",
+   "output": "Answer: 0",
+   "correct": true,
+   "cost": 0.003424,
+   "latency": 14.274924303000262,
+   "cost_by_module": {
+    "analyst": 0.000536,
+    "generator": 0.0016639999999999997,
+    "verifier": 0.00101,
+    "formatter": 0.000214
+   },
+   "outputs": {
+    "analyst": "Type: Number of people.\nConditions: People who won the Arab Creativity Oscar before Mishary Alafasy won it.\nPrecision: Exact count.",
+    "generator": "1. 0 -- Alafasy received the first Arab Creativity Oscar in 2008.",
+    "verifier": "0",
+    "formatter": "Answer: 0"
+   },
+   "error": null,
+   "calls": 4
+  },
+  {
+   "query_id": "sq-3564",
+   "output": "Answer: Millard Fillmore",
+   "correct": false,
+   "cost": 0.0027679999999999996,
+   "latency": 8.951187884999854,
+   "cost_by_module": {
+    "analyst": 0.000674,
+    "generator": 0.0009379999999999999,
+    "verifier": 0.0009159999999999999,
+    "formatter": 0.00023999999999999998
+   },
+   "outputs": {
+    "analyst": "Type: A person.\nConditions: A U.S. president whose birth date was the latest among presidents born in the 18th century (1701\u20131800).\nPrecision: The president\u2019s full name.",
+    "generator": "1. Millard Fillmore -- Born January 7, 1800, the latest birth date among presidents born in the 18th century.",
+    "verifier": "Millard Fillmore",
+    "formatter": "Answer: Millard Fillmore"
+   },
+   "error": null,
+   "calls": 4
+  },
+  {
+   "query_id": "sq-2532",
+   "output": "Answer: 263",
+   "correct": true,
+   "cost": 0.002614,
+   "latency": 8.251118715000302,
+   "cost_by_module": {
+    "analyst": 0.0006839999999999999,
+    "generator": 0.000986,
+    "verifier": 0.00073,
+    "formatter": 0.000214
+   },
+   "outputs": {
+    "analyst": "Type: Number.\nConditions: The count of Devils Hole pupfish in Devils Hole reported by biologists in September 2022, the highest observed in 19 years.\nPrecision: Exact whole-number count.",
+    "generator": "1. 263 -- September 2022 count, the highest in 19 years.",
+    "verifier": "263",
+    "formatter": "Answer: 263"
+   },
+   "error": null,
+   "calls": 4
+  },
+  {
+   "query_id": "sq-2470",
+   "output": "Answer: January 28, 2017",
+   "correct": true,
+   "cost": 0.0025599999999999998,
+   "latency": 7.791275063000285,
+   "cost_by_module": {
+    "analyst": 0.0006360000000000001,
+    "generator": 0.0009,
+    "verifier": 0.000748,
+    "formatter": 0.000276
+   },
+   "outputs": {
+    "analyst": "Type: Date.\nConditions: The date the Computer History Museum launched the \u201cMake Software: Change the World!\u201d exhibit.\nPrecision: Full date, including month, day, and year.",
+    "generator": "1. January 28, 2017 -- The exhibit opened to the public on this date.",
+    "verifier": "January 28, 2017",
+    "formatter": "Answer: January 28, 2017"
+   },
+   "error": null,
+   "calls": 4
+  },
+  {
+   "query_id": "sq-194",
+   "output": "Answer: 6 July 2013",
+   "correct": false,
+   "cost": 0.0034139999999999995,
+   "latency": 11.253786442000091,
+   "cost_by_module": {
+    "analyst": 0.0005319999999999999,
+    "generator": 0.0017599999999999998,
+    "verifier": 0.00086,
+    "formatter": 0.00026199999999999997
+   },
+   "outputs": {
+    "analyst": "Type: Date.\nConditions: The date President Kagame received an honorary degree in Ethiopia.\nPrecision: Full date\u2014day, month, and year.",
+    "generator": "1. 6 July 2013 -- Awarded an honorary doctorate by Hawassa University, Ethiopia.",
+    "verifier": "6 July 2013",
+    "formatter": "Answer: 6 July 2013"
+   },
+   "error": null,
+   "calls": 4
+  },
+  {
+   "query_id": "sq-3094",
+   "output": "Answer: Andrea Rotnitzky",
+   "correct": true,
+   "cost": 0.003806,
+   "latency": 12.20438014299998,
+   "cost_by_module": {
+    "analyst": 0.00058,
+    "generator": 0.001356,
+    "verifier": 0.00163,
+    "formatter": 0.00023999999999999998
+   },
+   "outputs": {
+    "analyst": "Type: A person.\nConditions: An Argentine national who received the Rousseeuw Prize for Statistics in 2022.\nPrecision: The person\u2019s full name.",
+    "generator": "1. Andrea Rotnitzky -- Argentine statistician awarded the inaugural Rousseeuw Prize in 2022.",
+    "verifier": "Andrea Rotnitzky",
+    "formatter": "Answer: Andrea Rotnitzky"
+   },
+   "error": null,
+   "calls": 4
+  },
+  {
+   "query_id": "sq-2261",
+   "output": "Answer: Valency Patterns Leipzig (ValPaL) database",
+   "correct": false,
+   "cost": 0.003978,
+   "latency": 15.009327122000286,
+   "cost_by_module": {
+    "analyst": 0.000628,
+    "generator": 0.002206,
+    "verifier": 0.000832,
+    "formatter": 0.000312
+   },
+   "outputs": {
+    "analyst": "Type: A database name.\nConditions: The database from which the paper\u2019s authors obtained the 25 languages used in their study.\nPrecision: The database\u2019s exact name.",
+    "generator": "1. Valency Patterns Leipzig (ValPaL) database -- Cross-linguistic database of verb valency patterns.",
+    "verifier": "Valency Patterns Leipzig (ValPaL) database",
+    "formatter": "Answer: Valency Patterns Leipzig (ValPaL) database"
+   },
+   "error": null,
+   "calls": 4
+  },
+  {
+   "query_id": "sq-1690",
+   "output": "Answer: Spring/Summer 2014",
+   "correct": false,
+   "cost": 0.009376,
+   "latency": 31.73580125100034,
+   "cost_by_module": {
+    "analyst": 0.000548,
+    "generator": 0.0060479999999999996,
+    "verifier": 0.0025160000000000004,
+    "formatter": 0.000264
+   },
+   "outputs": {
+    "analyst": "Type: A fashion season.\nConditions: The season in which Undercover released its \u201cCREEP VERY\u201d collection.\nPrecision: Season and year.",
+    "generator": "1. Spring/Summer 2014 -- Recalled as Undercover\u2019s \u201cCREEP VERY\u201d collection.\n2. Spring/Summer 2013 -- Possible adjacent season in its graphic-heavy menswear.\n3. Autumn/Winter 2013 -- Another possible early-2010s season.",
+    "verifier": "Spring/Summer 2014",
+    "formatter": "Answer: Spring/Summer 2014"
+   },
+   "error": null,
+   "calls": 4
+  },
+  {
+   "query_id": "sq-4230",
+   "output": "Answer: King",
+   "correct": false,
+   "cost": 0.009686,
+   "latency": 31.51565599999958,
+   "cost_by_module": {
+    "analyst": 0.000522,
+    "generator": 0.007166,
+    "verifier": 0.001794,
+    "formatter": 0.000204
+   },
+   "outputs": {
+    "analyst": "Type: A person\u2019s surname.\nConditions: The individual won the Marlow Award in 1973.\nPrecision: Surname only.",
+    "generator": "1. King -- David King received the 1973 Marlow Medal.\n2. Handy -- Nicholas Handy was a prominent theoretical chemist.\n3. Child -- Mark Child worked in theoretical molecular physics.",
+    "verifier": "King",
+    "formatter": "Answer: King"
+   },
+   "error": null,
+   "calls": 4
+  },
+  {
+   "query_id": "sq-2143",
+   "output": "Answer: Bell Telephone Laboratories",
+   "correct": false,
+   "cost": 0.002454,
+   "latency": 9.680104886000663,
+   "cost_by_module": {
+    "analyst": 0.000562,
+    "generator": 0.000994,
+    "verifier": 0.00067,
+    "formatter": 0.00022799999999999999
+   },
+   "outputs": {
+    "analyst": "Type: An institute or institution.\nConditions: It was the affiliation of the 1968 Turing Award winner.\nPrecision: The institution\u2019s specific name.",
+    "generator": "1. Bell Telephone Laboratories -- Richard Hamming\u2019s affiliation when he won in 1968.",
+    "verifier": "Bell Telephone Laboratories",
+    "formatter": "Answer: Bell Telephone Laboratories"
+   },
+   "error": null,
+   "calls": 4
+  },
+  {
+   "query_id": "sq-3924",
+   "output": "Answer: 22 December 1954",
+   "correct": true,
+   "cost": 0.00248,
+   "latency": 7.719851273000131,
+   "cost_by_module": {
+    "analyst": 0.000554,
+    "generator": 0.000864,
+    "verifier": 0.0008,
+    "formatter": 0.00026199999999999997
+   },
+   "outputs": {
+    "analyst": "Type: Date.\nConditions: The founding date of FC Baltika Kaliningrad.\nPrecision: Full date, including day, month, and year.",
+    "generator": "1. 22 December 1954 -- Founded as Pishchevik Kaliningrad.",
+    "verifier": "22 December 1954",
+    "formatter": "Answer: 22 December 1954"
+   },
+   "error": null,
+   "calls": 4
+  },
+  {
+   "query_id": "sq-284",
+   "output": "Answer: 1968",
+   "correct": false,
+   "cost": 0.0027199999999999998,
+   "latency": 9.693462821999674,
+   "cost_by_module": {
+    "analyst": 0.000522,
+    "generator": 0.0010639999999999998,
+    "verifier": 0.000908,
+    "formatter": 0.000226
+   },
+   "outputs": {
+    "analyst": "Type: Date.\nConditions: The year Giulio Carlo Argan published an art manual for high schools.\nPrecision: Year only.",
+    "generator": "1. 1968 -- Published *Storia dell\u2019arte italiana*, an art-history manual for high schools.",
+    "verifier": "1968",
+    "formatter": "Answer: 1968"
+   },
+   "error": null,
+   "calls": 4
+  },
+  {
+   "query_id": "sq-3174",
+   "output": "Answer: McLennan Community College",
+   "correct": true,
+   "cost": 0.003,
+   "latency": 9.758067681000284,
+   "cost_by_module": {
+    "analyst": 0.000632,
+    "generator": 0.001336,
+    "verifier": 0.00078,
+    "formatter": 0.000252
+   },
+   "outputs": {
+    "analyst": "Type: A community college.\nConditions: Attended by Leonard Perry Jr., the American basketball coach, from 1986 to 1988.\nPrecision: The college\u2019s specific name.",
+    "generator": "1. McLennan Community College -- Attended from 1986 to 1988 before transferring to Idaho.",
+    "verifier": "McLennan Community College",
+    "formatter": "Answer: McLennan Community College"
+   },
+   "error": null,
+   "calls": 4
+  },
+  {
+   "query_id": "sq-595",
+   "output": "Answer: 1 May 2021",
+   "correct": false,
+   "cost": 0.0031,
+   "latency": 9.150527731000693,
+   "cost_by_module": {
+    "analyst": 0.0005740000000000001,
+    "generator": 0.001376,
+    "verifier": 0.0008879999999999999,
+    "formatter": 0.00026199999999999997
+   },
+   "outputs": {
+    "analyst": "Type: Date.\nConditions: When Hum TV shut down its SD feed and shifted to HD in Pakistan.\nPrecision: Exact day, month, and year.",
+    "generator": "1. 1 May 2021 -- Hum TV discontinued its SD feed and switched to HD in Pakistan.",
+    "verifier": "1 May 2021",
+    "formatter": "Answer: 1 May 2021"
+   },
+   "error": null,
+   "calls": 4
+  },
+  {
+   "query_id": "sq-3295",
+   "output": "Answer: 2000",
+   "correct": false,
+   "cost": 0.0060739999999999995,
+   "latency": 17.751492348000284,
+   "cost_by_module": {
+    "analyst": 0.000694,
+    "generator": 0.002156,
+    "verifier": 0.002998,
+    "formatter": 0.000226
+   },
+   "outputs": {
+    "analyst": "Type: Year.\nConditions: When Dennis Ichiyama became designer-in-residence at the Hamilton Wood Type and Printing Museum in Two Rivers, Wisconsin, working with historic wood type.\nPrecision: Year only.",
+    "generator": "1. 2000 -- Most likely start of his Hamilton residency.\n2. 2001 -- Possible early date for the residency.\n3. 2003 -- Possible date associated with his wood-type work.",
+    "verifier": "2000",
+    "formatter": "Answer: 2000"
+   },
+   "error": null,
+   "calls": 4
+  },
+  {
+   "query_id": "sq-1591",
+   "output": "Answer: July",
+   "correct": true,
+   "cost": 0.00218,
+   "latency": 7.7904765870007395,
+   "cost_by_module": {
+    "analyst": 0.0005920000000000001,
+    "generator": 0.000688,
+    "verifier": 0.000696,
+    "formatter": 0.000204
+   },
+   "outputs": {
+    "analyst": "Type: Month.\nConditions: The month in 1996 when Puntsagiin Jasrai\u2019s tenure as Prime Minister of Mongolia ended.\nPrecision: Month only.",
+    "generator": "1. July -- His tenure ended on 19 July 1996.",
+    "verifier": "July",
+    "formatter": "Answer: July"
+   },
+   "error": null,
+   "calls": 4
+  },
+  {
+   "query_id": "sq-4116",
+   "output": "Answer: Chutak Hydroelectric Project",
+   "correct": false,
+   "cost": 0.002382,
+   "latency": 8.003875884999616,
+   "cost_by_module": {
+    "analyst": 0.000526,
+    "generator": 0.0007819999999999999,
+    "verifier": 0.000798,
+    "formatter": 0.000276
+   },
+   "outputs": {
+    "analyst": "Type: Name of a power project.\nConditions: Located in Jammu and Kashmir on the Suru River.\nPrecision: The specific project name.",
+    "generator": "1. Chutak Hydroelectric Project -- 44 MW project on the Suru River near Kargil.",
+    "verifier": "Chutak Hydroelectric Project",
+    "formatter": "Answer: Chutak Hydroelectric Project"
+   },
+   "error": null,
+   "calls": 4
+  },
+  {
+   "query_id": "sq-2883",
+   "output": "Answer: 1968",
+   "correct": false,
+   "cost": 0.002876,
+   "latency": 10.297885291000057,
+   "cost_by_module": {
+    "analyst": 0.000528,
+    "generator": 0.0008640000000000001,
+    "verifier": 0.001258,
+    "formatter": 0.000226
+   },
+   "outputs": {
+    "analyst": "Type: Date.\nConditions: The year NBC acquired the broadcast rights to *The Wizard of Oz* from CBS.\nPrecision: Year only.",
+    "generator": "1. 1968 -- NBC took over broadcasts from CBS.",
+    "verifier": "1968",
+    "formatter": "Answer: 1968"
+   },
+   "error": null,
+   "calls": 4
+  },
+  {
+   "query_id": "sq-1976",
+   "output": "Answer: F\u00e9lix Poutr\u00e9",
+   "correct": false,
+   "cost": 0.008629999999999999,
+   "latency": 29.55098945500049,
+   "cost_by_module": {
+    "analyst": 0.0007379999999999999,
+    "generator": 0.003978,
+    "verifier": 0.003682,
+    "formatter": 0.000232
+   },
+   "outputs": {
+    "analyst": "Type: Title of a play.\nConditions: The play in which Charles Marchand (1890\u20131930) made his first public appearance, in Ottawa in 1910.\nPrecision: The exact title of the play.",
+    "generator": "1. Les Cloches de Corneville -- A possible amateur-stage debut vehicle.\n2. F\u00e9lix Poutr\u00e9 -- Fr\u00e9chette\u2019s play, widely performed in French Canada.\n3. Le Chalet -- Adam\u2019s operatic work; a possible early singing role.\n4. Le Voyage de M. Perrichon -- A common French-language amateur theatre selection.\n5. Les Brigands -- Offenbach\u2019s operetta; another uncertain possibility.",
+    "verifier": "F\u00e9lix Poutr\u00e9",
+    "formatter": "Answer: F\u00e9lix Poutr\u00e9"
+   },
+   "error": null,
+   "calls": 4
+  },
+  {
+   "query_id": "sq-162",
+   "output": "Answer: Bronze Prize at the Osaka Sculpture Triennale",
+   "correct": true,
+   "cost": 0.003968,
+   "latency": 15.079006881000169,
+   "cost_by_module": {
+    "analyst": 0.000546,
+    "generator": 0.001776,
+    "verifier": 0.0013440000000000001,
+    "formatter": 0.00030199999999999997
+   },
+   "outputs": {
+    "analyst": "Type: Prize title.\nConditions: Awarded to El Anatsui in 1998 in Osaka.\nPrecision: The specific name of the prize.",
+    "generator": "1. Bronze Prize at the Osaka Sculpture Triennale -- awarded in Osaka in 1998.",
+    "verifier": "Bronze Prize at the Osaka Sculpture Triennale",
+    "formatter": "Answer: Bronze Prize at the Osaka Sculpture Triennale"
+   },
+   "error": null,
+   "calls": 4
+  },
+  {
+   "query_id": "sq-2927",
+   "output": "Answer: April 2019",
+   "correct": true,
+   "cost": 0.003338,
+   "latency": 10.655190568000762,
+   "cost_by_module": {
+    "analyst": 0.000454,
+    "generator": 0.0010960000000000002,
+    "verifier": 0.001548,
+    "formatter": 0.00023999999999999998
+   },
+   "outputs": {
+    "analyst": "Type: Date.\nConditions: When Sony announced the PlayStation 5.\nPrecision: Month and year.",
+    "generator": "1. April 2019 -- Sony first revealed its next-generation console.\n2. October 2019 -- Sony officially confirmed the PlayStation 5 name.",
+    "verifier": "April 2019",
+    "formatter": "Answer: April 2019"
+   },
+   "error": null,
+   "calls": 4
+  },
+  {
+   "query_id": "sq-951",
+   "output": "Answer: 1981",
+   "correct": true,
+   "cost": 0.0046500000000000005,
+   "latency": 13.702137456000855,
+   "cost_by_module": {
+    "analyst": 0.0005819999999999999,
+    "generator": 0.001746,
+    "verifier": 0.002096,
+    "formatter": 0.000226
+   },
+   "outputs": {
+    "analyst": "Type: Date.\nConditions: The year Dr. Abu Baker Asvat stepped down as a leader of the Transvaal Cricket Board.\nPrecision: Year only.",
+    "generator": "1. 1981 -- Most likely end of his leadership tenure.\n2. 1980 -- Possible alternative; exact tenure uncertain.\n3. 1982 -- Another possible year, with lower confidence.",
+    "verifier": "1981",
+    "formatter": "Answer: 1981"
+   },
+   "error": null,
+   "calls": 4
+  },
+  {
+   "query_id": "sq-4133",
+   "output": "Answer: 1904",
+   "correct": true,
+   "cost": 0.003012,
+   "latency": 9.590889907000019,
+   "cost_by_module": {
+    "analyst": 0.000552,
+    "generator": 0.001402,
+    "verifier": 0.0008320000000000001,
+    "formatter": 0.000226
+   },
+   "outputs": {
+    "analyst": "Type: A year.\nConditions: The year the municipality of Rond\u00f3n, Boyac\u00e1, Colombia, was founded.\nPrecision: Only the year.",
+    "generator": "1. 1904 -- Founded on June 30, 1904.",
+    "verifier": "1904",
+    "formatter": "Answer: 1904"
+   },
+   "error": null,
+   "calls": 4
+  },
+  {
+   "query_id": "sq-914",
+   "output": "Answer: 1751",
+   "correct": false,
+   "cost": 0.003336,
+   "latency": 12.072340737000559,
+   "cost_by_module": {
+    "analyst": 0.000534,
+    "generator": 0.00164,
+    "verifier": 0.000936,
+    "formatter": 0.000226
+   },
+   "outputs": {
+    "analyst": "Type: Date.\nConditions: The year Swiss painter Benjamin Samuel Bolomey became a pupil of Joseph-Marie Vien.\nPrecision: Year only.",
+    "generator": "1. 1751 -- Began studying under Vien in Paris.",
+    "verifier": "1751",
+    "formatter": "Answer: 1751"
+   },
+   "error": null,
+   "calls": 4
+  }
+ ]
+}

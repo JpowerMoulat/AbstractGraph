@@ -19,9 +19,9 @@ MODELS = [
 EFFORT = "low"  # sent to every model that reasons, of either vendor; reasoning bills as output tokens, so higher effort costs more
 ESTIMATOR_MODEL = "gpt-6.1-sol"  # reads the failed traces and estimates the load; must be in MODELS
 LLMSELECTOR_DIAGNOSER_MODEL = "claude-haiku-5-5"  # judges which module caused a wrong answer during LLMSelector's search; must be in MODELS, or None (or "NONE") to run LLMSelector without a diagnoser
-QUERIES = 156  # queries the search runs on in each run; --queries overrides it
+QUERIES = 120  # queries the search runs on in each run; --queries overrides it
 
-MAX_PRICES = {"unidm_di": 2, "unidm_dt": 5}  # USD the search may spend on each benchmark, agent calls and load-estimator calls together; no new test starts after this, a running one finishes, so it can overshoot. --max-price overrides it
+MAX_PRICES = {"unidm_di": 2, "unidm_dt": 5, "simpleqa":3}  # USD the search may spend on each benchmark, agent calls and load-estimator calls together; no new test starts after this, a running one finishes, so it can overshoot. --max-price overrides it
 MAX_PRICE_OTHER = 2  # the budget of a benchmark not listed above
 def max_price(benchmark: str) -> float:  # The default search budget of a benchmark
     return MAX_PRICES.get(benchmark, MAX_PRICE_OTHER)

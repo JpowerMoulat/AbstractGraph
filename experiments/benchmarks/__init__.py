@@ -3,7 +3,7 @@ import importlib
 
 from .core import Benchmark, Module, Query, QueryResult, evaluate, initial_state, run_module, run_query, summarize
 
-NAMES = ("din_sql", "unidm_di", "unidm_dt", "simpleqa")
+NAMES = ("unidm_di", "unidm_dt", "simpleqa")
 
 
 def get(name: str) -> Benchmark:

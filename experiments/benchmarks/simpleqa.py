@@ -1,30 +1,59 @@
 """OpenAI's SimpleQA, which asks for obscure facts without web search, so a model cannot reason its way to a fact it does not know.
 
-Split: test, the questions whose expected answer has at most MAX_ANSWER_WORDS words. Data: python experiments/fetch_data.py simpleqa
+Splits, of the questions whose expected answer has at most MAX_ANSWER_WORDS words, shuffled once with a fixed seed: valid, the first settings.QUERIES of them, which every optimizer and the reference run on; and test, all the others, held out. Raising settings.QUERIES keeps the earlier valid questions and moves more from test. Data: python experiments/fetch_data.py simpleqa
 
-Two modules answer independently and a third decides, a smaller form of LLMSelector's debate. The prompts and query ids are unchanged from the earlier simpleqa_pipeline.py, so the outputs it cached are reused."""
+Generate and verify, in four modules:
+- analyst states what the question asks for, without answering it;
+- generator proposes up to MAX_CANDIDATES answers from memory;
+- verifier weighs the candidates and picks one by its number;
+- formatter writes the picked candidate as a short answer.
+The verifier cannot bring in an answer of its own: code turns its reply into the answer of the candidate it numbered, and anything else it wrote is dropped. The formatter is shown only that answer, neither the question nor the candidate's note."""
 import csv
+import random
 import re
 import unicodedata
 
 import abstract_graph as ag
 import settings
-from benchmarks.core import DATA, Benchmark, Module, Query
+from benchmarks.core import DATA, SEED, Benchmark, Module, Query
 
 MAX_ANSWER_WORDS = 5  # keep questions with short expected answers, which simple scoring can judge reliably
+USABLE = 4161  # the questions of the data file with such an answer
+SEARCH = min(settings.QUERIES, USABLE)  # the size of the valid split
 MAX_EXTRA_WORDS = 4  # a reply may hold this many words beyond the expected answer, such as a title before a name
+MAX_CANDIDATES = 5  # the most answers the generator passes on to the verifier
 MONTHS = {name: i + 1 for i, name in enumerate("january february march april may june july august september october november december".split())}
 MONTH = "(" + "|".join(MONTHS) + ")"
-ONE_LINE = 'Reply with one line only, exactly of the form "Answer: <short answer>". If you are unsure, give your best guess.'
+LIST_ITEM = re.compile(r"^\s*(?:\d+\s*[.)]|[-*•])\s+(.+?)\s*$", re.M)
+NOTE = re.compile(r"\s*(?:--|—|\s–\s)")  # what separates a candidate from the note after it
 
-ANSWER_1 = ag.LLMNode("answer_1", "You answer factual questions precisely.", "{question}\n\n" + ONE_LINE, output_key="answer_1", effort=settings.EFFORT)
-ANSWER_2 = ag.LLMNode("answer_2", "You answer factual questions precisely, and you think about which specific fact is being asked for.", "{question}\n\n" + ONE_LINE, output_key="answer_2", effort=settings.EFFORT)
-DECIDE = ag.LLMNode("decide", "You compare answers to a factual question and give the final answer, using your own knowledge too.", "Question: {question}\n\nFirst answer: {answer_1}\n\nSecond answer: {answer_2}\n\n" + ONE_LINE, output_key="decide", effort=settings.EFFORT)
-STAGES = {"answer_1": [ANSWER_1], "answer_2": [ANSWER_2], "decide": [DECIDE]}
+ANALYST = ag.LLMNode("analyst", "You analyse factual questions. You never answer them.", "Question: {question}\n\nState what is being asked for, in at most three short lines:\nType: the kind of answer, such as a person, date, number, place or title.\nConditions: everything the answer must satisfy.\nPrecision: how exact the answer must be, such as a full date or only a year.\nDo not answer the question or suggest an answer.", output_key="analyst", effort=settings.EFFORT)
+GENERATOR = ag.LLMNode("generator", "You recall facts and propose possible answers to factual questions.", "Question: {question}\n\nAnalysis of the question:\n{analyst}\n\nPropose up to " + str(MAX_CANDIDATES) + " different possible answers from your own knowledge, the most likely first. Reply with a numbered list only, one candidate a line, exactly of the form \"1. <short answer> -- <a few words on what you know about it>\". Always propose at least one.", output_key="generator", effort=settings.EFFORT)
+VERIFIER = ag.LLMNode("verifier", "You check candidate answers to a factual question against what you know and pick the best one.", "Question: {question}\n\nAnalysis of the question:\n{analyst}\n\nCandidate answers:\n{generator}\n\nFor each candidate, say in one line which facts you know that support or contradict it. Judge by the facts, not by the order of the list. You may only choose among these candidates. End with a line exactly of the form \"Choice: <number>\". If you are unsure, choose the most likely one.", output_key="verifier", effort=settings.EFFORT)
+FORMATTER = ag.LLMNode("formatter", "You rewrite a chosen answer in a short, exact form. You never change what it says.", "Chosen answer:\n{verifier}\n\nReply with one line only, exactly of the form \"Answer: <short answer>\". Keep the answer as it is written, leaving out only explanations around it, such as text in brackets.", output_key="formatter", effort=settings.EFFORT)
+
+
+def candidates(output):  # The candidates of a numbered or bulleted list, without repeats, at most MAX_CANDIDATES
+    found = {}
+    for item in LIST_ITEM.findall(output):
+        item = item.replace("**", "").strip(" `*")
+        found.setdefault(canon(NOTE.split(item)[0]), item)
+    return [item for key, item in found.items() if key][:MAX_CANDIDATES]
+
+
+def pick_candidate(state):  # Turns the verifier's reply into the answer of the candidate it chose, without its note, or "" if it chose none of them
+    choices = re.findall(r"choice\W*?:\W*?\s*(\d+)", state["verifier"], re.I)
+    listed = candidates(state["generator"])
+    number = int(choices[-1]) if choices else 0
+    return {"verifier": NOTE.split(listed[number - 1])[0].strip(" `*") if 1 <= number <= len(listed) else ""}
+
+
+STAGES = {"analyst": [ANALYST], "generator": [GENERATOR], "verifier": [VERIFIER, ag.FuncNode("pick_candidate", pick_candidate)], "formatter": [FORMATTER]}
 MODULES = [
-    Module("answer_1", "Answers the factual question from memory."),
-    Module("answer_2", "Answers the same question independently, from memory."),
-    Module("decide", "Compares both answers and gives the final answer, using its own knowledge too.", ("answer_1", "answer_2")),
+    Module("analyst", "States the type of answer and the conditions it must satisfy, without answering."),
+    Module("generator", "Proposes up to five candidate answers from memory.", ("analyst",)),
+    Module("verifier", "Checks the candidates against what it knows and picks one of them; it cannot add an answer.", ("analyst", "generator")),
+    Module("formatter", "Rewrites the picked candidate as a short answer, without seeing the question.", ("verifier",)),
 ]
 
 
@@ -60,30 +89,42 @@ def is_correct(query, output):
     return text is not None and matches(query.expected, text)
 
 
-def valid(module, output):  # A reply without an answer line is broken, and is called again
-    return final_answer(output) is not None
+def valid(module, output):  # A broken reply is called again: no analysis, no list of candidates, no valid choice or no answer line
+    if module == "generator":
+        return bool(candidates(output))
+    if module == "formatter":
+        return final_answer(output) is not None
+    return bool(output.strip())
 
 
-def normalize(module, output):  # Keeps only the answer line, so equal answers compare equal and the cache can reuse the modules after them
-    text = final_answer(output)
-    return f"Answer: {text}" if text else output.strip()
+def normalize(module, output):  # Keeps only what later modules need, so equal outputs compare equal and the cache can reuse the modules after them
+    if module == "generator":
+        listed = candidates(output)
+        return "\n".join(f"{i}. {item}" for i, item in enumerate(listed, 1)) if listed else output.strip()
+    if module == "formatter":
+        text = final_answer(output)
+        return f"Answer: {text}" if text else output.strip()
+    return output.strip()
 
 
 def load(split):
     with open(DATA / "simpleqa" / "simple_qa_test_set.csv", encoding="utf-8", newline="") as f:
         rows = list(csv.DictReader(f))
-    return [Query(f"sq-{i}", r["problem"], r["answer"]) for i, r in enumerate(rows) if len(r["answer"].split()) <= MAX_ANSWER_WORDS]  # the input stays a plain string, as before, so cached outputs keep their keys
+    queries = [Query(f"sq-{i}", r["problem"], r["answer"]) for i, r in enumerate(rows) if len(r["answer"].split()) <= MAX_ANSWER_WORDS]
+    random.Random(SEED).shuffle(queries)
+    return queries[:SEARCH] if split == "valid" else queries[SEARCH:]
 
 
 BENCHMARK = Benchmark(
     name="simpleqa",
-    description="Answers obscure factual questions from memory: two independent answers, then a decision. Prices are estimated USD per call.",
+    description="Answers obscure factual questions from memory: the question is analysed, candidate answers are proposed, one is picked and written short.",
     modules=MODULES,
     stages=STAGES,
-    splits={"test": 4161},
+    splits={"valid": SEARCH, "test": USABLE - SEARCH},
     load=load,
     is_correct=is_correct,
     gold_output=lambda q: f"Answer: {q.expected}",
     normalize=normalize,
     valid=valid,
+    version_extra=("pick_candidate", MAX_CANDIDATES),
 )

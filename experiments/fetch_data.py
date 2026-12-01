@@ -1,26 +1,23 @@
 """Downloads every benchmark dataset from its original publisher into experiments/data, then checks each file against data_manifest.json.
 
     python experiments/fetch_data.py               # fetches the sources with missing files, then checks everything
-    python experiments/fetch_data.py bird          # only one source: bird, fm or simpleqa
+    python experiments/fetch_data.py fm            # only one source: fm or simpleqa
     python experiments/fetch_data.py --check       # only checks, downloads nothing
     python experiments/fetch_data.py --force fm    # downloads again even if the files are there
 
 Sources, and what each benchmark reads from them:
-- bird: BIRD (Li et al., NeurIPS 2023). dev.zip gives the 11 SQLite databases, the schemas (dev_tables.json) and BIRD-dev (dev.json, 1534 questions, the held-out set). minidev.json is BIRD mini-dev (500 questions), as archived by the BIRD team on 2025-07-04; it is the file SCOPE searches on, apart from one corrected gold query (question 879). Used by din_sql.
 - fm: the data of "Can Foundation Models Wrangle Your Data?" (Narayan et al., VLDB 2023), which UniDM and SCOPE use: Restaurant for imputation and the TDE benchmarks for transformation. Used by unidm_di and unidm_dt.
 - simpleqa: OpenAI's SimpleQA test set. Used by simpleqa.
 
 Downloaded archives are untrusted, so only the members named below are written, each to a path this script builds itself."""
 import argparse
 import hashlib
-import io
 import json
 import re
 import shutil
 import sys
 import tarfile
 import urllib.request
-import zipfile
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
@@ -28,11 +25,9 @@ DATA = HERE / "data"
 MANIFEST = HERE / "data_manifest.json"
 DOWNLOADS = DATA / "_downloads"
 
-BIRD_DEV_ZIP = "https://bird-bench.oss-cn-beijing.aliyuncs.com/dev.zip"
-BIRD_MINIDEV = "https://huggingface.co/datasets/birdsql/bird_mini_dev/resolve/main/archive/bird_mini_dev_2025-07-04/data/mini_dev_sqlite-00000-of-00001.json"
 FM_TARBALL = "https://fm-data-tasks.s3.us-west-1.amazonaws.com/datasets.tar.gz"
 SIMPLEQA_CSV = "https://openaipublic.blob.core.windows.net/simple-evals/simple_qa_test_set.csv"
-SOURCES = ("bird", "fm", "simpleqa")
+SOURCES = ("fm", "simpleqa")
 
 
 def download(url, name):  # Into data/_downloads, with a line of progress
@@ -54,23 +49,6 @@ def write(relative, data):  # Writes bytes to a path under data/ that this scrip
     path = DATA / relative
     path.parent.mkdir(parents=True, exist_ok=True)
     path.write_bytes(data)
-
-
-def fetch_bird():
-    archive = download(BIRD_DEV_ZIP, "bird_dev.zip")
-    with zipfile.ZipFile(archive) as z:
-        for name in ("dev.json", "dev_tables.json"):
-            write(f"bird/{name}", z.read(f"dev_20240627/{name}"))
-        inner = DOWNLOADS / "bird_dev_databases.zip"
-        with z.open("dev_20240627/dev_databases.zip") as src, open(inner, "wb") as out:
-            shutil.copyfileobj(src, out, 1 << 20)
-    with zipfile.ZipFile(inner) as z:
-        for info in z.infolist():
-            found = re.fullmatch(r"dev_databases/(\w+)/((?:database_description/)?[\w.\- ]+\.(?:sqlite|csv))", info.filename)
-            if found and not info.is_dir():
-                write(f"bird/databases/{found.group(1)}/{found.group(2)}", z.read(info))
-    with urllib.request.urlopen(BIRD_MINIDEV) as response:
-        write("bird/minidev.json", response.read())
 
 
 def fetch_fm():
@@ -142,7 +120,7 @@ def main():
             expected = [f for f in manifest if f.startswith(source + "/")]
             if args.force or not expected or any(not (DATA / f).exists() for f in expected):
                 print(f"{source}: fetching")
-                {"bird": fetch_bird, "fm": fetch_fm, "simpleqa": fetch_simpleqa}[source]()
+                {"fm": fetch_fm, "simpleqa": fetch_simpleqa}[source]()
             else:
                 print(f"{source}: all files present")
         if DOWNLOADS.exists() and not args.keep_downloads:

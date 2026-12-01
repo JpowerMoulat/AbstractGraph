@@ -25,7 +25,6 @@ import settings
 
 EXPERIMENTS = Path(__file__).resolve().parent.parent
 DATA = EXPERIMENTS / "data"  # filled by fetch_data.py
-PROMPTS = Path(__file__).resolve().parent / "prompts"
 POOL = {m.name: m for m in settings.MODELS}  # prices for every model an assignment may use
 SEED = 2026  # the default shuffle; a query keeps its place when n grows, so cached calls are reused
 

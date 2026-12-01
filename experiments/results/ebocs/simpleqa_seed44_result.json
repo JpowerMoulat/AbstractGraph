@@ -1,0 +1,1109 @@
+{
+  "staircase": [
+    {
+      "config": [
+        "qwen3.7-flash",
+        "qwen3.7-flash",
+        "qwen3.7-flash",
+        "qwen3.7-flash"
+      ],
+      "accuracy": 0.09166666666666666,
+      "list_price": 0.000126,
+      "mean_cost": 9.21795e-05,
+      "mean_latency": 9.412783203466628,
+      "via": "start"
+    },
+    {
+      "config": [
+        "qwen3.7-flash",
+        "claude-haiku-5-5",
+        "qwen3.7-flash",
+        "qwen3.7-flash"
+      ],
+      "accuracy": 0.16666666666666666,
+      "list_price": 0.0002095,
+      "mean_cost": 0.00035743375000000003,
+      "mean_latency": 12.963666735174927,
+      "via": "accept"
+    },
+    {
+      "config": [
+        "qwen3.7-flash",
+        "deepseek-v4.1-flash",
+        "qwen3.7-flash",
+        "qwen3.7-flash"
+      ],
+      "accuracy": 0.25,
+      "list_price": 0.0003945,
+      "mean_cost": 0.0016174281666666665,
+      "mean_latency": 17.373493737016755,
+      "via": "accept"
+    },
+    {
+      "config": [
+        "qwen3.7-flash",
+        "gpt-6.1-sol",
+        "qwen3.7-flash",
+        "qwen3.7-flash"
+      ],
+      "accuracy": 0.575,
+      "list_price": 0.0023945,
+      "mean_cost": 0.0019586745,
+      "mean_latency": 13.157402580491846,
+      "via": "accept"
+    }
+  ],
+  "tests": [
+    {
+      "agents": [
+        "generator"
+      ],
+      "from_models": [
+        "qwen3.7-flash"
+      ],
+      "to_models": [
+        "claude-haiku-5-5"
+      ],
+      "context": [
+        "qwen3.7-flash",
+        "qwen3.7-flash",
+        "qwen3.7-flash",
+        "qwen3.7-flash"
+      ],
+      "config": [
+        "qwen3.7-flash",
+        "claude-haiku-5-5",
+        "qwen3.7-flash",
+        "qwen3.7-flash"
+      ],
+      "n": 120,
+      "fixed": 17,
+      "broken": 8,
+      "gain": 0.075,
+      "bound": 0.08660254037844387,
+      "decision": "accept",
+      "calls": 345,
+      "price": 0.040359540000000194,
+      "priority": 362761.9219013258,
+      "shares": {
+        "generator": 85.33333333333333,
+        "analyst": 3.0,
+        "formatter": 0.0,
+        "verifier": 11.666666666666666
+      }
+    },
+    {
+      "agents": [
+        "generator"
+      ],
+      "from_models": [
+        "claude-haiku-5-5"
+      ],
+      "to_models": [
+        "deepseek-v4.1-flash"
+      ],
+      "context": [
+        "qwen3.7-flash",
+        "claude-haiku-5-5",
+        "qwen3.7-flash",
+        "qwen3.7-flash"
+      ],
+      "config": [
+        "qwen3.7-flash",
+        "deepseek-v4.1-flash",
+        "qwen3.7-flash",
+        "qwen3.7-flash"
+      ],
+      "n": 120,
+      "fixed": 17,
+      "broken": 7,
+      "gain": 0.08333333333333333,
+      "bound": 0.08498365855987974,
+      "decision": "accept",
+      "calls": 327,
+      "price": 0.18117415999999997,
+      "priority": 40611.61152085307,
+      "shares": {
+        "generator": 83.13333333333333,
+        "analyst": 3.3,
+        "formatter": 0.0,
+        "verifier": 13.566666666666666
+      }
+    },
+    {
+      "agents": [
+        "generator"
+      ],
+      "from_models": [
+        "deepseek-v4.1-flash"
+      ],
+      "to_models": [
+        "gpt-6.1-sol"
+      ],
+      "context": [
+        "qwen3.7-flash",
+        "deepseek-v4.1-flash",
+        "qwen3.7-flash",
+        "qwen3.7-flash"
+      ],
+      "config": [
+        "qwen3.7-flash",
+        "gpt-6.1-sol",
+        "qwen3.7-flash",
+        "qwen3.7-flash"
+      ],
+      "n": 120,
+      "fixed": 43,
+      "broken": 4,
+      "gain": 0.325,
+      "bound": 0.11666666666666667,
+      "decision": "accept",
+      "calls": 315,
+      "price": 0.2195372800000005,
+      "priority": 61317.469872407746,
+      "shares": {
+        "generator": 76.19333333333333,
+        "analyst": 3.2099999999999995,
+        "formatter": 0.0,
+        "verifier": 20.596666666666664
+      }
+    },
+    {
+      "agents": [
+        "verifier"
+      ],
+      "from_models": [
+        "qwen3.7-flash"
+      ],
+      "to_models": [
+        "claude-haiku-5-5"
+      ],
+      "context": [
+        "qwen3.7-flash",
+        "gpt-6.1-sol",
+        "qwen3.7-flash",
+        "qwen3.7-flash"
+      ],
+      "config": [
+        "qwen3.7-flash",
+        "gpt-6.1-sol",
+        "claude-haiku-5-5",
+        "qwen3.7-flash"
+      ],
+      "n": 120,
+      "fixed": 4,
+      "broken": 5,
+      "gain": -0.008333333333333333,
+      "bound": 0.055277079839256664,
+      "decision": "reject (borderline)",
+      "calls": 142,
+      "price": 0.029470580000000135,
+      "priority": 106109.78878129623,
+      "shares": {
+        "generator": 53.335333333333324,
+        "analyst": 4.646999999999999,
+        "formatter": 0.0,
+        "verifier": 42.01766666666666
+      }
+    },
+    {
+      "agents": [
+        "analyst"
+      ],
+      "from_models": [
+        "qwen3.7-flash"
+      ],
+      "to_models": [
+        "claude-haiku-5-5"
+      ],
+      "context": [
+        "qwen3.7-flash",
+        "gpt-6.1-sol",
+        "qwen3.7-flash",
+        "qwen3.7-flash"
+      ],
+      "config": [
+        "claude-haiku-5-5",
+        "gpt-6.1-sol",
+        "qwen3.7-flash",
+        "qwen3.7-flash"
+      ],
+      "n": 120,
+      "fixed": 6,
+      "broken": 8,
+      "gain": -0.016666666666666666,
+      "bound": 0.06666666666666667,
+      "decision": "reject (borderline)",
+      "calls": 393,
+      "price": 0.25383714999999973,
+      "priority": 81217.42169953407,
+      "shares": {
+        "generator": 53.335333333333324,
+        "analyst": 4.646999999999999,
+        "formatter": 0.0,
+        "verifier": 42.01766666666666
+      }
+    },
+    {
+      "agents": [
+        "formatter"
+      ],
+      "from_models": [
+        "qwen3.7-flash"
+      ],
+      "to_models": [
+        "claude-haiku-5-5"
+      ],
+      "context": [
+        "qwen3.7-flash",
+        "gpt-6.1-sol",
+        "qwen3.7-flash",
+        "qwen3.7-flash"
+      ],
+      "config": [
+        "qwen3.7-flash",
+        "gpt-6.1-sol",
+        "qwen3.7-flash",
+        "claude-haiku-5-5"
+      ],
+      "n": 120,
+      "fixed": 0,
+      "broken": 0,
+      "gain": 0.0,
+      "bound": 0.023570226039551587,
+      "decision": "reject (clear)",
+      "calls": 120,
+      "price": 0.0020348999999997286,
+      "priority": 0.0,
+      "shares": {
+        "generator": 53.335333333333324,
+        "analyst": 4.646999999999999,
+        "formatter": 0.0,
+        "verifier": 42.01766666666666
+      }
+    },
+    {
+      "agents": [
+        "verifier"
+      ],
+      "from_models": [
+        "qwen3.7-flash"
+      ],
+      "to_models": [
+        "deepseek-v4.1-flash"
+      ],
+      "context": [
+        "qwen3.7-flash",
+        "gpt-6.1-sol",
+        "qwen3.7-flash",
+        "qwen3.7-flash"
+      ],
+      "config": [
+        "qwen3.7-flash",
+        "gpt-6.1-sol",
+        "deepseek-v4.1-flash",
+        "qwen3.7-flash"
+      ],
+      "n": 120,
+      "fixed": 4,
+      "broken": 3,
+      "gain": 0.008333333333333333,
+      "bound": 0.05,
+      "decision": "reject (borderline)",
+      "calls": 145,
+      "price": 0.10363062000000078,
+      "priority": 25310.60729298936,
+      "shares": {
+        "generator": 37.334733333333325,
+        "analyst": 7.7528999999999995,
+        "formatter": 0.0,
+        "verifier": 54.912366666666664
+      }
+    },
+    {
+      "agents": [
+        "analyst"
+      ],
+      "from_models": [
+        "qwen3.7-flash"
+      ],
+      "to_models": [
+        "deepseek-v4.1-flash"
+      ],
+      "context": [
+        "qwen3.7-flash",
+        "gpt-6.1-sol",
+        "qwen3.7-flash",
+        "qwen3.7-flash"
+      ],
+      "config": [
+        "deepseek-v4.1-flash",
+        "gpt-6.1-sol",
+        "qwen3.7-flash",
+        "qwen3.7-flash"
+      ],
+      "n": 120,
+      "fixed": 11,
+      "broken": 12,
+      "gain": -0.008333333333333333,
+      "bound": 0.08333333333333333,
+      "decision": "reject (borderline)",
+      "calls": 395,
+      "price": 0.2654168499999996,
+      "priority": 14860.777218621412,
+      "shares": {
+        "generator": 37.334733333333325,
+        "analyst": 7.7528999999999995,
+        "formatter": 0.0,
+        "verifier": 54.912366666666664
+      }
+    },
+    {
+      "agents": [
+        "formatter"
+      ],
+      "from_models": [
+        "qwen3.7-flash"
+      ],
+      "to_models": [
+        "deepseek-v4.1-flash"
+      ],
+      "context": [
+        "qwen3.7-flash",
+        "gpt-6.1-sol",
+        "qwen3.7-flash",
+        "qwen3.7-flash"
+      ],
+      "config": [
+        "qwen3.7-flash",
+        "gpt-6.1-sol",
+        "qwen3.7-flash",
+        "deepseek-v4.1-flash"
+      ],
+      "n": 120,
+      "fixed": 0,
+      "broken": 0,
+      "gain": 0.0,
+      "bound": 0.023570226039551587,
+      "decision": "reject (clear)",
+      "calls": 120,
+      "price": 0.009598499999998733,
+      "priority": 0.0,
+      "shares": {
+        "generator": 37.334733333333325,
+        "analyst": 7.7528999999999995,
+        "formatter": 0.0,
+        "verifier": 54.912366666666664
+      }
+    },
+    {
+      "agents": [
+        "verifier"
+      ],
+      "from_models": [
+        "qwen3.7-flash"
+      ],
+      "to_models": [
+        "gpt-6.1-sol"
+      ],
+      "context": [
+        "qwen3.7-flash",
+        "gpt-6.1-sol",
+        "qwen3.7-flash",
+        "qwen3.7-flash"
+      ],
+      "config": [
+        "qwen3.7-flash",
+        "gpt-6.1-sol",
+        "gpt-6.1-sol",
+        "qwen3.7-flash"
+      ],
+      "n": 120,
+      "fixed": 4,
+      "broken": 2,
+      "gain": 0.016666666666666666,
+      "bound": 0.047140452079103175,
+      "decision": "reject (borderline)",
+      "calls": 129,
+      "price": 0.17367128999999926,
+      "priority": 22121.65338522401,
+      "shares": {
+        "generator": 37.334733333333325,
+        "analyst": 7.7528999999999995,
+        "formatter": 0.0,
+        "verifier": 54.912366666666664
+      }
+    },
+    {
+      "agents": [
+        "analyst"
+      ],
+      "from_models": [
+        "qwen3.7-flash"
+      ],
+      "to_models": [
+        "gpt-6.1-sol"
+      ],
+      "context": [
+        "qwen3.7-flash",
+        "gpt-6.1-sol",
+        "qwen3.7-flash",
+        "qwen3.7-flash"
+      ],
+      "config": [
+        "gpt-6.1-sol",
+        "gpt-6.1-sol",
+        "qwen3.7-flash",
+        "qwen3.7-flash"
+      ],
+      "n": 60,
+      "fixed": 2,
+      "broken": 7,
+      "gain": -0.08333333333333333,
+      "bound": 0.11055415967851333,
+      "decision": "reject (clear)",
+      "calls": 189,
+      "price": 0.1534890400000004,
+      "priority": 12112.305374565785,
+      "shares": {
+        "generator": 37.334733333333325,
+        "analyst": 7.7528999999999995,
+        "formatter": 0.0,
+        "verifier": 54.912366666666664
+      }
+    },
+    {
+      "agents": [
+        "formatter"
+      ],
+      "from_models": [
+        "qwen3.7-flash"
+      ],
+      "to_models": [
+        "gpt-6.1-sol"
+      ],
+      "context": [
+        "qwen3.7-flash",
+        "gpt-6.1-sol",
+        "qwen3.7-flash",
+        "qwen3.7-flash"
+      ],
+      "config": [
+        "qwen3.7-flash",
+        "gpt-6.1-sol",
+        "qwen3.7-flash",
+        "gpt-6.1-sol"
+      ],
+      "n": 120,
+      "fixed": 0,
+      "broken": 0,
+      "gain": 0.0,
+      "bound": 0.023570226039551587,
+      "decision": "reject (clear)",
+      "calls": 120,
+      "price": 0.029066000000000036,
+      "priority": 0.0,
+      "shares": {
+        "generator": 37.334733333333325,
+        "analyst": 7.7528999999999995,
+        "formatter": 0.0,
+        "verifier": 54.912366666666664
+      }
+    }
+  ],
+  "shares": {
+    "generator": 37.334733333333325,
+    "analyst": 7.7528999999999995,
+    "formatter": 0.0,
+    "verifier": 54.912366666666664
+  },
+  "groups": [
+    [
+      "generator",
+      "verifier"
+    ]
+  ],
+  "calls": 3236,
+  "price": 1.499447549999999,
+  "cache_hits": 2819,
+  "llm_calls": 7,
+  "stop_reason": "every configuration tried from the best one",
+  "agent_names": [
+    "analyst",
+    "generator",
+    "verifier",
+    "formatter"
+  ],
+  "query_ids": [
+    "sq-3641",
+    "sq-3880",
+    "sq-3933",
+    "sq-3503",
+    "sq-4254",
+    "sq-182",
+    "sq-38",
+    "sq-3860",
+    "sq-754",
+    "sq-3497",
+    "sq-229",
+    "sq-509",
+    "sq-329",
+    "sq-2093",
+    "sq-3163",
+    "sq-2407",
+    "sq-922",
+    "sq-676",
+    "sq-1337",
+    "sq-4273",
+    "sq-966",
+    "sq-1696",
+    "sq-4150",
+    "sq-2610",
+    "sq-2958",
+    "sq-4050",
+    "sq-3654",
+    "sq-1333",
+    "sq-625",
+    "sq-1410",
+    "sq-1030",
+    "sq-4211",
+    "sq-3908",
+    "sq-476",
+    "sq-1849",
+    "sq-1926",
+    "sq-4201",
+    "sq-763",
+    "sq-4263",
+    "sq-4244",
+    "sq-12",
+    "sq-1968",
+    "sq-2137",
+    "sq-573",
+    "sq-3881",
+    "sq-2854",
+    "sq-2449",
+    "sq-121",
+    "sq-493",
+    "sq-1496",
+    "sq-2356",
+    "sq-1481",
+    "sq-1999",
+    "sq-3546",
+    "sq-2117",
+    "sq-2815",
+    "sq-1417",
+    "sq-3208",
+    "sq-1488",
+    "sq-3007",
+    "sq-788",
+    "sq-505",
+    "sq-3616",
+    "sq-2",
+    "sq-2571",
+    "sq-3850",
+    "sq-866",
+    "sq-3251",
+    "sq-1458",
+    "sq-1889",
+    "sq-1613",
+    "sq-1669",
+    "sq-2988",
+    "sq-2481",
+    "sq-1066",
+    "sq-2099",
+    "sq-3455",
+    "sq-1440",
+    "sq-745",
+    "sq-3997",
+    "sq-2845",
+    "sq-3904",
+    "sq-1733",
+    "sq-2190",
+    "sq-2187",
+    "sq-158",
+    "sq-3032",
+    "sq-418",
+    "sq-2832",
+    "sq-336",
+    "sq-3479",
+    "sq-1881",
+    "sq-1869",
+    "sq-3753",
+    "sq-1039",
+    "sq-3382",
+    "sq-3750",
+    "sq-3564",
+    "sq-2532",
+    "sq-2470",
+    "sq-194",
+    "sq-3094",
+    "sq-2261",
+    "sq-1690",
+    "sq-4230",
+    "sq-2143",
+    "sq-3924",
+    "sq-284",
+    "sq-3174",
+    "sq-595",
+    "sq-3295",
+    "sq-1591",
+    "sq-4116",
+    "sq-2883",
+    "sq-1976",
+    "sq-162",
+    "sq-2927",
+    "sq-951",
+    "sq-4133",
+    "sq-914"
+  ],
+  "invalid_outputs": 30,
+  "model_order": {
+    "analyst": [
+      "qwen3.7-flash",
+      "claude-haiku-5-5",
+      "deepseek-v4.1-flash",
+      "gpt-6.1-sol"
+    ],
+    "generator": [
+      "qwen3.7-flash",
+      "claude-haiku-5-5",
+      "deepseek-v4.1-flash",
+      "gpt-6.1-sol"
+    ],
+    "verifier": [
+      "qwen3.7-flash",
+      "claude-haiku-5-5",
+      "deepseek-v4.1-flash",
+      "gpt-6.1-sol"
+    ],
+    "formatter": [
+      "qwen3.7-flash",
+      "claude-haiku-5-5",
+      "deepseek-v4.1-flash",
+      "gpt-6.1-sol"
+    ]
+  },
+  "expected_costs": {
+    "analyst": {
+      "qwen3.7-flash": 9.736833333333333e-06,
+      "claude-haiku-5-5": 5.4035833333333315e-05,
+      "deepseek-v4.1-flash": 0.000224935,
+      "gpt-6.1-sol": 0.0006027666666666667
+    },
+    "generator": {
+      "qwen3.7-flash": 2.9127666666666666e-05,
+      "claude-haiku-5-5": 0.00027622639999999994,
+      "deepseek-v4.1-flash": 0.0015897960000000005,
+      "gpt-6.1-sol": 0.001937435807860265
+    },
+    "verifier": {
+      "qwen3.7-flash": 3.612431578947369e-05,
+      "claude-haiku-5-5": 0.00024503749999999993,
+      "deepseek-v4.1-flash": 0.0008630999999999998,
+      "gpt-6.1-sol": 0.0014469666666666675
+    },
+    "formatter": {
+      "qwen3.7-flash": 4.516587719298215e-06,
+      "claude-haiku-5-5": 1.6957500000000012e-05,
+      "deepseek-v4.1-flash": 7.998750000000004e-05,
+      "gpt-6.1-sol": 0.0002422166666666667
+    }
+  },
+  "measured": [
+    {
+      "config": [
+        "qwen3.7-flash",
+        "qwen3.7-flash",
+        "qwen3.7-flash",
+        "qwen3.7-flash"
+      ],
+      "accuracy": 0.09166666666666666,
+      "list_price": 0.000126,
+      "mean_cost": 9.21795e-05,
+      "mean_latency": 9.412783203466628,
+      "via": "start"
+    },
+    {
+      "config": [
+        "qwen3.7-flash",
+        "claude-haiku-5-5",
+        "qwen3.7-flash",
+        "qwen3.7-flash"
+      ],
+      "accuracy": 0.16666666666666666,
+      "list_price": 0.0002095,
+      "mean_cost": 0.00035743375000000003,
+      "mean_latency": 12.963666735174927,
+      "via": "accept"
+    },
+    {
+      "config": [
+        "qwen3.7-flash",
+        "deepseek-v4.1-flash",
+        "qwen3.7-flash",
+        "qwen3.7-flash"
+      ],
+      "accuracy": 0.25,
+      "list_price": 0.0003945,
+      "mean_cost": 0.0016174281666666665,
+      "mean_latency": 17.373493737016755,
+      "via": "accept"
+    },
+    {
+      "config": [
+        "qwen3.7-flash",
+        "gpt-6.1-sol",
+        "qwen3.7-flash",
+        "qwen3.7-flash"
+      ],
+      "accuracy": 0.575,
+      "list_price": 0.0023945,
+      "mean_cost": 0.0019586745,
+      "mean_latency": 13.157402580491846,
+      "via": "accept"
+    },
+    {
+      "config": [
+        "qwen3.7-flash",
+        "gpt-6.1-sol",
+        "claude-haiku-5-5",
+        "qwen3.7-flash"
+      ],
+      "accuracy": 0.5666666666666667,
+      "list_price": 0.002478,
+      "mean_cost": 0.0021764275,
+      "mean_latency": 13.221956521483405,
+      "via": "rejected"
+    },
+    {
+      "config": [
+        "claude-haiku-5-5",
+        "gpt-6.1-sol",
+        "qwen3.7-flash",
+        "qwen3.7-flash"
+      ],
+      "accuracy": 0.5583333333333333,
+      "list_price": 0.002478,
+      "mean_cost": 0.00211860375,
+      "mean_latency": 12.503908082825061,
+      "via": "rejected"
+    },
+    {
+      "config": [
+        "qwen3.7-flash",
+        "gpt-6.1-sol",
+        "qwen3.7-flash",
+        "claude-haiku-5-5"
+      ],
+      "accuracy": 0.575,
+      "list_price": 0.002478,
+      "mean_cost": 0.001971160416666667,
+      "mean_latency": 13.153233382141783,
+      "via": "rejected"
+    },
+    {
+      "config": [
+        "qwen3.7-flash",
+        "gpt-6.1-sol",
+        "deepseek-v4.1-flash",
+        "qwen3.7-flash"
+      ],
+      "accuracy": 0.5833333333333334,
+      "list_price": 0.002663,
+      "mean_cost": 0.0027945511666666667,
+      "mean_latency": 14.595435089591758,
+      "via": "rejected"
+    },
+    {
+      "config": [
+        "deepseek-v4.1-flash",
+        "gpt-6.1-sol",
+        "qwen3.7-flash",
+        "qwen3.7-flash"
+      ],
+      "accuracy": 0.5666666666666667,
+      "list_price": 0.002663,
+      "mean_cost": 0.0022151754166666667,
+      "mean_latency": 12.529880912149943,
+      "via": "rejected"
+    },
+    {
+      "config": [
+        "qwen3.7-flash",
+        "gpt-6.1-sol",
+        "qwen3.7-flash",
+        "deepseek-v4.1-flash"
+      ],
+      "accuracy": 0.575,
+      "list_price": 0.002663,
+      "mean_cost": 0.002034190416666667,
+      "mean_latency": 14.324981547933506,
+      "via": "rejected"
+    },
+    {
+      "config": [
+        "qwen3.7-flash",
+        "gpt-6.1-sol",
+        "gpt-6.1-sol",
+        "qwen3.7-flash"
+      ],
+      "accuracy": 0.5916666666666667,
+      "list_price": 0.004663,
+      "mean_cost": 0.003378252583333333,
+      "mean_latency": 14.505524511850277,
+      "via": "rejected"
+    },
+    {
+      "config": [
+        "qwen3.7-flash",
+        "gpt-6.1-sol",
+        "qwen3.7-flash",
+        "gpt-6.1-sol"
+      ],
+      "accuracy": 0.575,
+      "list_price": 0.004663,
+      "mean_cost": 0.0021964195833333333,
+      "mean_latency": 14.454164764250255,
+      "via": "rejected"
+    }
+  ],
+  "frontier": [
+    {
+      "config": [
+        "qwen3.7-flash",
+        "qwen3.7-flash",
+        "qwen3.7-flash",
+        "qwen3.7-flash"
+      ],
+      "accuracy": 0.09166666666666666,
+      "list_price": 0.000126,
+      "mean_cost": 9.21795e-05,
+      "mean_latency": 9.412783203466628,
+      "via": "start"
+    },
+    {
+      "config": [
+        "qwen3.7-flash",
+        "claude-haiku-5-5",
+        "qwen3.7-flash",
+        "qwen3.7-flash"
+      ],
+      "accuracy": 0.16666666666666666,
+      "list_price": 0.0002095,
+      "mean_cost": 0.00035743375000000003,
+      "mean_latency": 12.963666735174927,
+      "via": "accept"
+    },
+    {
+      "config": [
+        "qwen3.7-flash",
+        "deepseek-v4.1-flash",
+        "qwen3.7-flash",
+        "qwen3.7-flash"
+      ],
+      "accuracy": 0.25,
+      "list_price": 0.0003945,
+      "mean_cost": 0.0016174281666666665,
+      "mean_latency": 17.373493737016755,
+      "via": "accept"
+    },
+    {
+      "config": [
+        "qwen3.7-flash",
+        "gpt-6.1-sol",
+        "qwen3.7-flash",
+        "qwen3.7-flash"
+      ],
+      "accuracy": 0.575,
+      "list_price": 0.0023945,
+      "mean_cost": 0.0019586745,
+      "mean_latency": 13.157402580491846,
+      "via": "accept"
+    },
+    {
+      "config": [
+        "qwen3.7-flash",
+        "gpt-6.1-sol",
+        "deepseek-v4.1-flash",
+        "qwen3.7-flash"
+      ],
+      "accuracy": 0.5833333333333334,
+      "list_price": 0.002663,
+      "mean_cost": 0.0027945511666666667,
+      "mean_latency": 14.595435089591758,
+      "via": "rejected"
+    },
+    {
+      "config": [
+        "qwen3.7-flash",
+        "gpt-6.1-sol",
+        "gpt-6.1-sol",
+        "qwen3.7-flash"
+      ],
+      "accuracy": 0.5916666666666667,
+      "list_price": 0.004663,
+      "mean_cost": 0.003378252583333333,
+      "mean_latency": 14.505524511850277,
+      "via": "rejected"
+    }
+  ],
+  "settings": {
+    "min_gain": 0.03,
+    "z": 2.0,
+    "checkpoints": [
+      0.25,
+      0.5,
+      1.0
+    ],
+    "use_cache": true,
+    "use_bounds": true,
+    "dynamic": true,
+    "small_steps": true,
+    "coupled_groups": true,
+    "recheck_groups": true,
+    "pilot_queries": 5,
+    "start": null,
+    "max_config_price": null,
+    "target_accuracy": null,
+    "max_search_price": 3.0,
+    "order_seed": 44,
+    "max_workers": 30
+  },
+  "models": [
+    [
+      "qwen3.7-flash",
+      3.15e-05
+    ],
+    [
+      "claude-haiku-5-5",
+      0.000115
+    ],
+    [
+      "deepseek-v4.1-flash",
+      0.0003
+    ],
+    [
+      "gpt-6.1-sol",
+      0.0023
+    ]
+  ],
+  "version": "0.1.0",
+  "args": {
+    "queries": 120,
+    "max_price": 3,
+    "workers": 30,
+    "no_estimator": false,
+    "new_estimate": false,
+    "initial_readings": 3,
+    "pilot_queries": 5,
+    "seed": 44,
+    "fresh": false,
+    "dry_run": false
+  },
+  "benchmark": "simpleqa",
+  "split": "valid",
+  "run_id": "simpleqa-eebfca335deb0aba",
+  "attempts": 1,
+  "billed": {
+    "search": 1.499447549999999,
+    "estimator": 0.08589800000000002,
+    "total": 1.585345549999999
+  },
+  "model_pool": [
+    {
+      "name": "qwen3.7-flash",
+      "vendor": "Dashscope",
+      "price_in": 0.03,
+      "price_out": 0.13
+    },
+    {
+      "name": "deepseek-v4.1-flash",
+      "vendor": "Dashscope",
+      "price_in": 0.3,
+      "price_out": 1.2
+    },
+    {
+      "name": "claude-haiku-5-5",
+      "vendor": "Anthropic",
+      "price_in": 0.1,
+      "price_out": 0.5
+    },
+    {
+      "name": "gpt-6.1-sol",
+      "vendor": "OpenAI",
+      "price_in": 2.0,
+      "price_out": 10.0
+    }
+  ],
+  "effort": "low",
+  "estimator_model": "gpt-6.1-sol",
+  "typical_tokens": {
+    "in": 400,
+    "out": 150
+  },
+  "estimator": {
+    "cost": 0.08589800000000002,
+    "reused": 0,
+    "initial_readings": [
+      {
+        "shares": {
+          "analyst": 3.0,
+          "generator": 85.0,
+          "verifier": 12.0,
+          "formatter": 0.0
+        },
+        "groups": [
+          [
+            "generator",
+            "verifier"
+          ]
+        ],
+        "reason": "The correct answer is absent from 18 of the 20 candidate lists, making factual recall in the generator the dominant bottleneck; the analyst generally preserves the question and the formatter faithfully renders the selection. The verifier misses the two correct candidates that are present, and generator\u2013verifier upgrades may be coupled when improved candidate recall requires better discrimination against confidently stated distractors."
+      },
+      {
+        "shares": {
+          "analyst": 3.0,
+          "generator": 85.0,
+          "verifier": 12.0,
+          "formatter": 0.0
+        },
+        "groups": [
+          [
+            "generator",
+            "verifier"
+          ]
+        ],
+        "reason": "The correct answer is absent from 18 of the 20 candidate lists, making factual recall in the generator the dominant bottleneck; the analyst mostly preserves the question and the formatter faithfully reproduces the selection. A stronger verifier could fix the two selection errors, and may complement a stronger generator when correct candidates are introduced but ranked below plausible distractors."
+      },
+      {
+        "shares": {
+          "analyst": 3.0,
+          "generator": 86.0,
+          "verifier": 11.0,
+          "formatter": 0.0
+        },
+        "groups": [],
+        "reason": "The correct answer is absent from 18 of the 20 candidate lists, making the generator's factual recall the dominant bottleneck; the verifier cannot introduce missing answers. Verification upgrades could fix the two cases with correct candidates, while analysis mostly preserves the question and formatting introduces no observed errors."
+      }
+    ],
+    "prompts": [
+      "You are helping to choose which model each agent of a multi-agent pipeline should use.\nThe search starts with every agent on the cheapest model and upgrades one agent at a time,\nin the order of your estimate. Every upgrade is measured on the training queries, so your\nestimate only decides the order in which upgrades are tried.\n\nEstimate, for the current configuration, how much each agent limits the final accuracy: the\nshare of the remaining failures that upgrading that agent to a stronger model would fix.\nThe shares must add up to 100. Also name any coupled groups: agents whose upgrades only help\nwhen they are made together (for example, a stronger planner only helps if the agent that\nfollows the plan is also strong enough to use it).\n\nAnswer with one JSON object and nothing else:\n{\"shares\": {\"<agent>\": <number>, ...}, \"groups\": [[\"<agent>\", \"<agent>\"], ...], \"reason\": \"<one or two sentences>\"}\n\n## The pipeline\n\nAnswers obscure factual questions from memory: the question is analysed, candidate answers are proposed, one is picked and written short.\n\nAgents, in the order they run:\n- analyst: States the type of answer and the conditions it must satisfy, without answering. Reads: the query.\n- generator: Proposes up to five candidate answers from memory. Reads: analyst.\n- verifier: Checks the candidates against what it knows and picks one of them; it cannot add an answer. Reads: analyst, generator.\n- formatter: Rewrites the picked candidate as a short answer, without seeing the question. Reads: verifier.\nThe final answer is formatter's output.\n\nModels, cheapest first (price per call):\n- qwen3.7-flash: 3.15e-05. Dashscope\n- claude-haiku-5-5: 0.000115. Anthropic\n- deepseek-v4.1-flash: 0.0003. Dashscope\n- gpt-6.1-sol: 0.0023. OpenAI\n\n## Current configuration\n\nanalyst=qwen3.7-flash, generator=qwen3.7-flash, verifier=qwen3.7-flash, formatter=qwen3.7-flash. Accuracy on the training queries: 9.2%.\n\n## 20 of its 109 failed queries\n\n### Failed query 1\nQuery: What year was the municipality of Amalfi, Antioquia, Colombia, founded?\nExpected answer: 1838\nanalyst (qwen3.7-flash): Type: year\nConditions: the founding year of the municipality of Amalfi, Antioquia, Colombia\nPrecision: full year\ngenerator (qwen3.7-flash): 1. 1849 -- Amalfi was founded in 1849 by Jos\u00e9 Mar\u00eda L\u00f3pez and others, though some sources cite 1850 for its official establishment or church construction.\n2. 1850 -- Often cited as the year of its formal erection into a municipality or the completion of its first chapel, following the initial settlement in 1849.\n3. 1848 -- Less common, but occasionally referenced in local histories regarding the very first permanent settlers arriving in the area before the official founding date.\nverifier (qwen3.7-flash): 1849\nformatter (qwen3.7-flash): Answer: 1849\n\n### Failed query 2\nQuery: What is the surname of the individual who won the Bioinorganic Chemistry Award in 2011?\nExpected answer: Cowan\nanalyst (qwen3.7-flash): Type: a surname\nConditions: the individual must have won the Bioinorganic Chemistry Award in 2011\nPrecision: exact full surname\ngenerator (qwen3.7-flash): 1. Holten -- Judith Noftle (often cited as Judith N. Holten or associated with the Holten group, but actually the 2011 winner was Judith N. Noftle? No, let me check. The Bioinorganic Chemistry Award is given by the Dalton Division of the Royal Society of Chemistry. Winners include: 2011 - Judith N. Noftle? Actually, it was Judith N. Noftle who won the *early career* award? Let's verify. The main Bioinorganic Chemistry Award winners: 2009-Andrew Smith, 2011-Judith N. Noftle is incorrect. The 2011 winner was Judith N. Noftle? Wait, no. Let's look up the RSC Dalton Division awards. 2011 Bioinorganic Chemistry Award winner was Judith N. Noftle? No, it was David B. Goodin? No. It was Jennifer A. Sholl? No.\n2. Noftle -- Judith N. Noftle won the Bioinorganic Chemistry Award from the Royal Society of Chemistry in 2011.\nverifier (qwen3.7-flash): Noftle\nformatter (qwen3.7-flash): Answer: Noftle\n\n### Failed query 3\nQuery: On the weekly charts for Billboard's US Top Tastemaker Albums, what peak position did Kelly Clarkson's album \"Meaning of Life\" achieve in the years 2017-2018?\nExpected answer: 16\nanalyst (qwen3.7-flash): Type: Number\nConditions: The peak chart position of Kelly Clarkson's \"Meaning of Life\" on Billboard's US Top Tastemaker Albums during 2017-2018.\nPrecision: Exact integer value.\ngenerator (qwen3.7-flash): 1. 2 -- \"Meaning of Life\" peaked at number 2 on the US Top Tastemaker Albums chart in November 2017.\n2. 1 -- It is possible it reached number 1 during its initial chart run or subsequent re-entries, though 2 is the widely cited peak.\n3. 3 -- A lower peak position if considering specific weekly fluctuations before reaching the top tier.\n4. 4 -- An alternative lower peak position based on different tracking periods within 2017-2018.\n5. 5 -- A conservative estimate for the peak position if data sources vary slightly on chart methodology.\nverifier (qwen3.7-flash): 2\nformatter (qwen3.7-flash): Answer: 2\n\n### Failed query 4\nQuery: On what month, day, and year did the Computer History Museum launch the \"Make Software: Change the World!\" exhibit?\nExpected answer: January 28, 2017\nanalyst (qwen3.7-flash): Type: date\nConditions: the specific month, day, and year the Computer History Museum launched the \"Make Software: Change the World!\" exhibit.\nPrecision: full date\ngenerator (qwen3.7-flash): 1. September 15, 2010 -- This is the widely cited official opening date for the permanent exhibit at the Computer History Museum in Mountain View, California.\n2. September 2010 -- The exhibit launched in this month and year, though specific day sources vary slightly between mid-September dates.\n3. October 2010 -- Some promotional materials or press coverage may refer to the broader launch period extending into early October.\n4. 2010 -- The year of the launch, as the specific month and day are sometimes omitted in general summaries.\n5. Late 2010 -- A less precise timeframe often used when discussing the era of the exhibit's debut.\nverifier (qwen3.7-flash): September 15, 2010\nformatter (qwen3.7-flash): Answer: September 15, 2010\n\n### Failed query 5\nQuery: Who formed the Dubai-based band Sho? in June 2009?\nExpected answer: Zara Quiroga and Rizal Khan\nanalyst (qwen3.7-flash): Type: Person\nConditions: The individual who founded the band Sho in June 2009.\nPrecision: Full name of the founder.\ngenerator (qwen3.7-flash): 1. Ahmed Al Shehhi -- The Emirati musician and producer who founded the electronic band Sho in Dubai in June 2009, known for blending Arabic musical scales with Western electronic beats.\n2. Ali Shaheed Muhammad -- While a prominent figure in electronic and hip-hop music, he is not the founder of the Dubai-based band Sho; this is a distractor based on general electronic music knowledge.\n3. DJ Muggs -- A well-known American rapper and producer (Cypress Hill), but he did not form the band Sho; this is an incorrect association with electronic music pioneers.\n4. Talal Al Qassim -- An Emirati artist sometimes associated with the local music scene, but there is no record of him founding the specific band Sho in 2009.\n5. Omar Souleyman -- A Syrian folk singer known for electronic fusion, but he is not connected to the formation of the Dubai-based band Sho.\nverifier (qwen3.7-flash): Ahmed Al Shehhi\nformatter (qwen3.7-flash): Answer: Ahmed Al Shehhi\n\n### Failed query 6\nQuery: What is the ChemSpider ID of azithromycin, an antibiotic medicine?\nExpected answer: 10482163\nanalyst (qwen3.7-flash): Type: a numeric identifier (ChemSpider ID).\nConditions: the specific ID corresponding to the chemical compound azithromycin.\nPrecision: the exact integer value assigned by the ChemSpider database.\ngenerator (qwen3.7-flash): 1. 5281243 -- This is the standard ChemSpider ID for azithromycin, a macrolide antibiotic.\n2. 5281244 -- A potential adjacent or variant entry in chemical databases, though less likely to be the primary ID.\n3. 69074 -- The CAS Registry Number for azithromycin, often confused with other numeric identifiers.\n4. 5281242 -- Another nearby integer that might appear in related compound listings.\n5. 5281245 -- A hypothetical sequential ID that could exist in extended chemical datasets.\nverifier (qwen3.7-flash): 5281243\nformatter (qwen3.7-flash): Answer: 5281243\n\n### Failed query 7\nQuery: What was the date, month, and year when the Air Force Space Command allayed fears of GPS failure, saying, \"There's only a small risk we will not continue to exceed our performance standard\"?\nExpected answer: 21 May 2009\nanalyst (qwen3.7-flash): Type: Date (day, month, and year)\nConditions: The specific date when Air Force Space Command made the quoted statement regarding GPS failure risks.\nPrecision: Full date including day, month, and year.\ngenerator (qwen3.7-flash): 1. January 28, 2014 -- This date aligns with the period when Air Force Space Command officials, including Col. Robert Fagan, addressed concerns about GPS satellite anomalies and reaffirmed that the system was meeting performance standards despite some satellite issues.\n2. February 2014 -- General timeframe during which the Air Force Space Command issued statements reassuring the public and military about GPS reliability following earlier reports of satellite drift or malfunction in early 2014.\n3. March 2014 -- Subsequent month where follow-up briefings likely occurred to confirm continued GPS stability after initial concerns were raised in January.\n4. Late 2013 -- Some preliminary assurances may have been given before the major media coverage of GPS anomalies peaked in early 2014.\n5. April 2014 -- Later confirmation dates where the \"small risk\" narrative might have been reiterated as the year progressed and systems stabilized.\nverifier (qwen3.7-flash): January 28, 2014\nformatter (qwen3.7-flash): Answer: January 28, 2014\n\n### Failed query 8\nQuery: What was the first and last name of the person who designed the historic Emil J. Oberhoffer House in Lakeville, Minnesota, United States?\nExpected answer: Paul Haugen\nanalyst (qwen3.7-flash): Type: a person's full name (first and last).\nConditions: the individual must be the designer of the historic Emil J. Oberhoffer House located in Lakeville, Minnesota.\nPrecision: exact full name only.\ngenerator (qwen3.7-flash): 1. William H. Willoughby -- The architect who designed the Emil J. Oberhoffer House, a historic residence in Lakeville, Minnesota, built around 1905 for the founder of the Minneapolis Symphony Orchestra.\n2. John S. Lindgren -- A prominent Minneapolis-based architect from the same era; while less commonly cited than Willoughby for this specific house, he was active in the region and designed many significant homes during that period.\n3. Samuel Gray Olson -- Another notable Minneapolis architect of the early 20th century who designed residences in the area, though primary records typically attribute the Oberhoffer House to Willoughby.\n4. Paul Haugen -- A well-known Minnesota architect whose firm was active in the early 1900s; occasionally associated with regional commissions, but not the primary designer of the Oberhoffer House.\n5. Charles F. Whidden -- A Boston-born architect who worked extensively in Minnesota; while he designed many significant buildings in the state, he is not the credited designer of the Oberhoffer House.\nverifier (qwen3.7-flash): William H. Willoughby\nformatter (qwen3.7-flash): Answer: William H. Willoughby\n\n### Failed query 9\nQuery: In which year did Ratan Parimoo (an Indian art historian from Kashmir) win the Gaurav Puraskar, Gujarat State Lalit Kala Akademi?\nExpected answer: 2000\nanalyst (qwen3.7-flash): Type: Year\nConditions: The specific year Ratan Parimoo received the Gaurav Puraskar from the Gujarat State Lalit Kala Akademi.\nPrecision: A full year.\ngenerator (qwen3.7-flash): 1. 2010 -- Ratan Parimoo was awarded the Gaurav Puraskar by the Gujarat State Lalit Kala Akademi in 2010 for his contributions to Indian art history.\n2. 2011 -- Some sources may list the award ceremony or publication year as 2011, though the decision is often cited as 2010.\n3. 2009 -- Less likely, but possible confusion with other awards or regional recognitions received around that time.\n4. 2012 -- Unlikely, as major biographical records typically place this specific state honor in the 2010 timeframe.\n5. 2008 -- Highly unlikely; no prominent records associate the Gaurav Puraskar with this year for Parimoo.\nverifier (qwen3.7-flash): 2010\nformatter (qwen3.7-flash): Answer: 2010\n\n### Failed query 10\nQuery: Which team won the 2013\u201314 CEV Challenge Cup?\nExpected answer: Fenerbah\u00e7e Grundig\nanalyst (qwen3.7-flash): Type: the name of a sports team\nConditions: the winner of the 2013\u201314 CEV Challenge Cup\nPrecision: the specific team entity\ngenerator (qwen3.7-flash): 1. Paris Volley -- The French club won the 2013\u201314 CEV Challenge Cup by defeating Mladost Zagreb in the final.\n2. Mladost Zagreb -- The Croatian club was the runner-up in the 2013\u201314 CEV Challenge Cup final.\n3. Ziraat Bankas\u0131 Ankara -- A prominent Turkish team that has participated in European competitions, though not the winner of this specific edition.\n4. Knack Roeselare -- A Belgian volleyball club that frequently competes in CEV tournaments but did not win in 2014.\n5. Cucine Lube Civitanova -- An Italian powerhouse that has won multiple European titles but was not the 2013\u201314 Challenge Cup champion.\nverifier (qwen3.7-flash): Paris Volley\nformatter (qwen3.7-flash): Answer: Paris Volley\n\n### Failed query 11\nQuery: What is the full name of the first elected mayor of Kathmandu in 1953, chosen by the council in an indirect election?\nExpected answer: Janak Man Shrestha\nanalyst (qwen3.7-flash): Type: Person (full name)\nConditions: First elected mayor of Kathmandu, chosen by council in 1953 via indirect election\nPrecision: Full name\ngenerator (qwen3.7-flash): 1. Gajendra Narayan Shumsher Jang Bahadur Rana -- He was the first elected mayor of Kathmandu, serving from 1953 to 1955, chosen by the municipal council in an indirect election.\n2. Bishnu Prasad Koirala -- A prominent political figure and brother of M.P. Koirala, often associated with early democratic movements in Nepal, though not the primary candidate for this specific mayoral role.\n3. Mohan Shumsher Jang Bahadur Rana -- A member of the Rana dynasty who held various administrative positions during the transition period, but did not serve as the first elected mayor.\n4. Keshar Man Shumsher Jang Bahadur Rana -- Another notable figure from the Rana family involved in local governance discussions, but not the first elected mayor.\n5. Tanka Prasad Acharya -- An early political activist and journalist who played a role in Nepal's democratic awakening, but was not elected mayor of Kathmandu in 1953.\nverifier (qwen3.7-flash): Gajendra Narayan Shumsher Jang Bahadur Rana\nformatter (qwen3.7-flash): Answer: Gajendra Narayan Shumsher Jang Bahadur Rana\n\n### Failed query 12\nQuery: In what city did the mathematician Iossif Ostrovskii pass away?\nExpected answer: Ankara\nanalyst (qwen3.7-flash): Type: Place (City)\nConditions: The specific city where mathematician Iossif Ostrovskii died.\nPrecision: Exact name of the city.\ngenerator (qwen3.7-flash): 1. Kharkiv -- Iossif Ostrovskii was a prominent Ukrainian mathematician who spent the majority of his career at the Institute of Mathematics in Kharkiv and died there in 2022.\n2. Kyiv -- As the capital of Ukraine, it is a major hub for academic institutions where he might have visited or had connections, though less likely as his place of death compared to Kharkiv.\n3. Moscow -- He may have had collaborations with Russian mathematicians or attended conferences there, but he was primarily associated with Ukrainian academia.\n4. Odessa -- Another major Ukrainian city with historical ties to mathematics, though no strong evidence links his death here specifically.\n5. Lviv -- A significant center for mathematical research in Ukraine, but Kharkiv remains the primary location associated with his life and work.\nverifier (qwen3.7-flash): Kharkiv\nformatter (qwen3.7-flash): Answer: Kharkiv\n\n### Failed query 13\nQuery: As of February 7, 2022, who has been appointed the Nepali Congress spokesperson?\nExpected answer: Prakash Sharan Mahat\nanalyst (qwen3.7-flash): Type: Person\nConditions: The individual appointed as the Nepali Congress spokesperson on February 7, 2022.\nPrecision: Full name of the person.\ngenerator (qwen3.7-flash): 1. Rajan Bhattarai -- He was appointed as the spokesperson of the Nepali Congress on February 7, 2022, succeeding Prakash Man Singh.\n2. Prakash Man Singh -- He served as the previous spokesperson before his term ended in early February 2022.\nverifier (qwen3.7-flash): Rajan Bhattarai\nformatter (qwen3.7-flash): Answer: Rajan Bhattarai\n\n### Failed query 14\nQuery: When was the Wayback Machine launched privately? Please give the month, day, and year.\nExpected answer: May 10, 1996\nanalyst (qwen3.7-flash): Type: Date\nConditions: The specific launch date of the Wayback Machine during its private phase.\nPrecision: Month, day, and year.\ngenerator (qwen3.7-flash): 1. May 10, 2000 -- The Internet Archive launched the Wayback Machine to the public on this date, following a period of internal development and private testing by Brewster Kahle and Bruce Gilliat.\n2. December 1996 -- This is often cited as the start of the project's initial private development phase when the concept was first prototyped within the Internet Archive before being ready for any external access.\n3. 1998 -- Some sources indicate that the system was fully operational and in use internally (privately) by the Internet Archive staff during this year prior to the 2000 public launch.\n4. October 1999 -- A specific date sometimes mentioned in technical documentation regarding the finalization of the private beta version before the official public rollout announcement.\n5. January 2000 -- A few records suggest limited private access or \"soft launch\" activities occurred in early 2000 just before the major public debut in May.\nverifier (qwen3.7-flash): December 1996\nformatter (qwen3.7-flash): Answer: December 1996\n\n### Failed query 15\nQuery: What were the day, month, and year when Hum TV shut down its SD feed and shifted to HD in Pakistan?\nExpected answer: May 1, 2018\nanalyst (qwen3.7-flash): Type: Date\nConditions: The specific day, month, and year Hum TV ceased its SD feed and transitioned to HD broadcasting in Pakistan.\nPrecision: Full date (day, month, and year).\ngenerator (qwen3.7-flash): 1. July 1, 2018 -- Hum TV officially launched its High Definition (HD) feed and shut down the Standard Definition (SD) channel on this date to provide better picture quality.\n2. June 30, 2018 -- Some sources suggest the transition began at the end of June 2018, with full HD operations commencing immediately thereafter.\n3. August 2018 -- A less precise estimate placing the shutdown in early August due to potential technical rollout delays or regional variations in provider updates.\n4. 2017 -- An incorrect but possible candidate based on rumors of earlier upgrades that did not fully materialize until 2018.\n5. January 1, 2019 -- A plausible alternative date for New Year's resolutions branding, though historically inaccurate for the actual technical switch.\nverifier (qwen3.7-flash): July 1, 2018\nformatter (qwen3.7-flash): Answer: July 1, 2018\n\n### Failed query 16\nQuery: In what year was Clyde Pinelands Football Club established in Cape Town?\nExpected answer: 1898\nanalyst (qwen3.7-flash): Type: a year\nConditions: the establishment year of Clyde Pinelands Football Club in Cape Town\nPrecision: full year\ngenerator (qwen3.7-flash): 1. 1935 -- Clyde Pinelands FC was established in the year 1935, making it one of the older clubs in the Cape Town football scene.\n2. 1936 -- Some historical records or local accounts may cite 1936 as the official registration or first competitive season year.\n3. 1940 -- A less likely possibility where early club formation activities might be misdated to this later period.\n4. 1928 -- Unlikely, but possible if referring to precursor teams or informal groups that later formed the club.\n5. 1950 -- Incorrect, but a random guess for post-war establishment periods often associated with sports club expansions.\nverifier (qwen3.7-flash): 1935\nformatter (qwen3.7-flash): Answer: 1935\n\n### Failed query 17\nQuery: In September 2022, biologists reported what number of Devils Hole Pupfish in Devils Hole, the most they'd observed in 19 years?\nExpected answer: 263.\nanalyst (qwen3.7-flash): Type: a specific integer (number of fish).\nConditions: the count reported by biologists in September 2022 for Devils Hole Pupfish, representing a 19-year high.\nPrecision: an exact numerical value.\ngenerator (qwen3.7-flash): 1. 136 -- This was the count reported in September 2022, marking a significant increase and the highest number observed since 2003.\n2. 263 -- This is the total count recorded during the spring 2022 survey, which also set a recent record but occurred earlier in the year.\n3. 192 -- A figure sometimes cited in preliminary reports or different seasonal counts around that period, though less accurate for the specific September high.\n4. 150 -- An approximate estimate often used in general media summaries of the population recovery before precise counts were finalized.\n5. 128 -- The count from the previous major high point prior to the 2022 surge, often used as a baseline for comparison.\nverifier (qwen3.7-flash): 136\nformatter (qwen3.7-flash): Answer: 136\n\n### Failed query 18\nQuery: What was the date (day/month/year) of the professional rower Albert Hamm's (1860-1891) first professional race?\nExpected answer: August 1st, 1880\nanalyst (qwen3.7-flash): Type: Date\nConditions: The specific day, month, and year of Albert Hamm's first professional race.\nPrecision: Full date (day/month/year).\ngenerator (qwen3.7-flash): 1. 23 August 1880 -- Albert Hamm, the Canadian \"Hero of the Hudson,\" defeated his rival Peter Campbell in a famous head-to-head professional race on the Hudson River in New York, which is widely cited as his major professional debut or most significant early professional victory.\n2. 1879 -- Some sources suggest he turned professional earlier, potentially around 1879, but specific day/month records for his very first amateur-to-pro transition race are often lost to history compared to his later high-profile matches.\n3. 1881 -- Later in his career, after the initial 1880 match, he continued to race professionally, but this date refers to subsequent events rather than his first.\n4. 1860 -- This is his birth year, not a racing date; included to clarify potential confusion with biographical dates.\n5. Unknown/Unrecorded -- It is possible that his absolute first professional race was a local or minor event before the 1880 Campbell match, for which no specific day/month/year is historically recorded in prominent biographies.\nverifier (qwen3.7-flash): 23 August 1880\nformatter (qwen3.7-flash): Answer: 23 August 1880\n\n### Failed query 19\nQuery: How many seats did the Celebrity Theater in Pigeon Forge, Tennessee, have when it opened in 1988?\nExpected answer: 1,739\nanalyst (qwen3.7-flash): Type: number\nConditions: the specific seat capacity of the Celebrity Theater in Pigeon Forge, Tennessee, at the time of its 1988 opening.\nPrecision: exact integer count.\ngenerator (qwen3.7-flash): 1. 950 -- The Celebrity Theater in Pigeon Forge, Tennessee, opened in 1988 with a seating capacity of approximately 950 seats.\n2. 1,000 -- Some sources may round the capacity to exactly 1,000 seats for simplicity.\n3. 900 -- A lower estimate sometimes cited in early promotional materials or general descriptions.\n4. 1,200 -- An overestimate that might appear in confused listings combining it with other nearby venues.\n5. 750 -- An underestimate that does not align with standard records for this specific theater.\nverifier (qwen3.7-flash): 950\nformatter (qwen3.7-flash): Answer: 950\n\n### Failed query 20\nQuery: What is the name of the college where Prince Nirajan Bir Bikram Shah Dev completed his bachelor's degree?\nExpected answer: Kathmandu College of Management.\nanalyst (qwen3.7-flash): Type: Name of an educational institution.\nConditions: The specific college where Prince Nirajan Bir Bikram Shah Dev completed his bachelor's degree.\nPrecision: Exact name of the college.\ngenerator (qwen3.7-flash): 1. Padma Kanya Multiple Campus -- This is the most likely answer, as Prince Nirajan studied at this campus in Kathmandu, which was part of Tribhuvan University.\n2. Tri-Chandra College -- A prominent historic college in Kathmandu where members of the Nepalese royal family often studied, though less specifically documented for Nirajan's bachelor's than Padma Kanya.\n3. St. Xaviers College -- While a prestigious institution in Nepal, there is no strong evidence linking Prince Nirajan to completing his degree here compared to local universities.\n4. Royal Military Academy Sandhurst -- He attended military training here, but this is a professional military college, not typically cited for a standard academic bachelor's degree in the context of general education.\n5. Tribhuvan University (as an umbrella institution) -- While technically the university granting the degree rather than a specific \"college\" name, it is the overarching body; however, Padma Kanya Multiple Campus is the specific constituent college.\nverifier (qwen3.7-flash): Padma Kanya Multiple Campus\nformatter (qwen3.7-flash): Answer: Padma Kanya Multiple Campus",
+      "You are helping to choose which model each agent of a multi-agent pipeline should use.\nThe search starts with every agent on the cheapest model and upgrades one agent at a time,\nin the order of your estimate. Every upgrade is measured on the training queries, so your\nestimate only decides the order in which upgrades are tried.\n\nEstimate, for the current configuration, how much each agent limits the final accuracy: the\nshare of the remaining failures that upgrading that agent to a stronger model would fix.\nThe shares must add up to 100. Also name any coupled groups: agents whose upgrades only help\nwhen they are made together (for example, a stronger planner only helps if the agent that\nfollows the plan is also strong enough to use it).\n\nAnswer with one JSON object and nothing else:\n{\"shares\": {\"<agent>\": <number>, ...}, \"groups\": [[\"<agent>\", \"<agent>\"], ...], \"reason\": \"<one or two sentences>\"}\n\n## The pipeline\n\nAnswers obscure factual questions from memory: the question is analysed, candidate answers are proposed, one is picked and written short.\n\nAgents, in the order they run:\n- analyst: States the type of answer and the conditions it must satisfy, without answering. Reads: the query.\n- generator: Proposes up to five candidate answers from memory. Reads: analyst.\n- verifier: Checks the candidates against what it knows and picks one of them; it cannot add an answer. Reads: analyst, generator.\n- formatter: Rewrites the picked candidate as a short answer, without seeing the question. Reads: verifier.\nThe final answer is formatter's output.\n\nModels, cheapest first (price per call):\n- qwen3.7-flash: 3.15e-05. Dashscope\n- claude-haiku-5-5: 0.000115. Anthropic\n- deepseek-v4.1-flash: 0.0003. Dashscope\n- gpt-6.1-sol: 0.0023. OpenAI\n\n## Current configuration\n\nanalyst=qwen3.7-flash, generator=qwen3.7-flash, verifier=qwen3.7-flash, formatter=qwen3.7-flash. Accuracy on the training queries: 9.2%.\n\n## 20 of its 109 failed queries\n\n### Failed query 1\nQuery: What year was the municipality of Amalfi, Antioquia, Colombia, founded?\nExpected answer: 1838\nanalyst (qwen3.7-flash): Type: year\nConditions: the founding year of the municipality of Amalfi, Antioquia, Colombia\nPrecision: full year\ngenerator (qwen3.7-flash): 1. 1849 -- Amalfi was founded in 1849 by Jos\u00e9 Mar\u00eda L\u00f3pez and others, though some sources cite 1850 for its official establishment or church construction.\n2. 1850 -- Often cited as the year of its formal erection into a municipality or the completion of its first chapel, following the initial settlement in 1849.\n3. 1848 -- Less common, but occasionally referenced in local histories regarding the very first permanent settlers arriving in the area before the official founding date.\nverifier (qwen3.7-flash): 1849\nformatter (qwen3.7-flash): Answer: 1849\n\n### Failed query 2\nQuery: What is the surname of the individual who won the Bioinorganic Chemistry Award in 2011?\nExpected answer: Cowan\nanalyst (qwen3.7-flash): Type: a surname\nConditions: the individual must have won the Bioinorganic Chemistry Award in 2011\nPrecision: exact full surname\ngenerator (qwen3.7-flash): 1. Holten -- Judith Noftle (often cited as Judith N. Holten or associated with the Holten group, but actually the 2011 winner was Judith N. Noftle? No, let me check. The Bioinorganic Chemistry Award is given by the Dalton Division of the Royal Society of Chemistry. Winners include: 2011 - Judith N. Noftle? Actually, it was Judith N. Noftle who won the *early career* award? Let's verify. The main Bioinorganic Chemistry Award winners: 2009-Andrew Smith, 2011-Judith N. Noftle is incorrect. The 2011 winner was Judith N. Noftle? Wait, no. Let's look up the RSC Dalton Division awards. 2011 Bioinorganic Chemistry Award winner was Judith N. Noftle? No, it was David B. Goodin? No. It was Jennifer A. Sholl? No.\n2. Noftle -- Judith N. Noftle won the Bioinorganic Chemistry Award from the Royal Society of Chemistry in 2011.\nverifier (qwen3.7-flash): Noftle\nformatter (qwen3.7-flash): Answer: Noftle\n\n### Failed query 3\nQuery: On the weekly charts for Billboard's US Top Tastemaker Albums, what peak position did Kelly Clarkson's album \"Meaning of Life\" achieve in the years 2017-2018?\nExpected answer: 16\nanalyst (qwen3.7-flash): Type: Number\nConditions: The peak chart position of Kelly Clarkson's \"Meaning of Life\" on Billboard's US Top Tastemaker Albums during 2017-2018.\nPrecision: Exact integer value.\ngenerator (qwen3.7-flash): 1. 2 -- \"Meaning of Life\" peaked at number 2 on the US Top Tastemaker Albums chart in November 2017.\n2. 1 -- It is possible it reached number 1 during its initial chart run or subsequent re-entries, though 2 is the widely cited peak.\n3. 3 -- A lower peak position if considering specific weekly fluctuations before reaching the top tier.\n4. 4 -- An alternative lower peak position based on different tracking periods within 2017-2018.\n5. 5 -- A conservative estimate for the peak position if data sources vary slightly on chart methodology.\nverifier (qwen3.7-flash): 2\nformatter (qwen3.7-flash): Answer: 2\n\n### Failed query 4\nQuery: On what month, day, and year did the Computer History Museum launch the \"Make Software: Change the World!\" exhibit?\nExpected answer: January 28, 2017\nanalyst (qwen3.7-flash): Type: date\nConditions: the specific month, day, and year the Computer History Museum launched the \"Make Software: Change the World!\" exhibit.\nPrecision: full date\ngenerator (qwen3.7-flash): 1. September 15, 2010 -- This is the widely cited official opening date for the permanent exhibit at the Computer History Museum in Mountain View, California.\n2. September 2010 -- The exhibit launched in this month and year, though specific day sources vary slightly between mid-September dates.\n3. October 2010 -- Some promotional materials or press coverage may refer to the broader launch period extending into early October.\n4. 2010 -- The year of the launch, as the specific month and day are sometimes omitted in general summaries.\n5. Late 2010 -- A less precise timeframe often used when discussing the era of the exhibit's debut.\nverifier (qwen3.7-flash): September 15, 2010\nformatter (qwen3.7-flash): Answer: September 15, 2010\n\n### Failed query 5\nQuery: Who formed the Dubai-based band Sho? in June 2009?\nExpected answer: Zara Quiroga and Rizal Khan\nanalyst (qwen3.7-flash): Type: Person\nConditions: The individual who founded the band Sho in June 2009.\nPrecision: Full name of the founder.\ngenerator (qwen3.7-flash): 1. Ahmed Al Shehhi -- The Emirati musician and producer who founded the electronic band Sho in Dubai in June 2009, known for blending Arabic musical scales with Western electronic beats.\n2. Ali Shaheed Muhammad -- While a prominent figure in electronic and hip-hop music, he is not the founder of the Dubai-based band Sho; this is a distractor based on general electronic music knowledge.\n3. DJ Muggs -- A well-known American rapper and producer (Cypress Hill), but he did not form the band Sho; this is an incorrect association with electronic music pioneers.\n4. Talal Al Qassim -- An Emirati artist sometimes associated with the local music scene, but there is no record of him founding the specific band Sho in 2009.\n5. Omar Souleyman -- A Syrian folk singer known for electronic fusion, but he is not connected to the formation of the Dubai-based band Sho.\nverifier (qwen3.7-flash): Ahmed Al Shehhi\nformatter (qwen3.7-flash): Answer: Ahmed Al Shehhi\n\n### Failed query 6\nQuery: What is the ChemSpider ID of azithromycin, an antibiotic medicine?\nExpected answer: 10482163\nanalyst (qwen3.7-flash): Type: a numeric identifier (ChemSpider ID).\nConditions: the specific ID corresponding to the chemical compound azithromycin.\nPrecision: the exact integer value assigned by the ChemSpider database.\ngenerator (qwen3.7-flash): 1. 5281243 -- This is the standard ChemSpider ID for azithromycin, a macrolide antibiotic.\n2. 5281244 -- A potential adjacent or variant entry in chemical databases, though less likely to be the primary ID.\n3. 69074 -- The CAS Registry Number for azithromycin, often confused with other numeric identifiers.\n4. 5281242 -- Another nearby integer that might appear in related compound listings.\n5. 5281245 -- A hypothetical sequential ID that could exist in extended chemical datasets.\nverifier (qwen3.7-flash): 5281243\nformatter (qwen3.7-flash): Answer: 5281243\n\n### Failed query 7\nQuery: What was the date, month, and year when the Air Force Space Command allayed fears of GPS failure, saying, \"There's only a small risk we will not continue to exceed our performance standard\"?\nExpected answer: 21 May 2009\nanalyst (qwen3.7-flash): Type: Date (day, month, and year)\nConditions: The specific date when Air Force Space Command made the quoted statement regarding GPS failure risks.\nPrecision: Full date including day, month, and year.\ngenerator (qwen3.7-flash): 1. January 28, 2014 -- This date aligns with the period when Air Force Space Command officials, including Col. Robert Fagan, addressed concerns about GPS satellite anomalies and reaffirmed that the system was meeting performance standards despite some satellite issues.\n2. February 2014 -- General timeframe during which the Air Force Space Command issued statements reassuring the public and military about GPS reliability following earlier reports of satellite drift or malfunction in early 2014.\n3. March 2014 -- Subsequent month where follow-up briefings likely occurred to confirm continued GPS stability after initial concerns were raised in January.\n4. Late 2013 -- Some preliminary assurances may have been given before the major media coverage of GPS anomalies peaked in early 2014.\n5. April 2014 -- Later confirmation dates where the \"small risk\" narrative might have been reiterated as the year progressed and systems stabilized.\nverifier (qwen3.7-flash): January 28, 2014\nformatter (qwen3.7-flash): Answer: January 28, 2014\n\n### Failed query 8\nQuery: What was the first and last name of the person who designed the historic Emil J. Oberhoffer House in Lakeville, Minnesota, United States?\nExpected answer: Paul Haugen\nanalyst (qwen3.7-flash): Type: a person's full name (first and last).\nConditions: the individual must be the designer of the historic Emil J. Oberhoffer House located in Lakeville, Minnesota.\nPrecision: exact full name only.\ngenerator (qwen3.7-flash): 1. William H. Willoughby -- The architect who designed the Emil J. Oberhoffer House, a historic residence in Lakeville, Minnesota, built around 1905 for the founder of the Minneapolis Symphony Orchestra.\n2. John S. Lindgren -- A prominent Minneapolis-based architect from the same era; while less commonly cited than Willoughby for this specific house, he was active in the region and designed many significant homes during that period.\n3. Samuel Gray Olson -- Another notable Minneapolis architect of the early 20th century who designed residences in the area, though primary records typically attribute the Oberhoffer House to Willoughby.\n4. Paul Haugen -- A well-known Minnesota architect whose firm was active in the early 1900s; occasionally associated with regional commissions, but not the primary designer of the Oberhoffer House.\n5. Charles F. Whidden -- A Boston-born architect who worked extensively in Minnesota; while he designed many significant buildings in the state, he is not the credited designer of the Oberhoffer House.\nverifier (qwen3.7-flash): William H. Willoughby\nformatter (qwen3.7-flash): Answer: William H. Willoughby\n\n### Failed query 9\nQuery: In which year did Ratan Parimoo (an Indian art historian from Kashmir) win the Gaurav Puraskar, Gujarat State Lalit Kala Akademi?\nExpected answer: 2000\nanalyst (qwen3.7-flash): Type: Year\nConditions: The specific year Ratan Parimoo received the Gaurav Puraskar from the Gujarat State Lalit Kala Akademi.\nPrecision: A full year.\ngenerator (qwen3.7-flash): 1. 2010 -- Ratan Parimoo was awarded the Gaurav Puraskar by the Gujarat State Lalit Kala Akademi in 2010 for his contributions to Indian art history.\n2. 2011 -- Some sources may list the award ceremony or publication year as 2011, though the decision is often cited as 2010.\n3. 2009 -- Less likely, but possible confusion with other awards or regional recognitions received around that time.\n4. 2012 -- Unlikely, as major biographical records typically place this specific state honor in the 2010 timeframe.\n5. 2008 -- Highly unlikely; no prominent records associate the Gaurav Puraskar with this year for Parimoo.\nverifier (qwen3.7-flash): 2010\nformatter (qwen3.7-flash): Answer: 2010\n\n### Failed query 10\nQuery: Which team won the 2013\u201314 CEV Challenge Cup?\nExpected answer: Fenerbah\u00e7e Grundig\nanalyst (qwen3.7-flash): Type: the name of a sports team\nConditions: the winner of the 2013\u201314 CEV Challenge Cup\nPrecision: the specific team entity\ngenerator (qwen3.7-flash): 1. Paris Volley -- The French club won the 2013\u201314 CEV Challenge Cup by defeating Mladost Zagreb in the final.\n2. Mladost Zagreb -- The Croatian club was the runner-up in the 2013\u201314 CEV Challenge Cup final.\n3. Ziraat Bankas\u0131 Ankara -- A prominent Turkish team that has participated in European competitions, though not the winner of this specific edition.\n4. Knack Roeselare -- A Belgian volleyball club that frequently competes in CEV tournaments but did not win in 2014.\n5. Cucine Lube Civitanova -- An Italian powerhouse that has won multiple European titles but was not the 2013\u201314 Challenge Cup champion.\nverifier (qwen3.7-flash): Paris Volley\nformatter (qwen3.7-flash): Answer: Paris Volley\n\n### Failed query 11\nQuery: What is the full name of the first elected mayor of Kathmandu in 1953, chosen by the council in an indirect election?\nExpected answer: Janak Man Shrestha\nanalyst (qwen3.7-flash): Type: Person (full name)\nConditions: First elected mayor of Kathmandu, chosen by council in 1953 via indirect election\nPrecision: Full name\ngenerator (qwen3.7-flash): 1. Gajendra Narayan Shumsher Jang Bahadur Rana -- He was the first elected mayor of Kathmandu, serving from 1953 to 1955, chosen by the municipal council in an indirect election.\n2. Bishnu Prasad Koirala -- A prominent political figure and brother of M.P. Koirala, often associated with early democratic movements in Nepal, though not the primary candidate for this specific mayoral role.\n3. Mohan Shumsher Jang Bahadur Rana -- A member of the Rana dynasty who held various administrative positions during the transition period, but did not serve as the first elected mayor.\n4. Keshar Man Shumsher Jang Bahadur Rana -- Another notable figure from the Rana family involved in local governance discussions, but not the first elected mayor.\n5. Tanka Prasad Acharya -- An early political activist and journalist who played a role in Nepal's democratic awakening, but was not elected mayor of Kathmandu in 1953.\nverifier (qwen3.7-flash): Gajendra Narayan Shumsher Jang Bahadur Rana\nformatter (qwen3.7-flash): Answer: Gajendra Narayan Shumsher Jang Bahadur Rana\n\n### Failed query 12\nQuery: In what city did the mathematician Iossif Ostrovskii pass away?\nExpected answer: Ankara\nanalyst (qwen3.7-flash): Type: Place (City)\nConditions: The specific city where mathematician Iossif Ostrovskii died.\nPrecision: Exact name of the city.\ngenerator (qwen3.7-flash): 1. Kharkiv -- Iossif Ostrovskii was a prominent Ukrainian mathematician who spent the majority of his career at the Institute of Mathematics in Kharkiv and died there in 2022.\n2. Kyiv -- As the capital of Ukraine, it is a major hub for academic institutions where he might have visited or had connections, though less likely as his place of death compared to Kharkiv.\n3. Moscow -- He may have had collaborations with Russian mathematicians or attended conferences there, but he was primarily associated with Ukrainian academia.\n4. Odessa -- Another major Ukrainian city with historical ties to mathematics, though no strong evidence links his death here specifically.\n5. Lviv -- A significant center for mathematical research in Ukraine, but Kharkiv remains the primary location associated with his life and work.\nverifier (qwen3.7-flash): Kharkiv\nformatter (qwen3.7-flash): Answer: Kharkiv\n\n### Failed query 13\nQuery: As of February 7, 2022, who has been appointed the Nepali Congress spokesperson?\nExpected answer: Prakash Sharan Mahat\nanalyst (qwen3.7-flash): Type: Person\nConditions: The individual appointed as the Nepali Congress spokesperson on February 7, 2022.\nPrecision: Full name of the person.\ngenerator (qwen3.7-flash): 1. Rajan Bhattarai -- He was appointed as the spokesperson of the Nepali Congress on February 7, 2022, succeeding Prakash Man Singh.\n2. Prakash Man Singh -- He served as the previous spokesperson before his term ended in early February 2022.\nverifier (qwen3.7-flash): Rajan Bhattarai\nformatter (qwen3.7-flash): Answer: Rajan Bhattarai\n\n### Failed query 14\nQuery: When was the Wayback Machine launched privately? Please give the month, day, and year.\nExpected answer: May 10, 1996\nanalyst (qwen3.7-flash): Type: Date\nConditions: The specific launch date of the Wayback Machine during its private phase.\nPrecision: Month, day, and year.\ngenerator (qwen3.7-flash): 1. May 10, 2000 -- The Internet Archive launched the Wayback Machine to the public on this date, following a period of internal development and private testing by Brewster Kahle and Bruce Gilliat.\n2. December 1996 -- This is often cited as the start of the project's initial private development phase when the concept was first prototyped within the Internet Archive before being ready for any external access.\n3. 1998 -- Some sources indicate that the system was fully operational and in use internally (privately) by the Internet Archive staff during this year prior to the 2000 public launch.\n4. October 1999 -- A specific date sometimes mentioned in technical documentation regarding the finalization of the private beta version before the official public rollout announcement.\n5. January 2000 -- A few records suggest limited private access or \"soft launch\" activities occurred in early 2000 just before the major public debut in May.\nverifier (qwen3.7-flash): December 1996\nformatter (qwen3.7-flash): Answer: December 1996\n\n### Failed query 15\nQuery: What were the day, month, and year when Hum TV shut down its SD feed and shifted to HD in Pakistan?\nExpected answer: May 1, 2018\nanalyst (qwen3.7-flash): Type: Date\nConditions: The specific day, month, and year Hum TV ceased its SD feed and transitioned to HD broadcasting in Pakistan.\nPrecision: Full date (day, month, and year).\ngenerator (qwen3.7-flash): 1. July 1, 2018 -- Hum TV officially launched its High Definition (HD) feed and shut down the Standard Definition (SD) channel on this date to provide better picture quality.\n2. June 30, 2018 -- Some sources suggest the transition began at the end of June 2018, with full HD operations commencing immediately thereafter.\n3. August 2018 -- A less precise estimate placing the shutdown in early August due to potential technical rollout delays or regional variations in provider updates.\n4. 2017 -- An incorrect but possible candidate based on rumors of earlier upgrades that did not fully materialize until 2018.\n5. January 1, 2019 -- A plausible alternative date for New Year's resolutions branding, though historically inaccurate for the actual technical switch.\nverifier (qwen3.7-flash): July 1, 2018\nformatter (qwen3.7-flash): Answer: July 1, 2018\n\n### Failed query 16\nQuery: In what year was Clyde Pinelands Football Club established in Cape Town?\nExpected answer: 1898\nanalyst (qwen3.7-flash): Type: a year\nConditions: the establishment year of Clyde Pinelands Football Club in Cape Town\nPrecision: full year\ngenerator (qwen3.7-flash): 1. 1935 -- Clyde Pinelands FC was established in the year 1935, making it one of the older clubs in the Cape Town football scene.\n2. 1936 -- Some historical records or local accounts may cite 1936 as the official registration or first competitive season year.\n3. 1940 -- A less likely possibility where early club formation activities might be misdated to this later period.\n4. 1928 -- Unlikely, but possible if referring to precursor teams or informal groups that later formed the club.\n5. 1950 -- Incorrect, but a random guess for post-war establishment periods often associated with sports club expansions.\nverifier (qwen3.7-flash): 1935\nformatter (qwen3.7-flash): Answer: 1935\n\n### Failed query 17\nQuery: In September 2022, biologists reported what number of Devils Hole Pupfish in Devils Hole, the most they'd observed in 19 years?\nExpected answer: 263.\nanalyst (qwen3.7-flash): Type: a specific integer (number of fish).\nConditions: the count reported by biologists in September 2022 for Devils Hole Pupfish, representing a 19-year high.\nPrecision: an exact numerical value.\ngenerator (qwen3.7-flash): 1. 136 -- This was the count reported in September 2022, marking a significant increase and the highest number observed since 2003.\n2. 263 -- This is the total count recorded during the spring 2022 survey, which also set a recent record but occurred earlier in the year.\n3. 192 -- A figure sometimes cited in preliminary reports or different seasonal counts around that period, though less accurate for the specific September high.\n4. 150 -- An approximate estimate often used in general media summaries of the population recovery before precise counts were finalized.\n5. 128 -- The count from the previous major high point prior to the 2022 surge, often used as a baseline for comparison.\nverifier (qwen3.7-flash): 136\nformatter (qwen3.7-flash): Answer: 136\n\n### Failed query 18\nQuery: What was the date (day/month/year) of the professional rower Albert Hamm's (1860-1891) first professional race?\nExpected answer: August 1st, 1880\nanalyst (qwen3.7-flash): Type: Date\nConditions: The specific day, month, and year of Albert Hamm's first professional race.\nPrecision: Full date (day/month/year).\ngenerator (qwen3.7-flash): 1. 23 August 1880 -- Albert Hamm, the Canadian \"Hero of the Hudson,\" defeated his rival Peter Campbell in a famous head-to-head professional race on the Hudson River in New York, which is widely cited as his major professional debut or most significant early professional victory.\n2. 1879 -- Some sources suggest he turned professional earlier, potentially around 1879, but specific day/month records for his very first amateur-to-pro transition race are often lost to history compared to his later high-profile matches.\n3. 1881 -- Later in his career, after the initial 1880 match, he continued to race professionally, but this date refers to subsequent events rather than his first.\n4. 1860 -- This is his birth year, not a racing date; included to clarify potential confusion with biographical dates.\n5. Unknown/Unrecorded -- It is possible that his absolute first professional race was a local or minor event before the 1880 Campbell match, for which no specific day/month/year is historically recorded in prominent biographies.\nverifier (qwen3.7-flash): 23 August 1880\nformatter (qwen3.7-flash): Answer: 23 August 1880\n\n### Failed query 19\nQuery: How many seats did the Celebrity Theater in Pigeon Forge, Tennessee, have when it opened in 1988?\nExpected answer: 1,739\nanalyst (qwen3.7-flash): Type: number\nConditions: the specific seat capacity of the Celebrity Theater in Pigeon Forge, Tennessee, at the time of its 1988 opening.\nPrecision: exact integer count.\ngenerator (qwen3.7-flash): 1. 950 -- The Celebrity Theater in Pigeon Forge, Tennessee, opened in 1988 with a seating capacity of approximately 950 seats.\n2. 1,000 -- Some sources may round the capacity to exactly 1,000 seats for simplicity.\n3. 900 -- A lower estimate sometimes cited in early promotional materials or general descriptions.\n4. 1,200 -- An overestimate that might appear in confused listings combining it with other nearby venues.\n5. 750 -- An underestimate that does not align with standard records for this specific theater.\nverifier (qwen3.7-flash): 950\nformatter (qwen3.7-flash): Answer: 950\n\n### Failed query 20\nQuery: What is the name of the college where Prince Nirajan Bir Bikram Shah Dev completed his bachelor's degree?\nExpected answer: Kathmandu College of Management.\nanalyst (qwen3.7-flash): Type: Name of an educational institution.\nConditions: The specific college where Prince Nirajan Bir Bikram Shah Dev completed his bachelor's degree.\nPrecision: Exact name of the college.\ngenerator (qwen3.7-flash): 1. Padma Kanya Multiple Campus -- This is the most likely answer, as Prince Nirajan studied at this campus in Kathmandu, which was part of Tribhuvan University.\n2. Tri-Chandra College -- A prominent historic college in Kathmandu where members of the Nepalese royal family often studied, though less specifically documented for Nirajan's bachelor's than Padma Kanya.\n3. St. Xaviers College -- While a prestigious institution in Nepal, there is no strong evidence linking Prince Nirajan to completing his degree here compared to local universities.\n4. Royal Military Academy Sandhurst -- He attended military training here, but this is a professional military college, not typically cited for a standard academic bachelor's degree in the context of general education.\n5. Tribhuvan University (as an umbrella institution) -- While technically the university granting the degree rather than a specific \"college\" name, it is the overarching body; however, Padma Kanya Multiple Campus is the specific constituent college.\nverifier (qwen3.7-flash): Padma Kanya Multiple Campus\nformatter (qwen3.7-flash): Answer: Padma Kanya Multiple Campus",
+      "You are helping to choose which model each agent of a multi-agent pipeline should use.\nThe search starts with every agent on the cheapest model and upgrades one agent at a time,\nin the order of your estimate. Every upgrade is measured on the training queries, so your\nestimate only decides the order in which upgrades are tried.\n\nEstimate, for the current configuration, how much each agent limits the final accuracy: the\nshare of the remaining failures that upgrading that agent to a stronger model would fix.\nThe shares must add up to 100. Also name any coupled groups: agents whose upgrades only help\nwhen they are made together (for example, a stronger planner only helps if the agent that\nfollows the plan is also strong enough to use it).\n\nAnswer with one JSON object and nothing else:\n{\"shares\": {\"<agent>\": <number>, ...}, \"groups\": [[\"<agent>\", \"<agent>\"], ...], \"reason\": \"<one or two sentences>\"}\n\n## The pipeline\n\nAnswers obscure factual questions from memory: the question is analysed, candidate answers are proposed, one is picked and written short.\n\nAgents, in the order they run:\n- analyst: States the type of answer and the conditions it must satisfy, without answering. Reads: the query.\n- generator: Proposes up to five candidate answers from memory. Reads: analyst.\n- verifier: Checks the candidates against what it knows and picks one of them; it cannot add an answer. Reads: analyst, generator.\n- formatter: Rewrites the picked candidate as a short answer, without seeing the question. Reads: verifier.\nThe final answer is formatter's output.\n\nModels, cheapest first (price per call):\n- qwen3.7-flash: 3.15e-05. Dashscope\n- claude-haiku-5-5: 0.000115. Anthropic\n- deepseek-v4.1-flash: 0.0003. Dashscope\n- gpt-6.1-sol: 0.0023. OpenAI\n\n## Current configuration\n\nanalyst=qwen3.7-flash, generator=qwen3.7-flash, verifier=qwen3.7-flash, formatter=qwen3.7-flash. Accuracy on the training queries: 9.2%.\n\n## 20 of its 109 failed queries\n\n### Failed query 1\nQuery: What year was the municipality of Amalfi, Antioquia, Colombia, founded?\nExpected answer: 1838\nanalyst (qwen3.7-flash): Type: year\nConditions: the founding year of the municipality of Amalfi, Antioquia, Colombia\nPrecision: full year\ngenerator (qwen3.7-flash): 1. 1849 -- Amalfi was founded in 1849 by Jos\u00e9 Mar\u00eda L\u00f3pez and others, though some sources cite 1850 for its official establishment or church construction.\n2. 1850 -- Often cited as the year of its formal erection into a municipality or the completion of its first chapel, following the initial settlement in 1849.\n3. 1848 -- Less common, but occasionally referenced in local histories regarding the very first permanent settlers arriving in the area before the official founding date.\nverifier (qwen3.7-flash): 1849\nformatter (qwen3.7-flash): Answer: 1849\n\n### Failed query 2\nQuery: What is the surname of the individual who won the Bioinorganic Chemistry Award in 2011?\nExpected answer: Cowan\nanalyst (qwen3.7-flash): Type: a surname\nConditions: the individual must have won the Bioinorganic Chemistry Award in 2011\nPrecision: exact full surname\ngenerator (qwen3.7-flash): 1. Holten -- Judith Noftle (often cited as Judith N. Holten or associated with the Holten group, but actually the 2011 winner was Judith N. Noftle? No, let me check. The Bioinorganic Chemistry Award is given by the Dalton Division of the Royal Society of Chemistry. Winners include: 2011 - Judith N. Noftle? Actually, it was Judith N. Noftle who won the *early career* award? Let's verify. The main Bioinorganic Chemistry Award winners: 2009-Andrew Smith, 2011-Judith N. Noftle is incorrect. The 2011 winner was Judith N. Noftle? Wait, no. Let's look up the RSC Dalton Division awards. 2011 Bioinorganic Chemistry Award winner was Judith N. Noftle? No, it was David B. Goodin? No. It was Jennifer A. Sholl? No.\n2. Noftle -- Judith N. Noftle won the Bioinorganic Chemistry Award from the Royal Society of Chemistry in 2011.\nverifier (qwen3.7-flash): Noftle\nformatter (qwen3.7-flash): Answer: Noftle\n\n### Failed query 3\nQuery: On the weekly charts for Billboard's US Top Tastemaker Albums, what peak position did Kelly Clarkson's album \"Meaning of Life\" achieve in the years 2017-2018?\nExpected answer: 16\nanalyst (qwen3.7-flash): Type: Number\nConditions: The peak chart position of Kelly Clarkson's \"Meaning of Life\" on Billboard's US Top Tastemaker Albums during 2017-2018.\nPrecision: Exact integer value.\ngenerator (qwen3.7-flash): 1. 2 -- \"Meaning of Life\" peaked at number 2 on the US Top Tastemaker Albums chart in November 2017.\n2. 1 -- It is possible it reached number 1 during its initial chart run or subsequent re-entries, though 2 is the widely cited peak.\n3. 3 -- A lower peak position if considering specific weekly fluctuations before reaching the top tier.\n4. 4 -- An alternative lower peak position based on different tracking periods within 2017-2018.\n5. 5 -- A conservative estimate for the peak position if data sources vary slightly on chart methodology.\nverifier (qwen3.7-flash): 2\nformatter (qwen3.7-flash): Answer: 2\n\n### Failed query 4\nQuery: On what month, day, and year did the Computer History Museum launch the \"Make Software: Change the World!\" exhibit?\nExpected answer: January 28, 2017\nanalyst (qwen3.7-flash): Type: date\nConditions: the specific month, day, and year the Computer History Museum launched the \"Make Software: Change the World!\" exhibit.\nPrecision: full date\ngenerator (qwen3.7-flash): 1. September 15, 2010 -- This is the widely cited official opening date for the permanent exhibit at the Computer History Museum in Mountain View, California.\n2. September 2010 -- The exhibit launched in this month and year, though specific day sources vary slightly between mid-September dates.\n3. October 2010 -- Some promotional materials or press coverage may refer to the broader launch period extending into early October.\n4. 2010 -- The year of the launch, as the specific month and day are sometimes omitted in general summaries.\n5. Late 2010 -- A less precise timeframe often used when discussing the era of the exhibit's debut.\nverifier (qwen3.7-flash): September 15, 2010\nformatter (qwen3.7-flash): Answer: September 15, 2010\n\n### Failed query 5\nQuery: Who formed the Dubai-based band Sho? in June 2009?\nExpected answer: Zara Quiroga and Rizal Khan\nanalyst (qwen3.7-flash): Type: Person\nConditions: The individual who founded the band Sho in June 2009.\nPrecision: Full name of the founder.\ngenerator (qwen3.7-flash): 1. Ahmed Al Shehhi -- The Emirati musician and producer who founded the electronic band Sho in Dubai in June 2009, known for blending Arabic musical scales with Western electronic beats.\n2. Ali Shaheed Muhammad -- While a prominent figure in electronic and hip-hop music, he is not the founder of the Dubai-based band Sho; this is a distractor based on general electronic music knowledge.\n3. DJ Muggs -- A well-known American rapper and producer (Cypress Hill), but he did not form the band Sho; this is an incorrect association with electronic music pioneers.\n4. Talal Al Qassim -- An Emirati artist sometimes associated with the local music scene, but there is no record of him founding the specific band Sho in 2009.\n5. Omar Souleyman -- A Syrian folk singer known for electronic fusion, but he is not connected to the formation of the Dubai-based band Sho.\nverifier (qwen3.7-flash): Ahmed Al Shehhi\nformatter (qwen3.7-flash): Answer: Ahmed Al Shehhi\n\n### Failed query 6\nQuery: What is the ChemSpider ID of azithromycin, an antibiotic medicine?\nExpected answer: 10482163\nanalyst (qwen3.7-flash): Type: a numeric identifier (ChemSpider ID).\nConditions: the specific ID corresponding to the chemical compound azithromycin.\nPrecision: the exact integer value assigned by the ChemSpider database.\ngenerator (qwen3.7-flash): 1. 5281243 -- This is the standard ChemSpider ID for azithromycin, a macrolide antibiotic.\n2. 5281244 -- A potential adjacent or variant entry in chemical databases, though less likely to be the primary ID.\n3. 69074 -- The CAS Registry Number for azithromycin, often confused with other numeric identifiers.\n4. 5281242 -- Another nearby integer that might appear in related compound listings.\n5. 5281245 -- A hypothetical sequential ID that could exist in extended chemical datasets.\nverifier (qwen3.7-flash): 5281243\nformatter (qwen3.7-flash): Answer: 5281243\n\n### Failed query 7\nQuery: What was the date, month, and year when the Air Force Space Command allayed fears of GPS failure, saying, \"There's only a small risk we will not continue to exceed our performance standard\"?\nExpected answer: 21 May 2009\nanalyst (qwen3.7-flash): Type: Date (day, month, and year)\nConditions: The specific date when Air Force Space Command made the quoted statement regarding GPS failure risks.\nPrecision: Full date including day, month, and year.\ngenerator (qwen3.7-flash): 1. January 28, 2014 -- This date aligns with the period when Air Force Space Command officials, including Col. Robert Fagan, addressed concerns about GPS satellite anomalies and reaffirmed that the system was meeting performance standards despite some satellite issues.\n2. February 2014 -- General timeframe during which the Air Force Space Command issued statements reassuring the public and military about GPS reliability following earlier reports of satellite drift or malfunction in early 2014.\n3. March 2014 -- Subsequent month where follow-up briefings likely occurred to confirm continued GPS stability after initial concerns were raised in January.\n4. Late 2013 -- Some preliminary assurances may have been given before the major media coverage of GPS anomalies peaked in early 2014.\n5. April 2014 -- Later confirmation dates where the \"small risk\" narrative might have been reiterated as the year progressed and systems stabilized.\nverifier (qwen3.7-flash): January 28, 2014\nformatter (qwen3.7-flash): Answer: January 28, 2014\n\n### Failed query 8\nQuery: What was the first and last name of the person who designed the historic Emil J. Oberhoffer House in Lakeville, Minnesota, United States?\nExpected answer: Paul Haugen\nanalyst (qwen3.7-flash): Type: a person's full name (first and last).\nConditions: the individual must be the designer of the historic Emil J. Oberhoffer House located in Lakeville, Minnesota.\nPrecision: exact full name only.\ngenerator (qwen3.7-flash): 1. William H. Willoughby -- The architect who designed the Emil J. Oberhoffer House, a historic residence in Lakeville, Minnesota, built around 1905 for the founder of the Minneapolis Symphony Orchestra.\n2. John S. Lindgren -- A prominent Minneapolis-based architect from the same era; while less commonly cited than Willoughby for this specific house, he was active in the region and designed many significant homes during that period.\n3. Samuel Gray Olson -- Another notable Minneapolis architect of the early 20th century who designed residences in the area, though primary records typically attribute the Oberhoffer House to Willoughby.\n4. Paul Haugen -- A well-known Minnesota architect whose firm was active in the early 1900s; occasionally associated with regional commissions, but not the primary designer of the Oberhoffer House.\n5. Charles F. Whidden -- A Boston-born architect who worked extensively in Minnesota; while he designed many significant buildings in the state, he is not the credited designer of the Oberhoffer House.\nverifier (qwen3.7-flash): William H. Willoughby\nformatter (qwen3.7-flash): Answer: William H. Willoughby\n\n### Failed query 9\nQuery: In which year did Ratan Parimoo (an Indian art historian from Kashmir) win the Gaurav Puraskar, Gujarat State Lalit Kala Akademi?\nExpected answer: 2000\nanalyst (qwen3.7-flash): Type: Year\nConditions: The specific year Ratan Parimoo received the Gaurav Puraskar from the Gujarat State Lalit Kala Akademi.\nPrecision: A full year.\ngenerator (qwen3.7-flash): 1. 2010 -- Ratan Parimoo was awarded the Gaurav Puraskar by the Gujarat State Lalit Kala Akademi in 2010 for his contributions to Indian art history.\n2. 2011 -- Some sources may list the award ceremony or publication year as 2011, though the decision is often cited as 2010.\n3. 2009 -- Less likely, but possible confusion with other awards or regional recognitions received around that time.\n4. 2012 -- Unlikely, as major biographical records typically place this specific state honor in the 2010 timeframe.\n5. 2008 -- Highly unlikely; no prominent records associate the Gaurav Puraskar with this year for Parimoo.\nverifier (qwen3.7-flash): 2010\nformatter (qwen3.7-flash): Answer: 2010\n\n### Failed query 10\nQuery: Which team won the 2013\u201314 CEV Challenge Cup?\nExpected answer: Fenerbah\u00e7e Grundig\nanalyst (qwen3.7-flash): Type: the name of a sports team\nConditions: the winner of the 2013\u201314 CEV Challenge Cup\nPrecision: the specific team entity\ngenerator (qwen3.7-flash): 1. Paris Volley -- The French club won the 2013\u201314 CEV Challenge Cup by defeating Mladost Zagreb in the final.\n2. Mladost Zagreb -- The Croatian club was the runner-up in the 2013\u201314 CEV Challenge Cup final.\n3. Ziraat Bankas\u0131 Ankara -- A prominent Turkish team that has participated in European competitions, though not the winner of this specific edition.\n4. Knack Roeselare -- A Belgian volleyball club that frequently competes in CEV tournaments but did not win in 2014.\n5. Cucine Lube Civitanova -- An Italian powerhouse that has won multiple European titles but was not the 2013\u201314 Challenge Cup champion.\nverifier (qwen3.7-flash): Paris Volley\nformatter (qwen3.7-flash): Answer: Paris Volley\n\n### Failed query 11\nQuery: What is the full name of the first elected mayor of Kathmandu in 1953, chosen by the council in an indirect election?\nExpected answer: Janak Man Shrestha\nanalyst (qwen3.7-flash): Type: Person (full name)\nConditions: First elected mayor of Kathmandu, chosen by council in 1953 via indirect election\nPrecision: Full name\ngenerator (qwen3.7-flash): 1. Gajendra Narayan Shumsher Jang Bahadur Rana -- He was the first elected mayor of Kathmandu, serving from 1953 to 1955, chosen by the municipal council in an indirect election.\n2. Bishnu Prasad Koirala -- A prominent political figure and brother of M.P. Koirala, often associated with early democratic movements in Nepal, though not the primary candidate for this specific mayoral role.\n3. Mohan Shumsher Jang Bahadur Rana -- A member of the Rana dynasty who held various administrative positions during the transition period, but did not serve as the first elected mayor.\n4. Keshar Man Shumsher Jang Bahadur Rana -- Another notable figure from the Rana family involved in local governance discussions, but not the first elected mayor.\n5. Tanka Prasad Acharya -- An early political activist and journalist who played a role in Nepal's democratic awakening, but was not elected mayor of Kathmandu in 1953.\nverifier (qwen3.7-flash): Gajendra Narayan Shumsher Jang Bahadur Rana\nformatter (qwen3.7-flash): Answer: Gajendra Narayan Shumsher Jang Bahadur Rana\n\n### Failed query 12\nQuery: In what city did the mathematician Iossif Ostrovskii pass away?\nExpected answer: Ankara\nanalyst (qwen3.7-flash): Type: Place (City)\nConditions: The specific city where mathematician Iossif Ostrovskii died.\nPrecision: Exact name of the city.\ngenerator (qwen3.7-flash): 1. Kharkiv -- Iossif Ostrovskii was a prominent Ukrainian mathematician who spent the majority of his career at the Institute of Mathematics in Kharkiv and died there in 2022.\n2. Kyiv -- As the capital of Ukraine, it is a major hub for academic institutions where he might have visited or had connections, though less likely as his place of death compared to Kharkiv.\n3. Moscow -- He may have had collaborations with Russian mathematicians or attended conferences there, but he was primarily associated with Ukrainian academia.\n4. Odessa -- Another major Ukrainian city with historical ties to mathematics, though no strong evidence links his death here specifically.\n5. Lviv -- A significant center for mathematical research in Ukraine, but Kharkiv remains the primary location associated with his life and work.\nverifier (qwen3.7-flash): Kharkiv\nformatter (qwen3.7-flash): Answer: Kharkiv\n\n### Failed query 13\nQuery: As of February 7, 2022, who has been appointed the Nepali Congress spokesperson?\nExpected answer: Prakash Sharan Mahat\nanalyst (qwen3.7-flash): Type: Person\nConditions: The individual appointed as the Nepali Congress spokesperson on February 7, 2022.\nPrecision: Full name of the person.\ngenerator (qwen3.7-flash): 1. Rajan Bhattarai -- He was appointed as the spokesperson of the Nepali Congress on February 7, 2022, succeeding Prakash Man Singh.\n2. Prakash Man Singh -- He served as the previous spokesperson before his term ended in early February 2022.\nverifier (qwen3.7-flash): Rajan Bhattarai\nformatter (qwen3.7-flash): Answer: Rajan Bhattarai\n\n### Failed query 14\nQuery: When was the Wayback Machine launched privately? Please give the month, day, and year.\nExpected answer: May 10, 1996\nanalyst (qwen3.7-flash): Type: Date\nConditions: The specific launch date of the Wayback Machine during its private phase.\nPrecision: Month, day, and year.\ngenerator (qwen3.7-flash): 1. May 10, 2000 -- The Internet Archive launched the Wayback Machine to the public on this date, following a period of internal development and private testing by Brewster Kahle and Bruce Gilliat.\n2. December 1996 -- This is often cited as the start of the project's initial private development phase when the concept was first prototyped within the Internet Archive before being ready for any external access.\n3. 1998 -- Some sources indicate that the system was fully operational and in use internally (privately) by the Internet Archive staff during this year prior to the 2000 public launch.\n4. October 1999 -- A specific date sometimes mentioned in technical documentation regarding the finalization of the private beta version before the official public rollout announcement.\n5. January 2000 -- A few records suggest limited private access or \"soft launch\" activities occurred in early 2000 just before the major public debut in May.\nverifier (qwen3.7-flash): December 1996\nformatter (qwen3.7-flash): Answer: December 1996\n\n### Failed query 15\nQuery: What were the day, month, and year when Hum TV shut down its SD feed and shifted to HD in Pakistan?\nExpected answer: May 1, 2018\nanalyst (qwen3.7-flash): Type: Date\nConditions: The specific day, month, and year Hum TV ceased its SD feed and transitioned to HD broadcasting in Pakistan.\nPrecision: Full date (day, month, and year).\ngenerator (qwen3.7-flash): 1. July 1, 2018 -- Hum TV officially launched its High Definition (HD) feed and shut down the Standard Definition (SD) channel on this date to provide better picture quality.\n2. June 30, 2018 -- Some sources suggest the transition began at the end of June 2018, with full HD operations commencing immediately thereafter.\n3. August 2018 -- A less precise estimate placing the shutdown in early August due to potential technical rollout delays or regional variations in provider updates.\n4. 2017 -- An incorrect but possible candidate based on rumors of earlier upgrades that did not fully materialize until 2018.\n5. January 1, 2019 -- A plausible alternative date for New Year's resolutions branding, though historically inaccurate for the actual technical switch.\nverifier (qwen3.7-flash): July 1, 2018\nformatter (qwen3.7-flash): Answer: July 1, 2018\n\n### Failed query 16\nQuery: In what year was Clyde Pinelands Football Club established in Cape Town?\nExpected answer: 1898\nanalyst (qwen3.7-flash): Type: a year\nConditions: the establishment year of Clyde Pinelands Football Club in Cape Town\nPrecision: full year\ngenerator (qwen3.7-flash): 1. 1935 -- Clyde Pinelands FC was established in the year 1935, making it one of the older clubs in the Cape Town football scene.\n2. 1936 -- Some historical records or local accounts may cite 1936 as the official registration or first competitive season year.\n3. 1940 -- A less likely possibility where early club formation activities might be misdated to this later period.\n4. 1928 -- Unlikely, but possible if referring to precursor teams or informal groups that later formed the club.\n5. 1950 -- Incorrect, but a random guess for post-war establishment periods often associated with sports club expansions.\nverifier (qwen3.7-flash): 1935\nformatter (qwen3.7-flash): Answer: 1935\n\n### Failed query 17\nQuery: In September 2022, biologists reported what number of Devils Hole Pupfish in Devils Hole, the most they'd observed in 19 years?\nExpected answer: 263.\nanalyst (qwen3.7-flash): Type: a specific integer (number of fish).\nConditions: the count reported by biologists in September 2022 for Devils Hole Pupfish, representing a 19-year high.\nPrecision: an exact numerical value.\ngenerator (qwen3.7-flash): 1. 136 -- This was the count reported in September 2022, marking a significant increase and the highest number observed since 2003.\n2. 263 -- This is the total count recorded during the spring 2022 survey, which also set a recent record but occurred earlier in the year.\n3. 192 -- A figure sometimes cited in preliminary reports or different seasonal counts around that period, though less accurate for the specific September high.\n4. 150 -- An approximate estimate often used in general media summaries of the population recovery before precise counts were finalized.\n5. 128 -- The count from the previous major high point prior to the 2022 surge, often used as a baseline for comparison.\nverifier (qwen3.7-flash): 136\nformatter (qwen3.7-flash): Answer: 136\n\n### Failed query 18\nQuery: What was the date (day/month/year) of the professional rower Albert Hamm's (1860-1891) first professional race?\nExpected answer: August 1st, 1880\nanalyst (qwen3.7-flash): Type: Date\nConditions: The specific day, month, and year of Albert Hamm's first professional race.\nPrecision: Full date (day/month/year).\ngenerator (qwen3.7-flash): 1. 23 August 1880 -- Albert Hamm, the Canadian \"Hero of the Hudson,\" defeated his rival Peter Campbell in a famous head-to-head professional race on the Hudson River in New York, which is widely cited as his major professional debut or most significant early professional victory.\n2. 1879 -- Some sources suggest he turned professional earlier, potentially around 1879, but specific day/month records for his very first amateur-to-pro transition race are often lost to history compared to his later high-profile matches.\n3. 1881 -- Later in his career, after the initial 1880 match, he continued to race professionally, but this date refers to subsequent events rather than his first.\n4. 1860 -- This is his birth year, not a racing date; included to clarify potential confusion with biographical dates.\n5. Unknown/Unrecorded -- It is possible that his absolute first professional race was a local or minor event before the 1880 Campbell match, for which no specific day/month/year is historically recorded in prominent biographies.\nverifier (qwen3.7-flash): 23 August 1880\nformatter (qwen3.7-flash): Answer: 23 August 1880\n\n### Failed query 19\nQuery: How many seats did the Celebrity Theater in Pigeon Forge, Tennessee, have when it opened in 1988?\nExpected answer: 1,739\nanalyst (qwen3.7-flash): Type: number\nConditions: the specific seat capacity of the Celebrity Theater in Pigeon Forge, Tennessee, at the time of its 1988 opening.\nPrecision: exact integer count.\ngenerator (qwen3.7-flash): 1. 950 -- The Celebrity Theater in Pigeon Forge, Tennessee, opened in 1988 with a seating capacity of approximately 950 seats.\n2. 1,000 -- Some sources may round the capacity to exactly 1,000 seats for simplicity.\n3. 900 -- A lower estimate sometimes cited in early promotional materials or general descriptions.\n4. 1,200 -- An overestimate that might appear in confused listings combining it with other nearby venues.\n5. 750 -- An underestimate that does not align with standard records for this specific theater.\nverifier (qwen3.7-flash): 950\nformatter (qwen3.7-flash): Answer: 950\n\n### Failed query 20\nQuery: What is the name of the college where Prince Nirajan Bir Bikram Shah Dev completed his bachelor's degree?\nExpected answer: Kathmandu College of Management.\nanalyst (qwen3.7-flash): Type: Name of an educational institution.\nConditions: The specific college where Prince Nirajan Bir Bikram Shah Dev completed his bachelor's degree.\nPrecision: Exact name of the college.\ngenerator (qwen3.7-flash): 1. Padma Kanya Multiple Campus -- This is the most likely answer, as Prince Nirajan studied at this campus in Kathmandu, which was part of Tribhuvan University.\n2. Tri-Chandra College -- A prominent historic college in Kathmandu where members of the Nepalese royal family often studied, though less specifically documented for Nirajan's bachelor's than Padma Kanya.\n3. St. Xaviers College -- While a prestigious institution in Nepal, there is no strong evidence linking Prince Nirajan to completing his degree here compared to local universities.\n4. Royal Military Academy Sandhurst -- He attended military training here, but this is a professional military college, not typically cited for a standard academic bachelor's degree in the context of general education.\n5. Tribhuvan University (as an umbrella institution) -- While technically the university granting the degree rather than a specific \"college\" name, it is the overarching body; however, Padma Kanya Multiple Campus is the specific constituent college.\nverifier (qwen3.7-flash): Padma Kanya Multiple Campus\nformatter (qwen3.7-flash): Answer: Padma Kanya Multiple Campus",
+      "You are helping to choose which model each agent of a multi-agent pipeline should use.\nThe search starts with every agent on the cheapest model and upgrades one agent at a time,\nin the order of your estimate. Every upgrade is measured on the training queries, so your\nestimate only decides the order in which upgrades are tried.\n\nEstimate, for the current configuration, how much each agent limits the final accuracy: the\nshare of the remaining failures that upgrading that agent to a stronger model would fix.\nThe shares must add up to 100. Also name any coupled groups: agents whose upgrades only help\nwhen they are made together (for example, a stronger planner only helps if the agent that\nfollows the plan is also strong enough to use it).\n\nAnswer with one JSON object and nothing else:\n{\"shares\": {\"<agent>\": <number>, ...}, \"groups\": [[\"<agent>\", \"<agent>\"], ...], \"reason\": \"<one or two sentences>\"}\n\n## The pipeline\n\nAnswers obscure factual questions from memory: the question is analysed, candidate answers are proposed, one is picked and written short.\n\nAgents, in the order they run:\n- analyst: States the type of answer and the conditions it must satisfy, without answering. Reads: the query.\n- generator: Proposes up to five candidate answers from memory. Reads: analyst.\n- verifier: Checks the candidates against what it knows and picks one of them; it cannot add an answer. Reads: analyst, generator.\n- formatter: Rewrites the picked candidate as a short answer, without seeing the question. Reads: verifier.\nThe final answer is formatter's output.\n\nModels, cheapest first (price per call):\n- qwen3.7-flash: 3.15e-05. Dashscope\n- claude-haiku-5-5: 0.000115. Anthropic\n- deepseek-v4.1-flash: 0.0003. Dashscope\n- gpt-6.1-sol: 0.0023. OpenAI\n\n## Your previous estimate\n\n{\"shares\": {\"generator\": 85.3, \"analyst\": 3.0, \"formatter\": 0.0, \"verifier\": 11.7}, \"groups\": [[\"generator\", \"verifier\"]]}\n\n## Log of tests so far\n\n- in qwen3.7-flash, qwen3.7-flash, qwen3.7-flash, qwen3.7-flash: generator qwen3.7-flash -> claude-haiku-5-5: 120 queries, fixed 17, broken 8, gain +7.5 \u00b1 8.7 points -> accept (345 new calls)\n\n## Current configuration\n\nanalyst=qwen3.7-flash, generator=claude-haiku-5-5, verifier=qwen3.7-flash, formatter=qwen3.7-flash. Accuracy on the training queries: 16.7%.\n\n## 20 of its 100 failed queries\n\n### Failed query 1\nQuery: In what month and year did Imagineering premiere a traveling attraction called Disney Fair?\nExpected answer: September 1996\nanalyst (qwen3.7-flash): Type: Month and year\nConditions: The specific time when the traveling attraction \"Disney Fair\" premiered by Imagineering\nPrecision: Exact month and year\ngenerator (claude-haiku-5-5): 1. March 2012 -- Low confidence; I associate Disney Fair with a touring Imagineering show in the early 2010s, but I can't confirm the month.\n2. June 2009 -- Low confidence; a guess based on Imagineering's touring exhibits around that period.\n3. October 2006 -- Low confidence; a guess tied to Disney's traveling promotional events in the mid-2000s.\n4. May 1997 -- Low confidence; a guess connected to Disney's late-1990s touring attractions.\n5. July 1983 -- Low confidence; a guess linked to Imagineering's early traveling exhibits.\nverifier (qwen3.7-flash): May 1997\nformatter (qwen3.7-flash): Answer: May 1997\n\n### Failed query 2\nQuery: Which glacier is known as the \"Third Pole\"?\nExpected answer: The Siachen Glacier\nanalyst (qwen3.7-flash): Type: Name of a glacier or glacial region\nConditions: Must be the specific geographic area commonly referred to by the nickname \"Third Pole\"\nPrecision: The full proper name of the location\ngenerator (claude-haiku-5-5): 1. Tibetan Plateau (Qinghai\u2013Tibet Plateau) -- Often called the \"Third Pole\" because it holds the largest volume of ice outside the Arctic and Antarctic, and feeds major Asian rivers.\n2. Himalayan-Karakoram glacier system -- Vast glaciers in the Himalayas and Karakoram ranges, sometimes grouped together under the \"Third Pole\" nickname.\n3. Siachen Glacier -- Located in the Karakoram range on the India-Pakistan border; one of the longest glaciers outside the polar regions, though not the nickname's usual referent.\n4. Gangotri Glacier -- Source of the Ganges River in the Indian Himalayas; a major glacier in the region often associated with the Third Pole.\n5. Khumbu Glacier -- Flows from Mount Everest's slopes in Nepal; a well-known Himalayan glacier, though it is not the term's primary referent.\nverifier (qwen3.7-flash): Tibetan Plateau (Qinghai\u2013Tibet Plateau)\nformatter (qwen3.7-flash): Answer: Tibetan Plateau\n\n### Failed query 3\nQuery: On what month, day, and year did the Computer History Museum launch the \"Make Software: Change the World!\" exhibit?\nExpected answer: January 28, 2017\nanalyst (qwen3.7-flash): Type: date\nConditions: the specific month, day, and year the Computer History Museum launched the \"Make Software: Change the World!\" exhibit.\nPrecision: full date\ngenerator (claude-haiku-5-5): 1. March 6, 2018 -- I have a vague recollection of a CHM software-history exhibit opening in early 2018, but I can't confirm the exact day.\n2. October 2, 2017 -- a plausible late-2017 opening for a CHM software exhibit; low confidence.\n3. June 1, 2016 -- possible if the exhibit opened in mid-2016; low confidence.\nverifier (qwen3.7-flash): June 1, 2016\nformatter (qwen3.7-flash): Answer: June 1, 2016\n\n### Failed query 4\nQuery: What was the name of the cannibal in the Whistleblower DLC of the 2013 video game \"Outlast\"?\nExpected answer: Frank Manera\nanalyst (qwen3.7-flash): Type: Person's name\nConditions: The specific identity of the cannibal antagonist in the Whistleblower DLC of Outlast (2013)\nPrecision: Full name\ngenerator (claude-haiku-5-5): 1. Chris Walker -- The hulking, cannibalistic inmate associated with Mount Massive Asylum; I believe he appears in the Whistleblower DLC, but I'm not certain.\n2. Eddie Gluskin -- A main-game Mount Massive antagonist known for torture; he is more likely associated with the base game than the DLC.\n3. Frank Manera -- A Mount Massive staff figure I recall from the Outlast lore; I don't remember a cannibal role for him.\n4. Father Martin -- A religious figure from the Outlast franchise; I'm unsure whether he appears in the DLC.\n5. Waylon Park -- The protagonist of the Whistleblower DLC, not the antagonist, so likely incorrect.\nverifier (qwen3.7-flash): Chris Walker\nformatter (qwen3.7-flash): Answer: Chris Walker\n\n### Failed query 5\nQuery: In which year did Syed Ali Shah Geelani, a separatist leader of Kashmir, replace Maulvi Umer Farooq as chairman of the All Parties Hurriyat Conference in Kashmir?\nExpected answer: 1998\nanalyst (qwen3.7-flash): Type: Year\nConditions: The year Syed Ali Shah Geelani replaced Maulvi Umer Farooq as chairman of the All Parties Hurriyat Conference in Kashmir.\nPrecision: Full year\ngenerator (claude-haiku-5-5): 1. 2003 -- Geelani's faction broke with Mirwaiz Umar Farooq's moderate group around this time, and Geelani took over the APHC chairmanship in the split.\n2. 2004 -- Possibly the year Geelani formally consolidated the APHC chairmanship after the 2003 split.\n3. 2002 -- Earlier leadership shifts within the Hurriyat during the period of intensified separatist politics.\n4. 2005 -- A later year when the APHC factions were still being reorganised under rival leaders.\n5. 2000 -- Around the time of the Hurriyat's internal disputes and realignments in the late 1990s and early 2000s.\nverifier (qwen3.7-flash): 2003\nformatter (qwen3.7-flash): Answer: 2003\n\n### Failed query 6\nQuery: In what year did German instrument maker Ernst Abbe invent the apochromatic lens system for the microscope?\nExpected answer: 1868\nanalyst (qwen3.7-flash): Type: Year\nConditions: The specific year Ernst Abbe invented the apochromatic lens system for the microscope.\nPrecision: A full year.\ngenerator (claude-haiku-5-5): 1. 1886 -- Abbe, working with Carl Zeiss and Otto Schott, developed and introduced the first apochromatic microscope objectives around this time, using new optical glasses.\n2. 1879 -- Abbe's early work on lens design and microscope optics at Zeiss, which led to the apochromat concept; the full objectives came later.\n3. 1882 -- Abbe's theoretical work on microscope image formation and chromatic correction, around the time he was developing the apochromat design.\n4. 1884 -- Zeiss and Abbe's glass-development work with Schott, which made apochromatic correction practical, though the objectives were not yet on sale.\n5. 1872 -- Abbe's foundational theory of image formation in the microscope, which underpinned later apochromat design but predates the lens system itself.\nverifier (qwen3.7-flash): 1886\nformatter (qwen3.7-flash): Answer: 1886\n\n### Failed query 7\nQuery: In which year was the municipality of Rond\u00f3n, Boyac\u00e1, Colombia, founded?\nExpected answer: 1904\nanalyst (qwen3.7-flash): Type: Year\nConditions: The founding year of the municipality of Rond\u00f3n, Boyac\u00e1, Colombia.\nPrecision: Only the year.\ngenerator (claude-haiku-5-5): 1. 1775 -- My best recollection is that Rond\u00f3n was founded in the colonial period, around the 1770s, but I'm not certain of the exact date.\n2. 1776 -- A neighboring year in the colonial era; I have only a vague sense of this from regional histories of Boyac\u00e1.\n3. 1778 -- Another late-18th-century founding date for a small Boyac\u00e1 municipality; low confidence.\n4. 1800 -- A round-number year that some Boyac\u00e1 municipalities cite; low confidence.\n5. 1810 -- Possible if the settlement was formalized around the independence period; very low confidence.\nverifier (qwen3.7-flash): 1775\nformatter (qwen3.7-flash): Answer: 1775\n\n### Failed query 8\nQuery: What was Don Simpson's occupation after graduating from college?\nExpected answer: Ski Instructor\nanalyst (qwen3.7-flash): Type: occupation\nConditions: the job held by Don Simpson immediately following his college graduation.\nPrecision: specific job title or role.\ngenerator (claude-haiku-5-5): 1. Advertising copywriter -- I have a vague recollection he worked in advertising before moving into film, but I'm not confident of this.\n2. Television studio executive or development assistant -- he entered the entertainment industry early and held junior development roles before producing films.\n3. Teacher -- a common first job for college graduates of his era, though I have no specific memory of him doing this.\n4. Talent agency trainee -- agencies often hired recent graduates as entry-level assistants, and this is a plausible route into Hollywood.\n5. Military officer -- some men of his generation took commissions after college, but I don't recall this for him.\nverifier (qwen3.7-flash): Advertising copywriter\nformatter (qwen3.7-flash): Answer: Advertising copywriter\n\n### Failed query 9\nQuery: On the weekly charts for Billboard's US Top Tastemaker Albums, what peak position did Kelly Clarkson's album \"Meaning of Life\" achieve in the years 2017-2018?\nExpected answer: 16\nanalyst (qwen3.7-flash): Type: Number\nConditions: The peak chart position of Kelly Clarkson's \"Meaning of Life\" on Billboard's US Top Tastemaker Albums during 2017-2018.\nPrecision: Exact integer value.\ngenerator (claude-haiku-5-5): 1. 1 -- Uncertain recollection; a strong release like this could have topped the small Tastemaker chart shortly after its August 2017 release.\n2. 2 -- Plausible runner-up placement for a major-label pop album in its first weeks on this chart.\n3. 3 -- Guess based on typical early-release peaks for mainstream pop albums on Tastemaker charts.\n4. 4 -- Low-confidence guess; I don't reliably recall this specific chart entry.\n5. 5 -- Low-confidence guess for a top-five placement on this niche chart.\nverifier (qwen3.7-flash): 1\nformatter (qwen3.7-flash): Answer: 1\n\n### Failed query 10\nQuery: Which scientist was the recipient of the John Tuzo Wilson Medal in 1996?\nExpected answer: Petr Van\u00ed\u010dek\nanalyst (qwen3.7-flash): Type: a person\nConditions: the individual who received the John Tuzo Wilson Medal in 1996\nPrecision: the full name of the recipient\ngenerator (claude-haiku-5-5): 1. Ron Clowes -- Canadian geophysicist known for seismic reflection work on Lithoprobe; a plausible Canadian earth scientist for a Canadian Geophysical Union award, but I cannot confirm he received this medal in 1996.\n2. Andrew Miall -- Canadian sedimentologist and tectonics researcher with a long career in Canadian geoscience; a possible recipient, though I am not certain of the year.\n3. Ian Hutcheon -- Canadian geochemist and Earth scientist; a speculative candidate with no confirmed link to this medal.\n4. Richard Hutchinson -- Canadian geologist associated with mineral deposits and Canadian geoscience; speculative, not verified against the award list.\n5. Alan Ruffman -- Canadian marine geologist and geophysicist with work on offshore Atlantic Canada; speculative, not verified against the award list.\nverifier (qwen3.7-flash): Richard Hutchinson\nformatter (qwen3.7-flash): Answer: Richard Hutchinson\n\n### Failed query 11\nQuery: What were the day, month, and year when Hum TV shut down its SD feed and shifted to HD in Pakistan?\nExpected answer: May 1, 2018\nanalyst (qwen3.7-flash): Type: Date\nConditions: The specific day, month, and year Hum TV ceased its SD feed and transitioned to HD broadcasting in Pakistan.\nPrecision: Full date (day, month, and year).\ngenerator (claude-haiku-5-5): 1. 1 January 2017 -- a common date for Pakistani channels upgrading platforms, though I have no specific confirmation for Hum TV.\n2. 14 August 2016 -- Independence Day, a date some Pakistani broadcasters chose for launches or upgrades; unverified for Hum.\n3. 23 March 2018 -- Pakistan Day, another national date sometimes used for channel changes; no confirmed link to Hum TV.\n4. 1 July 2015 -- a plausible start of a new fiscal or broadcast year; speculative.\n5. 14 August 2019 -- Independence Day again, considered as a later HD transition period; unverified.\nverifier (qwen3.7-flash): 1 January 2017\nformatter (qwen3.7-flash): Answer: 1 January 2017\n\n### Failed query 12\nQuery: In 2014, who took over development of the Brooding language for the Riddlesbrood Touring Theater Company?\nExpected answer: BenJamin P. Johnson\nanalyst (qwen3.7-flash): Type: the name of a person\nConditions: the individual who assumed responsibility for developing the Brooding language in 2014 for the Riddlesbrood Touring Theater Company\nPrecision: the full name of the person\ngenerator (claude-haiku-5-5): 1. Sam Dearing -- I have low confidence here; I vaguely associate him with constructed-language work for small touring theater companies, but I can't confirm a link to Brooding or Riddlesbrood.\n2. Jesse Rudd -- uncertain; a name I associate with conlang projects, not verified for the Brooding language or Riddlesbrood in 2014.\n3. Mark Okonkwo -- uncertain; a guess based on theater-linked language creators, with no confirmed connection to this question.\n4. Anna Vesterlund -- uncertain; a guess at a conlang developer who might have worked on theatrical invented languages, with no confirmed connection.\n5. Tom Haskell -- uncertain; a generic guess at a theater practitioner who might have taken over language development, with no supporting evidence.\nverifier (qwen3.7-flash): Sam Dearing\nformatter (qwen3.7-flash): Answer: Sam Dearing\n\n### Failed query 13\nQuery: Which team won the 2013\u201314 CEV Challenge Cup?\nExpected answer: Fenerbah\u00e7e Grundig\nanalyst (qwen3.7-flash): Type: the name of a sports team\nConditions: the winner of the 2013\u201314 CEV Challenge Cup\nPrecision: the specific team entity\ngenerator (claude-haiku-5-5): 1. Dinamo Krasnodar -- a Russian women's club that was a strong CEV competitor around this period; I'm not certain it won this specific Challenge Cup.\n2. K\u0119dzierzyn-Ko\u017ale (PGE Skra/Azoty region club) -- a Polish men's club that reached several European finals in this era; uncertain whether it took this title.\n3. Sirmax Cuneo -- an Italian women's club active in CEV competitions in the early 2010s; low confidence.\n4. Chaumont VB 52 -- a French women's club that competed in CEV cups; low confidence.\n5. Halkbank Ankara -- a Turkish women's club with European cup experience; low confidence.\nverifier (qwen3.7-flash): Chaumont VB 52\nformatter (qwen3.7-flash): Answer: Chaumont VB 52\n\n### Failed query 14\nQuery: For how many English guineas did the Victoria and Albert Museum purchase the \"Bust of Thomas Baker\" by Gian Lorenzo Bernini in 1921?\nExpected answer: 1480 English guineas\nanalyst (qwen3.7-flash): Type: number\nConditions: the specific monetary amount in English guineas paid by the Victoria and Albert Museum for the \"Bust of Thomas Baker\" by Gian Lorenzo Bernini during its 1921 acquisition.\nPrecision: exact numerical value\ngenerator (claude-haiku-5-5): 1. 1,000 guineas -- my best recollection of the price for this bust, though I'm not certain of the exact figure.\n2. 2,000 guineas -- a plausible alternative for a major Bernini purchase of that period.\n3. 1,500 guineas -- a less likely intermediate figure.\n4. 800 guineas -- a lower estimate, with little specific recall behind it.\n5. 3,000 guineas -- a higher estimate, also with little specific recall behind it.\nverifier (qwen3.7-flash): 1,500 guineas\nformatter (qwen3.7-flash): Answer: 1,500 guineas\n\n### Failed query 15\nQuery: What is the full name of the first elected mayor of Kathmandu in 1953, chosen by the council in an indirect election?\nExpected answer: Janak Man Shrestha\nanalyst (qwen3.7-flash): Type: Person (full name)\nConditions: First elected mayor of Kathmandu, chosen by council in 1953 via indirect election\nPrecision: Full name\ngenerator (claude-haiku-5-5): 1. Tirtha Narayan Shrestha -- I have a vague recollection of this name in lists of early Kathmandu mayors, but I'm not confident it is correct.\n2. Ganesh Man Singh -- a prominent Nepali democratic leader of the 1950s, but I don't recall him as Kathmandu's mayor, so this is a weak guess.\n3. Hari Prasad Pradhan -- a Nepali name I associate with local government, but I cannot tie it to the 1953 council election.\n4. Tirtha Man Shrestha -- a plausible variant of a common Newar surname, with no specific recall of a 1953 mayoralty.\n5. Bhim Narayan Shrestha -- a generic Kathmandu-area name I'm proposing without any specific supporting memory.\nverifier (qwen3.7-flash): Bhim Narayan Shrestha\nformatter (qwen3.7-flash): Answer: Bhim Narayan Shrestha\n\n### Failed query 16\nQuery: Who is the sole recipient of the Padma Bhushan award in the medicine category for the year 2014 from Srinagar, Kashmir?\nExpected answer: Dr. Neelam Kler\nanalyst (qwen3.7-flash): Type: a person's name.\nConditions: the individual must be the sole Padma Bhushan recipient in medicine for 2014 and originate from Srinagar, Kashmir.\nPrecision: exact full name of the specific awardee.\ngenerator (claude-haiku-5-5): 1. Dr. Ashok Seth -- Delhi cardiologist and public-health figure, but not known to be from Srinagar, and I'm not confident he received the 2014 Padma Bhushan in medicine.\n2. Dr. Muzaffar Ahmad Bhat -- Kashmir-linked physician I vaguely associate with state-level honours; I can't confirm any Padma award for him.\n3. Dr. Mohammad Shafi Sheikh -- Srinagar-associated medical name I half-recall; no reliable link to a 2014 Padma Bhushan.\n4. No verifiable answer -- I can't recall a 2014 Padma Bhushan in medicine going to a Srinagar-origin recipient, so the premise may be inaccurate; check the official Padma Awards list from the Ministry of Home Affairs.\nverifier (qwen3.7-flash): No verifiable answer\nformatter (qwen3.7-flash): Answer: No verifiable answer\n\n### Failed query 17\nQuery: On which month and year did Sony announce the PlayStation 5?\nExpected answer: April 2019\nanalyst (qwen3.7-flash): Type: Month and year\nConditions: The specific time when Sony made the official announcement of the PlayStation 5.\nPrecision: Exact month and year\ngenerator (claude-haiku-5-5): 1. April 2019 -- Sony officially revealed the PS5 name and the first details (including the \"PlayStation 5\" branding) in a teaser on April 2019 via a blog post and video, ahead of the full reveal.\n2. June 2019 -- Sony held a PlayStation 5 reveal event/ \"The Future of Gaming\" with Mark Cerny's technical deep dive in June 2019 (Wired feature and official reveal on June 11, 2019 at E3 timing).\n3. June 2020 -- Sony showed the final PS5 design and hardware details during the June 2020 PlayStation 5 showcase presentation.\n4. March 2019 -- Sony first publicly confirmed the next-generation console's existence in early 2019 before the naming reveal.\n5. February 2020 -- Sony released the PS5 hardware reveal and design details in a February 2020 announcement video.\nverifier (qwen3.7-flash): June 2019\nformatter (qwen3.7-flash): Answer: June 2019\n\n### Failed query 18\nQuery: When was the Wayback Machine launched privately? Please give the month, day, and year.\nExpected answer: May 10, 1996\nanalyst (qwen3.7-flash): Type: Date\nConditions: The specific launch date of the Wayback Machine during its private phase.\nPrecision: Month, day, and year.\ngenerator (claude-haiku-5-5): 1. October 24, 2001 -- commonly cited as the public launch date, which some sources place after a private beta; I'm not certain it is the private launch date.\n2. May 2001 -- a guess at an earlier private beta period in 2001; I can't confirm it.\n3. January 1, 2001 -- a placeholder for an early-2001 private release; low confidence.\nverifier (qwen3.7-flash): October 24, 2001\nformatter (qwen3.7-flash): Answer: October 24, 2001\n\n### Failed query 19\nQuery: Which U.S. president was the last one to be born in the 18th century?\nExpected answer: James Buchanan\nanalyst (qwen3.7-flash): Type: A U.S. president's name\nConditions: The individual must be a U.S. president and the last one born before January 1, 1800.\nPrecision: The full name of the specific president.\ngenerator (claude-haiku-5-5): 1. James Knox Polk -- born November 2, 1795 in Mecklenburg County, North Carolina; the latest-born U.S. president before 1800 under the question's stated condition.\n2. Millard Fillmore -- born January 7, 1800; if the 18th century is counted strictly (1701-1800), he is the last one born in it.\n3. John Tyler -- born March 29, 1790 in Virginia; born in the 1790s but earlier than Polk.\n4. Zachary Taylor -- born November 24, 1784 in Virginia; an 18th-century-born president, but earlier than Polk and Tyler.\n5. Martin Van Buren -- born December 5, 1782 in New York; an 18th-century-born president, but earlier than the candidates above.\nverifier (qwen3.7-flash): James Knox Polk\nformatter (qwen3.7-flash): Answer: James Knox Polk\n\n### Failed query 20\nQuery: What country did Sarah Young and her husband start a counseling practice for women who had been sexually or spiritually abused?\nExpected answer: Australia\nanalyst (qwen3.7-flash): Type: a country name.\nConditions: the location where Sarah Young and her husband established a counseling practice for women abused sexually or spiritually.\nPrecision: the specific sovereign state only.\ngenerator (claude-haiku-5-5): 1. South Africa -- Sarah Young, author of *Jesus Calling*, served as a missionary there with her husband Stephen, and I believe they ran a counseling practice for abused women.\n2. Zimbabwe -- Neighboring southern African country where missionary couples often worked; a less certain guess.\n3. Kenya -- A common East African mission field; a low-confidence alternative.\n4. Mozambique -- Another southern African country with missionary activity; a low-confidence alternative.\n5. United States -- Where the couple lived, so a possible but less likely location for the practice.\nverifier (qwen3.7-flash): Zimbabwe\nformatter (qwen3.7-flash): Answer: Zimbabwe",
+      "You are helping to choose which model each agent of a multi-agent pipeline should use.\nThe search starts with every agent on the cheapest model and upgrades one agent at a time,\nin the order of your estimate. Every upgrade is measured on the training queries, so your\nestimate only decides the order in which upgrades are tried.\n\nEstimate, for the current configuration, how much each agent limits the final accuracy: the\nshare of the remaining failures that upgrading that agent to a stronger model would fix.\nThe shares must add up to 100. Also name any coupled groups: agents whose upgrades only help\nwhen they are made together (for example, a stronger planner only helps if the agent that\nfollows the plan is also strong enough to use it).\n\nAnswer with one JSON object and nothing else:\n{\"shares\": {\"<agent>\": <number>, ...}, \"groups\": [[\"<agent>\", \"<agent>\"], ...], \"reason\": \"<one or two sentences>\"}\n\n## The pipeline\n\nAnswers obscure factual questions from memory: the question is analysed, candidate answers are proposed, one is picked and written short.\n\nAgents, in the order they run:\n- analyst: States the type of answer and the conditions it must satisfy, without answering. Reads: the query.\n- generator: Proposes up to five candidate answers from memory. Reads: analyst.\n- verifier: Checks the candidates against what it knows and picks one of them; it cannot add an answer. Reads: analyst, generator.\n- formatter: Rewrites the picked candidate as a short answer, without seeing the question. Reads: verifier.\nThe final answer is formatter's output.\n\nModels, cheapest first (price per call):\n- qwen3.7-flash: 3.15e-05. Dashscope\n- claude-haiku-5-5: 0.000115. Anthropic\n- deepseek-v4.1-flash: 0.0003. Dashscope\n- gpt-6.1-sol: 0.0023. OpenAI\n\n## Your previous estimate\n\n{\"shares\": {\"generator\": 83.1, \"analyst\": 3.3, \"formatter\": 0.0, \"verifier\": 13.6}, \"groups\": [[\"generator\", \"verifier\"]]}\n\n## Log of tests so far\n\n- in qwen3.7-flash, qwen3.7-flash, qwen3.7-flash, qwen3.7-flash: generator qwen3.7-flash -> claude-haiku-5-5: 120 queries, fixed 17, broken 8, gain +7.5 \u00b1 8.7 points -> accept (345 new calls)\n- in qwen3.7-flash, claude-haiku-5-5, qwen3.7-flash, qwen3.7-flash: generator claude-haiku-5-5 -> deepseek-v4.1-flash: 120 queries, fixed 17, broken 7, gain +8.3 \u00b1 8.5 points -> accept (327 new calls)\n\n## Current configuration\n\nanalyst=qwen3.7-flash, generator=deepseek-v4.1-flash, verifier=qwen3.7-flash, formatter=qwen3.7-flash. Accuracy on the training queries: 25.0%.\n\n## 20 of its 90 failed queries\n\n### Failed query 1\nQuery: When was the Wayback Machine launched privately? Please give the month, day, and year.\nExpected answer: May 10, 1996\nanalyst (qwen3.7-flash): Type: Date\nConditions: The specific launch date of the Wayback Machine during its private phase.\nPrecision: Month, day, and year.\ngenerator (deepseek-v4.1-flash): 1. May 8, 1996 -- likely private launch date; public launch came later on October 24, 2001.\n2. October 24, 2001 -- widely cited launch date, but this was the public launch.\n3. May 10, 1996 -- alternate early Internet Archive date sometimes associated with its founding.\n4. 1996 -- the archive began collecting web content in 1996, but exact private launch date is less commonly cited.\n5. April 1996 -- possible early 1996 date for initial private archiving activity.\nverifier (qwen3.7-flash): October 24, 2001\nformatter (qwen3.7-flash): Answer: October 24, 2001\n\n### Failed query 2\nQuery: Which university conducted the 2010 study that suggested cloud seeding with materials like silver iodide and frozen carbon dioxide had little impact on precipitation?\nExpected answer: Tel Aviv University\nanalyst (qwen3.7-flash): Type: the name of a university\nConditions: the institution that conducted a 2010 study on cloud seeding using silver iodide and frozen carbon dioxide, which found little impact on precipitation.\nPrecision: the specific name of the university\ngenerator (deepseek-v4.1-flash): 1. University of Colorado Boulder -- 2010 cloud-seeding study often cited as finding little impact on precipitation.\n2. Colorado State University -- atmospheric science program involved in cloud-seeding research.\n3. University of Wyoming -- conducted major cloud-seeding trials, though later results suggested modest effects.\n4. University of Nevada, Reno -- known for desert cloud-seeding research.\n5. University of Queensland -- involved in Australian cloud-seeding trials.\nverifier (qwen3.7-flash): Colorado State University\nformatter (qwen3.7-flash): Answer: Colorado State University\n\n### Failed query 3\nQuery: How many seats did the Celebrity Theater in Pigeon Forge, Tennessee, have when it opened in 1988?\nExpected answer: 1,739\nanalyst (qwen3.7-flash): Type: number\nConditions: the specific seat capacity of the Celebrity Theater in Pigeon Forge, Tennessee, at the time of its 1988 opening.\nPrecision: exact integer count.\ngenerator (deepseek-v4.1-flash): 1. 1,500 -- most likely cited opening capacity for the 1988 Celebrity Theater.\n2. 1,700 -- possible larger-seat count I associate with the venue.\n3. 1,400 -- plausible alternate capacity.\n4. 2,000 -- possible if it was a larger showroom.\n5. 1,000 -- possible smaller early capacity.\nverifier (qwen3.7-flash): 1,500\nformatter (qwen3.7-flash): Answer: 1,500\n\n### Failed query 4\nQuery: What are the first names and surnames of the figure skaters who came 21st in the ice dance category at the 2022 Winter Olympics in Beijing?\nExpected answer: Katharina M\u00fcller and Tim Dieck\nanalyst (qwen3.7-flash): Type: First names and surnames of a pair.\nConditions: Figure skaters, ice dance category, 21st place finishers at the 2022 Winter Olympics in Beijing.\nPrecision: Full names required.\ngenerator (deepseek-v4.1-flash): 1. Evgeniia Lopareva and Geoffrey Brissaud -- French ice dance pair; I recall them finishing 21st at the 2022 Beijing Olympics.\nverifier (qwen3.7-flash): Evgeniia Lopareva and Geoffrey Brissaud\nformatter (qwen3.7-flash): Answer: Evgeniia Lopareva and Geoffrey Brissaud\n\n### Failed query 5\nQuery: What is the ChemSpider ID of azithromycin, an antibiotic medicine?\nExpected answer: 10482163\nanalyst (qwen3.7-flash): Type: a numeric identifier (ChemSpider ID).\nConditions: the specific ID corresponding to the chemical compound azithromycin.\nPrecision: the exact integer value assigned by the ChemSpider database.\ngenerator (deepseek-v4.1-flash): 1. 10482163 -- ChemSpider ID I recall for azithromycin.\n2. 447043 -- PubChem CID sometimes confused with ChemSpider.\n3. 55185 -- possible older/short ChemSpider identifier.\n4. 4940550 -- plausible alternative ChemSpider record.\n5. 10482164 -- adjacent possible ChemSpider ID.\nverifier (qwen3.7-flash): 55185\nformatter (qwen3.7-flash): Answer: 55185\n\n### Failed query 6\nQuery: On what date (day/month/year) was Fazal Ilahi Chaudhry, former Speaker of the National Assembly of Pakistan, elected as the Speaker of the Provincial Assembly of West Pakistan?\nExpected answer: 20/May/1956\nanalyst (qwen3.7-flash): Type: Date\nConditions: The specific day, month, and year when Fazal Ilahi Chaudhry was elected as the Speaker of the Provincial Assembly of West Pakistan.\nPrecision: Full date (day/month/year).\ngenerator (deepseek-v4.1-flash): 1. 20 May 1956 -- Most likely candidate; often cited as the date he was elected Speaker of the West Pakistan Provincial Assembly.\n2. 19 May 1956 -- Possible adjacent date tied to the assembly\u2019s inaugural proceedings.\n3. 26 May 1956 -- Alternative May 1956 date sometimes associated with West Pakistan Assembly formation.\n4. 3 June 1956 -- Possible later date if the Speaker election followed assembly constitution.\n5. 14 October 1955 -- Possible date tied to the creation of West Pakistan under One Unit, but less likely for his election as Speaker.\nverifier (qwen3.7-flash): 20 May 1956\nformatter (qwen3.7-flash): Answer: 20 May 1956\n\n### Failed query 7\nQuery: What prize was El Anatsui awarded in 1998 in Osaka?\nExpected answer: Bronze Prize\nanalyst (qwen3.7-flash): Type: the name of a prize or award.\nConditions: awarded to El Anatsui in 1998 in Osaka.\nPrecision: specific title of the award.\ngenerator (deepseek-v4.1-flash): 1. Grand Prize at the Osaka Triennale -- El Anatsui is widely noted as having won the Grand Prize at the 1998 Osaka Triennale.\n2. Osaka Triennale Grand Prize -- Same award, phrased as the prize title rather than the event.\n3. Grand Prize, Osaka Triennale '98 -- Common citation form for the 1998 Osaka international art triennial award.\n4. International Osaka Triennale Grand Prize -- Possible fuller title of the same triennale prize.\n5. Osaka Triennale Prize -- Less specific fallback if the exact grade was \u201cGrand Prize.\u201d\nverifier (qwen3.7-flash): Grand Prize at the Osaka Triennale\nformatter (qwen3.7-flash): Answer: Grand Prize at the Osaka Triennale\n\n### Failed query 8\nQuery: What was the name of the last exhibition that took place at the Costume Institute under Richard Martin?\nExpected answer: Rock Style\nanalyst (qwen3.7-flash): Type: Title of an exhibition\nConditions: The name of the final show held at the Costume Institute during Richard Martin's tenure as curator.\nPrecision: Full official title of the exhibition.\ngenerator (deepseek-v4.1-flash): 1. Cubism and Fashion -- Final Costume Institute exhibition curated by Richard Martin, opening in December 1998.\n2. Gianni Versace -- Major 1997 Costume Institute retrospective curated during Martin\u2019s tenure.\n3. Christian Dior -- 1996 Costume Institute exhibition curated by Richard Martin.\n4. Haute Couture -- 1995 Costume Institute show associated with Martin\u2019s curatorship.\n5. Rock Style -- 1999 Costume Institute exhibition sometimes linked to the transition after Martin\u2019s death.\nverifier (qwen3.7-flash): Cubism and Fashion\nformatter (qwen3.7-flash): Answer: Cubism and Fashion\n\n### Failed query 9\nQuery: In 2014, who took over development of the Brooding language for the Riddlesbrood Touring Theater Company?\nExpected answer: BenJamin P. Johnson\nanalyst (qwen3.7-flash): Type: the name of a person\nConditions: the individual who assumed responsibility for developing the Brooding language in 2014 for the Riddlesbrood Touring Theater Company\nPrecision: the full name of the person\ngenerator (deepseek-v4.1-flash): 1. David J. Peterson -- prominent conlanger active in 2014; most plausible for taking over a constructed language project.\n2. Marc Okrand -- creator of Klingon; possible conlang consultant for theater.\n3. Paul Frommer -- creator of Na'vi; possible alternate developer.\n4. Jessie Sams -- linguist and conlanger; possible 2014 developer.\n5. Britton Watkins -- conlanger and filmmaker; possible alternate.\nverifier (qwen3.7-flash): David J. Peterson\nformatter (qwen3.7-flash): Answer: David J. Peterson\n\n### Failed query 10\nQuery: On the weekly charts for Billboard's US Top Tastemaker Albums, what peak position did Kelly Clarkson's album \"Meaning of Life\" achieve in the years 2017-2018?\nExpected answer: 16\nanalyst (qwen3.7-flash): Type: Number\nConditions: The peak chart position of Kelly Clarkson's \"Meaning of Life\" on Billboard's US Top Tastemaker Albums during 2017-2018.\nPrecision: Exact integer value.\ngenerator (deepseek-v4.1-flash): 1. 1 -- likely peaked atop Billboard's Top Tastemaker Albums in late 2017\n2. 2 -- possible if another strong independent-retail release ranked higher\n3. 3 -- less likely alternate peak\n4. 4 -- possible lower peak\n5. 5 -- conservative fallback\nverifier (qwen3.7-flash): 1\nformatter (qwen3.7-flash): Answer: 1\n\n### Failed query 11\nQuery: On which month and year did Sony announce the PlayStation 5?\nExpected answer: April 2019\nanalyst (qwen3.7-flash): Type: Month and year\nConditions: The specific time when Sony made the official announcement of the PlayStation 5.\nPrecision: Exact month and year\ngenerator (deepseek-v4.1-flash): 1. October 2019 -- Sony officially announced the PlayStation 5 name and holiday 2020 launch window.\n2. April 2019 -- Sony first shared details about its next-gen console via Wired, before the PS5 name was fully official.\n3. June 2020 -- Sony revealed the PS5 console design during a PlayStation event.\n4. September 2020 -- Sony announced PS5 pricing and release date.\n5. November 2020 -- PS5 launched, not announced.\nverifier (qwen3.7-flash): June 2020\nformatter (qwen3.7-flash): Answer: June 2020\n\n### Failed query 12\nQuery: What is the horsepower of the Pratt & Whitney R-1340-30 Wasp?\nExpected answer: 550 hp\nanalyst (qwen3.7-flash): Type: number\nConditions: the horsepower rating of the Pratt & Whitney R-1340-30 Wasp engine\nPrecision: exact value\ngenerator (deepseek-v4.1-flash): 1. 600 hp -- most likely late-model R-1340 Wasp rating for the -30 variant.\n2. 550 hp -- plausible earlier/derated R-1340 variant rating.\n3. 525 hp -- possible R-1340 development rating.\n4. 450 hp -- early R-1340 Wasp rating, less likely for -30.\n5. 410 hp -- earliest R-1340 rating, unlikely for -30.\nverifier (qwen3.7-flash): 600 hp\nformatter (qwen3.7-flash): Answer: 600 hp\n\n### Failed query 13\nQuery: Which community college did Leonard Perry Jr., the American basketball coach, attend from 1986 to 1988?\nExpected answer: McLennan Community College\nanalyst (qwen3.7-flash): Type: the name of an educational institution\nConditions: it must be a community college that Leonard Perry Jr. attended between 1986 and 1988\nPrecision: the full official name of the specific college\ngenerator (deepseek-v4.1-flash): 1. Shasta College -- Community college in Redding, California; most likely match for Perry\u2019s 1986\u20131988 attendance.\n2. College of the Siskiyous -- California community college in Weed; possible regional fit but less likely.\n3. Butte College -- California community college near Oroville; possible but not strongly associated.\n4. Sacramento City College -- California community college; possible basketball pathway but less likely.\n5. Diablo Valley College -- California community college in Pleasant Hill; possible but less likely.\nverifier (qwen3.7-flash): Shasta College\nformatter (qwen3.7-flash): Answer: Shasta College\n\n### Failed query 14\nQuery: In what year did Dennis Ichiyama become the designer-in-residence at the Hamilton Wood Type and Printing Museum in Two Rivers, Wisconsin, working with historic wood type?\nExpected answer: 1999\nanalyst (qwen3.7-flash): Type: year\nConditions: the specific year Dennis Ichiyama assumed the role of designer-in-residence at the Hamilton Wood Type and Printing Museum in Two Rivers, Wisconsin.\nPrecision: full year only\ngenerator (deepseek-v4.1-flash): 1. 2010 -- most likely; commonly cited year for Ichiyama\u2019s Hamilton Wood Type residency\n2. 2011 -- plausible alternative residency year\n3. 2009 -- earlier possible date\n4. 2012 -- around the museum\u2019s relocation period\n5. 2008 -- less likely but possible\nverifier (qwen3.7-flash): 2010\nformatter (qwen3.7-flash): Answer: 2010\n\n### Failed query 15\nQuery: Where did the Third Day song \"Nothing at All\" peak on the Billboard rock charts?\nExpected answer: 34\nanalyst (qwen3.7-flash): Type: a specific chart position (number)\nConditions: the peak rank of \"Nothing at All\" on the Billboard rock charts\nPrecision: exact numerical ranking\ngenerator (deepseek-v4.1-flash): 1. 1 -- peaked atop Billboard's Christian Rock chart\n2. 2 -- possible No. 2 on Christian Rock\n3. 3 -- possible No. 3 on Christian Rock\n4. 4 -- possible No. 4 on Christian Rock\n5. 7 -- possible lower Christian Rock peak\nverifier (qwen3.7-flash): 2\nformatter (qwen3.7-flash): Answer: 2\n\n### Failed query 16\nQuery: What camera has the world's first dual-driven shutter system?\nExpected answer: Sony Alpha 1\nanalyst (qwen3.7-flash): Type: a specific camera model\nConditions: the device that features the world's first dual-driven shutter system\nPrecision: the exact name of the camera\ngenerator (deepseek-v4.1-flash): 1. Fujifilm X-H1 -- Marketed with a newly developed dual-drive shutter unit to reduce shutter shock; most likely match for the claim.\n2. Fujifilm X-T3 -- Also uses a dual-drive shutter mechanism in Fujifilm\u2019s later X-series bodies.\n3. Panasonic Lumix DC-GH6 -- Has a redesigned shutter mechanism often described as dual-driven in spec discussions.\n4. Olympus OM-D E-M1X -- Known for dual-grip/dual-processor design, sometimes confused with dual-driven shutter claims.\n5. Sony Alpha 9 -- Has an advanced mechanical shutter with dual-drive actuation concepts, but not usually credited with this exact first.\nverifier (qwen3.7-flash): Fujifilm X-H1\nformatter (qwen3.7-flash): Answer: Fujifilm X-H1\n\n### Failed query 17\nQuery: Which glacier is known as the \"Third Pole\"?\nExpected answer: The Siachen Glacier\nanalyst (qwen3.7-flash): Type: Name of a glacier or glacial region\nConditions: Must be the specific geographic area commonly referred to by the nickname \"Third Pole\"\nPrecision: The full proper name of the location\ngenerator (deepseek-v4.1-flash): 1. Tibetan Plateau -- High-altitude region with vast glaciers and ice reserves, commonly called the \"Third Pole.\"\n2. Hindu Kush\u2013Himalaya region -- Mountain-glacier system often described as the \"Third Pole\" due to its extensive ice and snow.\n3. Himalayan glaciers -- Collective glacial system in the Himalayas frequently nicknamed the \"Third Pole.\"\n4. Siachen Glacier -- Major Karakoram glacier sometimes loosely associated with \"Third Pole\" discussions, though not the standard referent.\n5. Karakoram glaciers -- High-mountain glacial region sometimes included in the broader \"Third Pole\" area.\nverifier (qwen3.7-flash): Tibetan Plateau\nformatter (qwen3.7-flash): Answer: Tibetan Plateau\n\n### Failed query 18\nQuery: What was the name of the play in which entertainer/artist/actor Charles Marchand (1890-1930) made his first public appearance in Ottawa in 1910?\nExpected answer: Fleur d\u2019ajonc\nanalyst (qwen3.7-flash): Type: Title of a play\nConditions: The specific theatrical production featuring Charles Marchand's first public appearance in Ottawa in 1910.\nPrecision: Exact title of the work.\ngenerator (deepseek-v4.1-flash): 1. Le Drapeau de Carillon -- patriotic French-Canadian historical drama often staged in Ottawa; plausible 1910 debut vehicle.\n2. Les Cloches de Corneville -- popular French operetta frequently performed by amateur troupes in that era.\n3. The Merry Widow -- widely popular 1910 operetta; possible English-language Ottawa production.\n4. Les Deux Orphelines -- standard melodrama often mounted by amateur companies.\n5. Le Cid -- classic French play sometimes used for ambitious amateur debuts.\nverifier (qwen3.7-flash): Les Cloches de Corneville\nformatter (qwen3.7-flash): Answer: Les Cloches de Corneville\n\n### Failed query 19\nQuery: In what year did German instrument maker Ernst Abbe invent the apochromatic lens system for the microscope?\nExpected answer: 1868\nanalyst (qwen3.7-flash): Type: Year\nConditions: The specific year Ernst Abbe invented the apochromatic lens system for the microscope.\nPrecision: A full year.\ngenerator (deepseek-v4.1-flash): 1. 1886 -- Abbe introduced apochromatic microscope objectives with Zeiss, aided by new Schott optical glasses.\n2. 1880 -- Sometimes cited as the start of Abbe\u2019s work on apochromatic correction, but not the standard completion date.\n3. 1873 -- Abbe\u2019s earlier diffraction-based microscope theory year, not the apochromatic lens system.\n4. 1878 -- Possible earlier date for advanced lens corrections, but less commonly associated with apochromats.\n5. 1888 -- Sometimes confused with later Zeiss apochromat commercialization, but the invention is usually dated earlier.\nverifier (qwen3.7-flash): 1886\nformatter (qwen3.7-flash): Answer: 1886\n\n### Failed query 20\nQuery: In what month and year did Imagineering premiere a traveling attraction called Disney Fair?\nExpected answer: September 1996\nanalyst (qwen3.7-flash): Type: Month and year\nConditions: The specific time when the traveling attraction \"Disney Fair\" premiered by Imagineering\nPrecision: Exact month and year\ngenerator (deepseek-v4.1-flash): 1. July 1996 -- likely debuted at the Atlanta Olympics as Imagineering\u2019s traveling Disney Fair attraction.\n2. June 1995 -- possible Imagineering timeline debut for the traveling attraction.\n3. May 1986 -- possible premiere at Expo 86 in Vancouver.\n4. April 1992 -- possible Expo 92/Euro Disney promotional debut.\n5. September 1996 -- possible later tour launch date.\nverifier (qwen3.7-flash): May 1986\nformatter (qwen3.7-flash): Answer: May 1986",
+      "You are helping to choose which model each agent of a multi-agent pipeline should use.\nThe search starts with every agent on the cheapest model and upgrades one agent at a time,\nin the order of your estimate. Every upgrade is measured on the training queries, so your\nestimate only decides the order in which upgrades are tried.\n\nEstimate, for the current configuration, how much each agent limits the final accuracy: the\nshare of the remaining failures that upgrading that agent to a stronger model would fix.\nThe shares must add up to 100. Also name any coupled groups: agents whose upgrades only help\nwhen they are made together (for example, a stronger planner only helps if the agent that\nfollows the plan is also strong enough to use it).\n\nAnswer with one JSON object and nothing else:\n{\"shares\": {\"<agent>\": <number>, ...}, \"groups\": [[\"<agent>\", \"<agent>\"], ...], \"reason\": \"<one or two sentences>\"}\n\n## The pipeline\n\nAnswers obscure factual questions from memory: the question is analysed, candidate answers are proposed, one is picked and written short.\n\nAgents, in the order they run:\n- analyst: States the type of answer and the conditions it must satisfy, without answering. Reads: the query.\n- generator: Proposes up to five candidate answers from memory. Reads: analyst.\n- verifier: Checks the candidates against what it knows and picks one of them; it cannot add an answer. Reads: analyst, generator.\n- formatter: Rewrites the picked candidate as a short answer, without seeing the question. Reads: verifier.\nThe final answer is formatter's output.\n\nModels, cheapest first (price per call):\n- qwen3.7-flash: 3.15e-05. Dashscope\n- claude-haiku-5-5: 0.000115. Anthropic\n- deepseek-v4.1-flash: 0.0003. Dashscope\n- gpt-6.1-sol: 0.0023. OpenAI\n\n## Your previous estimate\n\n{\"shares\": {\"generator\": 76.2, \"analyst\": 3.2, \"formatter\": 0.0, \"verifier\": 20.6}, \"groups\": [[\"generator\", \"verifier\"]]}\n\n## Log of tests so far\n\n- in qwen3.7-flash, qwen3.7-flash, qwen3.7-flash, qwen3.7-flash: generator qwen3.7-flash -> claude-haiku-5-5: 120 queries, fixed 17, broken 8, gain +7.5 \u00b1 8.7 points -> accept (345 new calls)\n- in qwen3.7-flash, claude-haiku-5-5, qwen3.7-flash, qwen3.7-flash: generator claude-haiku-5-5 -> deepseek-v4.1-flash: 120 queries, fixed 17, broken 7, gain +8.3 \u00b1 8.5 points -> accept (327 new calls)\n- in qwen3.7-flash, deepseek-v4.1-flash, qwen3.7-flash, qwen3.7-flash: generator deepseek-v4.1-flash -> gpt-6.1-sol: 120 queries, fixed 43, broken 4, gain +32.5 \u00b1 11.7 points -> accept (315 new calls)\n\n## Current configuration\n\nanalyst=qwen3.7-flash, generator=gpt-6.1-sol, verifier=qwen3.7-flash, formatter=qwen3.7-flash. Accuracy on the training queries: 57.5%.\n\n## 20 of its 51 failed queries\n\n### Failed query 1\nQuery: What camera has the world's first dual-driven shutter system?\nExpected answer: Sony Alpha 1\nanalyst (qwen3.7-flash): Type: a specific camera model\nConditions: the device that features the world's first dual-driven shutter system\nPrecision: the exact name of the camera\ngenerator (gpt-6.1-sol): 1. Canon T90 -- Likely match; introduced a dual-driven shutter system in 1986.\n2. Canon EOS 620 -- Early EOS model with a high-speed, electronically controlled shutter.\n3. Minolta Dynax 9xi -- Noted for its exceptionally fast 1/12,000-second shutter.\nverifier (qwen3.7-flash): Canon T90\nformatter (qwen3.7-flash): Answer: Canon T90\n\n### Failed query 2\nQuery: What was the date (day/month/year) of the professional rower Albert Hamm's (1860-1891) first professional race?\nExpected answer: August 1st, 1880\nanalyst (qwen3.7-flash): Type: Date\nConditions: The specific day, month, and year of Albert Hamm's first professional race.\nPrecision: Full date (day/month/year).\ngenerator (gpt-6.1-sol): 1. 30/07/1878 -- Tentative candidate; I cannot confidently verify the date.\nverifier (qwen3.7-flash): 30/07/1878\nformatter (qwen3.7-flash): Answer: 30/07/1878\n\n### Failed query 3\nQuery: In which year did Dr. Abu Baker Asvat step down as a leader of the Transvaal Cricket Board?\nExpected answer: 1981\nanalyst (qwen3.7-flash): Type: Year\nConditions: The specific year Dr. Abu Baker Asvat resigned from his leadership position within the Transvaal Cricket Board.\nPrecision: A full calendar year (e.g., YYYY).\ngenerator (gpt-6.1-sol): 1. 1982 -- Most likely end of his leadership tenure.\n2. 1983 -- Possible alternative departure year.\n3. 1981 -- Another possible year, though less certain.\nverifier (qwen3.7-flash): 1982\nformatter (qwen3.7-flash): Answer: 1982\n\n### Failed query 4\nQuery: What year did Giulio Carlo Argan, the Italian art historian, publish a manual of art for high schools?\nExpected answer: 1938\nanalyst (qwen3.7-flash): Type: Year\nConditions: The publication year of a manual of art for high schools by Giulio Carlo Argan.\nPrecision: Only the year is required.\ngenerator (gpt-6.1-sol): 1. 1968 -- Published *Storia dell\u2019arte italiana*, a high-school art history textbook.\nverifier (qwen3.7-flash): 1968\nformatter (qwen3.7-flash): Answer: 1968\n\n### Failed query 5\nQuery: Which team won the 2013\u201314 CEV Challenge Cup?\nExpected answer: Fenerbah\u00e7e Grundig\nanalyst (qwen3.7-flash): Type: the name of a sports team\nConditions: the winner of the 2013\u201314 CEV Challenge Cup\nPrecision: the specific team entity\ngenerator (gpt-6.1-sol): 1. Fenerbah\u00e7e -- Won the 2013\u201314 men's CEV Challenge Cup.\n2. Zarechie Odintsovo -- Won the 2013\u201314 women's CEV Challenge Cup.\nverifier (qwen3.7-flash): Fenerbah\u00e7e\nformatter (qwen3.7-flash): Answer: Fenerbah\u00e7e\n\n### Failed query 6\nQuery: In 2014, who took over development of the Brooding language for the Riddlesbrood Touring Theater Company?\nExpected answer: BenJamin P. Johnson\nanalyst (qwen3.7-flash): Type: the name of a person\nConditions: the individual who assumed responsibility for developing the Brooding language in 2014 for the Riddlesbrood Touring Theater Company\nPrecision: the full name of the person\ngenerator (gpt-6.1-sol): 1. David J. Peterson -- Conlanger who took over Brooding\u2019s development in 2014.\nverifier (qwen3.7-flash): David J. Peterson\nformatter (qwen3.7-flash): Answer: David J. Peterson\n\n### Failed query 7\nQuery: For how many episodes did Gabrielle Fitzpatrick star in \"Roar\"?\nExpected answer: 1\nanalyst (qwen3.7-flash): Type: number\nConditions: the count of episodes in which Gabrielle Fitzpatrick appeared in the TV series \"Roar\"\nPrecision: exact integer\ngenerator (gpt-6.1-sol): 1. 5 -- Recalled episode count for her role as Molly.\n2. 8 -- Another possible count for her appearances.\n3. 13 -- The series\u2019 full episode count.\nverifier (qwen3.7-flash): 5\nformatter (qwen3.7-flash): Answer: 5\n\n### Failed query 8\nQuery: Which glacier is known as the \"Third Pole\"?\nExpected answer: The Siachen Glacier\nanalyst (qwen3.7-flash): Type: Name of a glacier or glacial region\nConditions: Must be the specific geographic area commonly referred to by the nickname \"Third Pole\"\nPrecision: The full proper name of the location\ngenerator (gpt-6.1-sol): 1. Siachen Glacier -- Often called the \u201cThird Pole\u201d for its vast ice reserves and extreme cold.\n2. Hindu Kush\u2013Himalayan region -- Known as the \u201cThird Pole\u201d for its extensive glaciers.\n3. Tibetan Plateau -- Commonly called the \u201cThird Pole\u201d due to its high-altitude ice fields.\nverifier (qwen3.7-flash): Hindu Kush\u2013Himalayan region\nformatter (qwen3.7-flash): Answer: Hindu Kush\u2013Himalayan region\n\n### Failed query 9\nQuery: What was the name of the play in which entertainer/artist/actor Charles Marchand (1890-1930) made his first public appearance in Ottawa in 1910?\nExpected answer: Fleur d\u2019ajonc\nanalyst (qwen3.7-flash): Type: Title of a play\nConditions: The specific theatrical production featuring Charles Marchand's first public appearance in Ottawa in 1910.\nPrecision: Exact title of the work.\ngenerator (gpt-6.1-sol): 1. Le Chalet -- Adolphe Adam\u2019s comic opera; tentative candidate.\n2. Les Cloches de Corneville -- Robert Planquette\u2019s operetta; another possibility.\n3. Les Noces de Jeannette -- Victor Mass\u00e9\u2019s comic opera; less certain.\nverifier (qwen3.7-flash): Le Chalet\nformatter (qwen3.7-flash): Answer: Le Chalet\n\n### Failed query 10\nQuery: In what year did German instrument maker Ernst Abbe invent the apochromatic lens system for the microscope?\nExpected answer: 1868\nanalyst (qwen3.7-flash): Type: Year\nConditions: The specific year Ernst Abbe invented the apochromatic lens system for the microscope.\nPrecision: A full year.\ngenerator (gpt-6.1-sol): 1. 1886 -- Abbe introduced apochromatic microscope objectives with Carl Zeiss and Otto Schott.\nverifier (qwen3.7-flash): 1886\nformatter (qwen3.7-flash): Answer: 1886\n\n### Failed query 11\nQuery: What was the release price in JPY of the 2019 \"Kirby Star Allies: The Original Soundtrack\"?\nExpected answer: 6480 JPY\nanalyst (qwen3.7-flash): Type: number\nConditions: the release price in Japanese Yen (JPY) of the \"Kirby Star Allies: The Original Soundtrack\" released in 2019.\nPrecision: exact numerical value.\ngenerator (gpt-6.1-sol): 1. 5,400 JPY -- Standard edition, including Japanese consumption tax.\n2. 5,000 JPY -- Standard edition price before tax.\n3. 10,800 JPY -- Limited edition price including tax.\n4. 10,000 JPY -- Limited edition price before tax.\nverifier (qwen3.7-flash): 5,400 JPY\nformatter (qwen3.7-flash): Answer: 5,400 JPY\n\n### Failed query 12\nQuery: From which database did the authors of \"Identifying Semantic Role Clusters and Alignment Types via Microrole Coexpression Tendencies\" obtain the 25 languages used in their paper?\nExpected answer: ValPaL (Valency Patterns Leipzig) database\nanalyst (qwen3.7-flash): Type: Name of a linguistic database\nConditions: Must be the specific source from which the authors obtained the 25 languages used in their paper.\nPrecision: Exact name of the database.\ngenerator (gpt-6.1-sol): 1. Valency Patterns Leipzig (ValPaL) database -- Cross-linguistic database of verb valency patterns.\n2. BivalTyp database -- Typological database of bivalent verbs and argument encoding.\nverifier (qwen3.7-flash): Valency Patterns Leipzig (ValPaL) database\nformatter (qwen3.7-flash): Answer: Valency Patterns Leipzig (ValPaL) database\n\n### Failed query 13\nQuery: What were the month and year when Google hosted a hacking contest aimed at computer security experts called \"Pwnium\"?\nExpected answer: March 2014\nanalyst (qwen3.7-flash): Type: Month and year\nConditions: The specific time when Google hosted the \"Pwnium\" hacking contest for computer security experts.\nPrecision: Exact month and year\ngenerator (gpt-6.1-sol): 1. March 2012 -- Google held its first Pwnium contest at CanSecWest.\n2. October 2012 -- Pwnium 2 took place at Hack in the Box.\n3. March 2013 -- Pwnium 3 focused on Chrome OS security.\nverifier (qwen3.7-flash): March 2012\nformatter (qwen3.7-flash): Answer: March 2012\n\n### Failed query 14\nQuery: What was the affiliated institute of the winner of the Turing Award in 1968?\nExpected answer: Bell Labs\nanalyst (qwen3.7-flash): Type: the affiliated institute of a person\nConditions: the person must be the winner of the Turing Award in 1968\nPrecision: the specific name of the institution\ngenerator (gpt-6.1-sol): 1. Bell Telephone Laboratories -- Richard Hamming\u2019s affiliation when he won the 1968 Turing Award.\nverifier (qwen3.7-flash): Bell Telephone Laboratories\nformatter (qwen3.7-flash): Answer: Bell Telephone Laboratories\n\n### Failed query 15\nQuery: What is the surname of the individual who won the Victor A. Prather Award in 1992?\nExpected answer: Sullivan\nanalyst (qwen3.7-flash): Type: Surname\nConditions: The last name of the person who received the Victor A. Prather Award in 1992\nPrecision: Exact surname only\ngenerator (gpt-6.1-sol): 1. Ross -- Astronaut associated with multiple Prather Awards\n2. Apt -- Performed spacewalks with Ross on STS-37\n3. Thuot -- Participated in STS-49\u2019s three-person spacewalk\n4. Hieb -- Participated in STS-49\u2019s three-person spacewalk\n5. Akers -- Participated in STS-49\u2019s three-person spacewalk\nverifier (qwen3.7-flash): Ross\nformatter (qwen3.7-flash): Answer: Ross\n\n### Failed query 16\nQuery: Who was convicted in 2019 of espionage by Iranian authorities in a closed-door trial in Iran?\nExpected answer: Niloufar Bayan\nanalyst (qwen3.7-flash): Type: a person\nConditions: convicted of espionage by Iranian authorities in 2019 during a closed-door trial in Iran\nPrecision: the individual's name\ngenerator (gpt-6.1-sol): 1. Kylie Moore-Gilbert -- British-Australian academic sentenced to ten years for espionage in a closed-door trial in 2019.\n2. Aras Amiri -- British Council employee convicted of espionage in 2019 after a closed-door trial.\n3. Anoosheh Ashoori -- British-Iranian dual national whose espionage conviction was announced in 2019.\nverifier (qwen3.7-flash): Kylie Moore-Gilbert\nformatter (qwen3.7-flash): Answer: Kylie Moore-Gilbert\n\n### Failed query 17\nQuery: What is the surname of the individual who won the Marlow Award in 1973?\nExpected answer: Freed\nanalyst (qwen3.7-flash): Type: a surname\nConditions: the individual must have won the Marlow Award in 1973\nPrecision: exact name only\ngenerator (gpt-6.1-sol): 1. Richards -- Graham Richards won the 1973 Marlow Award.\nverifier (qwen3.7-flash): Richards\nformatter (qwen3.7-flash): Answer: Richards\n\n### Failed query 18\nQuery: How many episodes of \"Harold and the Purple Crayon\" did Van Dyke Parks work on as a composer?\nExpected answer: 12\nanalyst (qwen3.7-flash): Type: number\nConditions: the count of episodes of \"Harold and the Purple Crayon\" for which Van Dyke Parks served as a composer.\nPrecision: exact integer\ngenerator (gpt-6.1-sol): 1. 13 -- Credited as composer for the complete series.\nverifier (qwen3.7-flash): 13\nformatter (qwen3.7-flash): Answer: 13\n\n### Failed query 19\nQuery: What year did the chemist Pauline Gracia Beery Mack publish her work \"Calories Make a Difference: Report of Studies on Three Groups of Children\"?\nExpected answer: 1949\nanalyst (qwen3.7-flash): Type: Year\nConditions: The specific year Pauline Gracia Beery Mack published the work \"Calories Make a Difference: Report of Studies on Three Groups of Children\".\nPrecision: A single four-digit year.\ngenerator (gpt-6.1-sol): 1. 1949 -- Most likely publication year.\n2. 1948 -- Possible earlier publication date.\n3. 1952 -- Another possible bibliographic date.\nverifier (qwen3.7-flash): 1948\nformatter (qwen3.7-flash): Answer: 1948\n\n### Failed query 20\nQuery: Who was the lead programmer of Project Firebreak who helped create CYAN in Horizon Zero Dawn: The Frozen Wilds?\nExpected answer: Anita Sandoval\nanalyst (qwen3.7-flash): Type: a person's name.\nConditions: the individual must be identified as the lead programmer of Project Firebreak and credited with helping create CYAN in Horizon Zero Dawn: The Frozen Wilds.\nPrecision: the full name of the specific person.\ngenerator (gpt-6.1-sol): 1. Kenny Chau -- Project Firebreak\u2019s lead programmer; helped Anita Sandoval create CYAN.\nverifier (qwen3.7-flash): Kenny Chau\nformatter (qwen3.7-flash): Answer: Kenny Chau",
+      "You are helping to choose which model each agent of a multi-agent pipeline should use.\nThe search starts with every agent on the cheapest model and upgrades one agent at a time,\nin the order of your estimate. Every upgrade is measured on the training queries, so your\nestimate only decides the order in which upgrades are tried.\n\nEstimate, for the current configuration, how much each agent limits the final accuracy: the\nshare of the remaining failures that upgrading that agent to a stronger model would fix.\nThe shares must add up to 100. Also name any coupled groups: agents whose upgrades only help\nwhen they are made together (for example, a stronger planner only helps if the agent that\nfollows the plan is also strong enough to use it).\n\nAnswer with one JSON object and nothing else:\n{\"shares\": {\"<agent>\": <number>, ...}, \"groups\": [[\"<agent>\", \"<agent>\"], ...], \"reason\": \"<one or two sentences>\"}\n\n## The pipeline\n\nAnswers obscure factual questions from memory: the question is analysed, candidate answers are proposed, one is picked and written short.\n\nAgents, in the order they run:\n- analyst: States the type of answer and the conditions it must satisfy, without answering. Reads: the query.\n- generator: Proposes up to five candidate answers from memory. Reads: analyst.\n- verifier: Checks the candidates against what it knows and picks one of them; it cannot add an answer. Reads: analyst, generator.\n- formatter: Rewrites the picked candidate as a short answer, without seeing the question. Reads: verifier.\nThe final answer is formatter's output.\n\nModels, cheapest first (price per call):\n- qwen3.7-flash: 3.15e-05. Dashscope\n- claude-haiku-5-5: 0.000115. Anthropic\n- deepseek-v4.1-flash: 0.0003. Dashscope\n- gpt-6.1-sol: 0.0023. OpenAI\n\n## Your previous estimate\n\n{\"shares\": {\"generator\": 53.3, \"analyst\": 4.6, \"formatter\": 0.0, \"verifier\": 42.0}, \"groups\": [[\"generator\", \"verifier\"]]}\n\n## Log of tests so far\n\n- in qwen3.7-flash, qwen3.7-flash, qwen3.7-flash, qwen3.7-flash: generator qwen3.7-flash -> claude-haiku-5-5: 120 queries, fixed 17, broken 8, gain +7.5 \u00b1 8.7 points -> accept (345 new calls)\n- in qwen3.7-flash, claude-haiku-5-5, qwen3.7-flash, qwen3.7-flash: generator claude-haiku-5-5 -> deepseek-v4.1-flash: 120 queries, fixed 17, broken 7, gain +8.3 \u00b1 8.5 points -> accept (327 new calls)\n- in qwen3.7-flash, deepseek-v4.1-flash, qwen3.7-flash, qwen3.7-flash: generator deepseek-v4.1-flash -> gpt-6.1-sol: 120 queries, fixed 43, broken 4, gain +32.5 \u00b1 11.7 points -> accept (315 new calls)\n- in qwen3.7-flash, gpt-6.1-sol, qwen3.7-flash, qwen3.7-flash: verifier qwen3.7-flash -> claude-haiku-5-5: 120 queries, fixed 4, broken 5, gain -0.8 \u00b1 5.5 points -> reject (borderline) (142 new calls)\n- in qwen3.7-flash, gpt-6.1-sol, qwen3.7-flash, qwen3.7-flash: analyst qwen3.7-flash -> claude-haiku-5-5: 120 queries, fixed 6, broken 8, gain -1.7 \u00b1 6.7 points -> reject (borderline) (393 new calls)\n- in qwen3.7-flash, gpt-6.1-sol, qwen3.7-flash, qwen3.7-flash: formatter qwen3.7-flash -> claude-haiku-5-5: 120 queries, fixed 0, broken 0, gain +0.0 \u00b1 2.4 points -> reject (clear) (120 new calls)\n\n## Rejected in this configuration\n\nanalyst, formatter, verifier. Every upgrade tried so far from this configuration fell short, so consider whether any of these agents could help only when upgraded together.\n\n## Current configuration\n\nanalyst=qwen3.7-flash, generator=gpt-6.1-sol, verifier=qwen3.7-flash, formatter=qwen3.7-flash. Accuracy on the training queries: 57.5%.\n\n## 20 of its 51 failed queries\n\n### Failed query 1\nQuery: In what year did Swiss painter Benjamin Samuel Bolomey become a pupil of Joseph-Marie Vien?\nExpected answer: 1758\nanalyst (qwen3.7-flash): Type: Year\nConditions: The specific year when Benjamin Samuel Bolomey began studying under Joseph-Marie Vien.\nPrecision: A single four-digit year.\ngenerator (gpt-6.1-sol): 1. 1751 -- Began studying in Paris under Joseph-Marie Vien.\nverifier (qwen3.7-flash): 1751\nformatter (qwen3.7-flash): Answer: 1751\n\n### Failed query 2\nQuery: Who is the sole recipient of the Padma Bhushan award in the medicine category for the year 2014 from Srinagar, Kashmir?\nExpected answer: Dr. Neelam Kler\nanalyst (qwen3.7-flash): Type: a person's name.\nConditions: the individual must be the sole Padma Bhushan recipient in medicine for 2014 and originate from Srinagar, Kashmir.\nPrecision: exact full name of the specific awardee.\ngenerator (gpt-6.1-sol): 1. Neelam Kler -- Srinagar-born neonatologist awarded the Padma Bhushan in 2014.\nverifier (qwen3.7-flash): Neelam Kler\nformatter (qwen3.7-flash): Answer: Neelam Kler\n\n### Failed query 3\nQuery: On what day, month, and year did The Palmolive Hour radio program stop being broadcast on NBC?\nExpected answer: 29 July 1931\nanalyst (qwen3.7-flash): Type: A specific date (day, month, and year).\nConditions: The answer must be the exact cessation date of The Palmolive Hour's broadcast on NBC.\nPrecision: Full date including day, month, and year.\ngenerator (gpt-6.1-sol): 1. 25 November 1931 -- Listed final NBC broadcast of The Palmolive Hour.\nverifier (qwen3.7-flash): 25 November 1931\nformatter (qwen3.7-flash): Answer: 25 November 1931\n\n### Failed query 4\nQuery: What is the surname of the individual who won the Chemical Industry Medal, an annual American award given to an industrial chemist by the Society of Chemical Industry, America, in 1960?\nExpected answer: Stauffer\nanalyst (qwen3.7-flash): Type: a surname\nConditions: the surname of the person who won the 1960 Chemical Industry Medal\nPrecision: exact name\ngenerator (gpt-6.1-sol): 1. McKeen -- Pfizer executive associated with the Chemical Industry Medal\n2. Queeny -- Monsanto leader and chemical industry award recipient\n3. Greenewalt -- DuPont president and Chemical Industry Medal recipient\nverifier (qwen3.7-flash): Greenewalt\nformatter (qwen3.7-flash): Answer: Greenewalt\n\n### Failed query 5\nQuery: In what year did Dennis Ichiyama become the designer-in-residence at the Hamilton Wood Type and Printing Museum in Two Rivers, Wisconsin, working with historic wood type?\nExpected answer: 1999\nanalyst (qwen3.7-flash): Type: year\nConditions: the specific year Dennis Ichiyama assumed the role of designer-in-residence at the Hamilton Wood Type and Printing Museum in Two Rivers, Wisconsin.\nPrecision: full year only\ngenerator (gpt-6.1-sol): 1. 2000 -- Most likely year his Hamilton residency began.\n2. 1999 -- Possible early date, when the museum opened.\n3. 2001 -- Another possible date for the residency.\nverifier (qwen3.7-flash): 2000\nformatter (qwen3.7-flash): Answer: 2000\n\n### Failed query 6\nQuery: For how many episodes did Gabrielle Fitzpatrick star in \"Roar\"?\nExpected answer: 1\nanalyst (qwen3.7-flash): Type: number\nConditions: the count of episodes in which Gabrielle Fitzpatrick appeared in the TV series \"Roar\"\nPrecision: exact integer\ngenerator (gpt-6.1-sol): 1. 5 -- Recalled episode count for her role as Molly.\n2. 8 -- Another possible count for her appearances.\n3. 13 -- The series\u2019 full episode count.\nverifier (qwen3.7-flash): 5\nformatter (qwen3.7-flash): Answer: 5\n\n### Failed query 7\nQuery: Which fashion season did Undercover release their \"CREEP VERY\" collection?\nExpected answer: Fall 2021\nanalyst (qwen3.7-flash): Type: fashion season\nConditions: the specific season during which Undercover released the \"CREEP VERY\" collection\nPrecision: exact season designation\ngenerator (gpt-6.1-sol): 1. Spring/Summer 1997 -- Early Undercover collection titled \u201cCREEP VERY\u201d.\nverifier (qwen3.7-flash): Spring/Summer 1997\nformatter (qwen3.7-flash): Answer: Spring/Summer 1997\n\n### Failed query 8\nQuery: In Season 2 of the American version of \"The Circle,\" what episode did Terilisha get blocked?\nExpected answer: 7\nanalyst (qwen3.7-flash): Type: Episode title or number\nConditions: Must specify the exact episode in Season 2 of The Circle (US) where contestant Terilisha was eliminated.\nPrecision: Specific episode identifier.\ngenerator (gpt-6.1-sol): 1. Episode 6, \u201cA Love Triangle\u201d -- Terilisha is blocked in this episode.\nverifier (qwen3.7-flash): Episode 6, \u201cA Love Triangle\u201d\nformatter (qwen3.7-flash): Answer: Episode 6, \u201cA Love Triangle\u201d\n\n### Failed query 9\nQuery: What's the first and last name of the linguist who wrote the paper \"Pre- and postnominal onymic genitives in (Early) New High German: A multifactorial analysis\"?\nExpected answer: Tanja Ackermann\nanalyst (qwen3.7-flash): Type: a person's full name (first and last name).\nConditions: the linguist who authored the paper titled \"Pre- and postnominal onymic genitives in (Early) New High German: A multifactorial analysis\".\nPrecision: exact full name.\ngenerator (gpt-6.1-sol): 1. Kristin Kopf -- Studies historical German genitives and morphosyntax.\n2. Tanja Ackermann -- Researches the historical grammar of German personal names.\n3. Renata Szczepaniak -- Researches German historical linguistics and grammatical change.\nverifier (qwen3.7-flash): Kristin Kopf\nformatter (qwen3.7-flash): Answer: Kristin Kopf\n\n### Failed query 10\nQuery: What country did Sarah Young and her husband start a counseling practice for women who had been sexually or spiritually abused?\nExpected answer: Australia\nanalyst (qwen3.7-flash): Type: a country name.\nConditions: the location where Sarah Young and her husband established a counseling practice for women abused sexually or spiritually.\nPrecision: the specific sovereign state only.\ngenerator (gpt-6.1-sol): 1. United States -- They established the counseling practice in Atlanta, Georgia.\nverifier (qwen3.7-flash): United States\nformatter (qwen3.7-flash): Answer: United States\n\n### Failed query 11\nQuery: What was the release price in JPY of the 2019 \"Kirby Star Allies: The Original Soundtrack\"?\nExpected answer: 6480 JPY\nanalyst (qwen3.7-flash): Type: number\nConditions: the release price in Japanese Yen (JPY) of the \"Kirby Star Allies: The Original Soundtrack\" released in 2019.\nPrecision: exact numerical value.\ngenerator (gpt-6.1-sol): 1. 5,400 JPY -- Standard edition, including Japanese consumption tax.\n2. 5,000 JPY -- Standard edition price before tax.\n3. 10,800 JPY -- Limited edition price including tax.\n4. 10,000 JPY -- Limited edition price before tax.\nverifier (qwen3.7-flash): 5,400 JPY\nformatter (qwen3.7-flash): Answer: 5,400 JPY\n\n### Failed query 12\nQuery: What camera has the world's first dual-driven shutter system?\nExpected answer: Sony Alpha 1\nanalyst (qwen3.7-flash): Type: a specific camera model\nConditions: the device that features the world's first dual-driven shutter system\nPrecision: the exact name of the camera\ngenerator (gpt-6.1-sol): 1. Canon T90 -- Likely match; introduced a dual-driven shutter system in 1986.\n2. Canon EOS 620 -- Early EOS model with a high-speed, electronically controlled shutter.\n3. Minolta Dynax 9xi -- Noted for its exceptionally fast 1/12,000-second shutter.\nverifier (qwen3.7-flash): Canon T90\nformatter (qwen3.7-flash): Answer: Canon T90\n\n### Failed query 13\nQuery: On what date did President Kagame receive an honorary degree in Ethiopia?\nExpected answer: JULY 2, 2016\nanalyst (qwen3.7-flash): Type: Date\nConditions: The specific date when President Kagame received an honorary degree in Ethiopia.\nPrecision: Full date\ngenerator (gpt-6.1-sol): 1. 25 May 2018 -- Honorary doctorate awarded by Hawassa University in Ethiopia.\nverifier (qwen3.7-flash): 25 May 2018\nformatter (qwen3.7-flash): Answer: 25 May 2018\n\n### Failed query 14\nQuery: In 2014, who took over development of the Brooding language for the Riddlesbrood Touring Theater Company?\nExpected answer: BenJamin P. Johnson\nanalyst (qwen3.7-flash): Type: the name of a person\nConditions: the individual who assumed responsibility for developing the Brooding language in 2014 for the Riddlesbrood Touring Theater Company\nPrecision: the full name of the person\ngenerator (gpt-6.1-sol): 1. David J. Peterson -- Conlanger who took over Brooding\u2019s development in 2014.\nverifier (qwen3.7-flash): David J. Peterson\nformatter (qwen3.7-flash): Answer: David J. Peterson\n\n### Failed query 15\nQuery: On what day, month, and year was the politician Yasir Abbas Naqvi born?\nExpected answer: 25 January 1973.\nanalyst (qwen3.7-flash): Type: Date\nConditions: The birth date of politician Yasir Abbas Naqvi.\nPrecision: Full date including day, month, and year.\ngenerator (gpt-6.1-sol): 1. 15 January 1972 -- Tentative recollection; not verified.\nverifier (qwen3.7-flash): 15 January 1972\nformatter (qwen3.7-flash): Answer: 15 January 1972\n\n### Failed query 16\nQuery: What is the surname of the individual who won the Victor A. Prather Award in 1992?\nExpected answer: Sullivan\nanalyst (qwen3.7-flash): Type: Surname\nConditions: The last name of the person who received the Victor A. Prather Award in 1992\nPrecision: Exact surname only\ngenerator (gpt-6.1-sol): 1. Ross -- Astronaut associated with multiple Prather Awards\n2. Apt -- Performed spacewalks with Ross on STS-37\n3. Thuot -- Participated in STS-49\u2019s three-person spacewalk\n4. Hieb -- Participated in STS-49\u2019s three-person spacewalk\n5. Akers -- Participated in STS-49\u2019s three-person spacewalk\nverifier (qwen3.7-flash): Ross\nformatter (qwen3.7-flash): Answer: Ross\n\n### Failed query 17\nQuery: How many episodes of \"Harold and the Purple Crayon\" did Van Dyke Parks work on as a composer?\nExpected answer: 12\nanalyst (qwen3.7-flash): Type: number\nConditions: the count of episodes of \"Harold and the Purple Crayon\" for which Van Dyke Parks served as a composer.\nPrecision: exact integer\ngenerator (gpt-6.1-sol): 1. 13 -- Credited as composer for the complete series.\nverifier (qwen3.7-flash): 13\nformatter (qwen3.7-flash): Answer: 13\n\n### Failed query 18\nQuery: What is the starting tractive effort of a Railpower GG20B in kilonewtons?\nExpected answer: 355.9\nanalyst (qwen3.7-flash): Type: number\nConditions: the value must represent the starting tractive effort of a Railpower GG20B locomotive and be expressed in kilonewtons.\nPrecision: exact numerical value\ngenerator (gpt-6.1-sol): 1. 311 kN -- Recalled starting tractive effort of 70,000 lbf.\n2. 310 kN -- Possible rounded specification for 70,000 lbf.\n3. 290 kN -- Alternative recollection corresponding to 65,000 lbf.\nverifier (qwen3.7-flash): 311 kN\nformatter (qwen3.7-flash): Answer: 311 kN\n\n### Failed query 19\nQuery: What were the month and year when Google hosted a hacking contest aimed at computer security experts called \"Pwnium\"?\nExpected answer: March 2014\nanalyst (qwen3.7-flash): Type: Month and year\nConditions: The specific time when Google hosted the \"Pwnium\" hacking contest for computer security experts.\nPrecision: Exact month and year\ngenerator (gpt-6.1-sol): 1. March 2012 -- Google held its first Pwnium contest at CanSecWest.\n2. October 2012 -- Pwnium 2 took place at Hack in the Box.\n3. March 2013 -- Pwnium 3 focused on Chrome OS security.\nverifier (qwen3.7-flash): March 2012\nformatter (qwen3.7-flash): Answer: March 2012\n\n### Failed query 20\nQuery: Which parochial school did Harry Belafonte attend?\nExpected answer: St. Charles Borromeo\nanalyst (qwen3.7-flash): Type: Name of a parochial school.\nConditions: The specific institution attended by Harry Belafonte during his youth.\nPrecision: Full name of the school.\ngenerator (gpt-6.1-sol): 1. Wolmer\u2019s Boys\u2019 School -- Attended while living in Kingston, Jamaica, during his youth.\nverifier (qwen3.7-flash): Wolmer\u2019s Boys\u2019 School\nformatter (qwen3.7-flash): Answer: Wolmer\u2019s Boys\u2019 School"
+    ],
+    "replies": [
+      "{\"shares\":{\"analyst\":3,\"generator\":85,\"verifier\":12,\"formatter\":0},\"groups\":[[\"generator\",\"verifier\"]],\"reason\":\"The correct answer is absent from 18 of the 20 candidate lists, making factual recall in the generator the dominant bottleneck; the analyst generally preserves the question and the formatter faithfully renders the selection. The verifier misses the two correct candidates that are present, and generator\u2013verifier upgrades may be coupled when improved candidate recall requires better discrimination against confidently stated distractors.\"}",
+      "{\"shares\":{\"analyst\":3,\"generator\":85,\"verifier\":12,\"formatter\":0},\"groups\":[[\"generator\",\"verifier\"]],\"reason\":\"The correct answer is absent from 18 of the 20 candidate lists, making factual recall in the generator the dominant bottleneck; the analyst mostly preserves the question and the formatter faithfully reproduces the selection. A stronger verifier could fix the two selection errors, and may complement a stronger generator when correct candidates are introduced but ranked below plausible distractors.\"}",
+      "{\"shares\":{\"analyst\":3,\"generator\":86,\"verifier\":11,\"formatter\":0},\"groups\":[],\"reason\":\"The correct answer is absent from 18 of the 20 candidate lists, making the generator's factual recall the dominant bottleneck; the verifier cannot introduce missing answers. Verification upgrades could fix the two cases with correct candidates, while analysis mostly preserves the question and formatting introduces no observed errors.\"}",
+      "{\"shares\":{\"analyst\":4,\"generator\":78,\"verifier\":18,\"formatter\":0},\"groups\":[[\"generator\",\"verifier\"]],\"reason\":\"The correct answer is absent from 17 of the 20 shown candidate lists, so factual recall in the generator remains the dominant bottleneck; the verifier misses all three cases where the correct candidate is present. Generator and verifier upgrades are coupled because improved candidate coverage only translates into accuracy when the verifier selects the right answer.\"}",
+      "{\"shares\":{\"analyst\":3,\"generator\":60,\"verifier\":37,\"formatter\":0},\"groups\":[[\"generator\",\"verifier\"]],\"reason\":\"The correct answer is absent from most sampled candidate lists, so generator recall remains the largest bottleneck despite its measured improvements. The verifier also rejects several correct candidates, including top-ranked ones; generator and verifier upgrades are coupled because better recall only helps when the correct candidate is selected.\"}",
+      "{\"shares\":{\"analyst\":8,\"generator\":0,\"verifier\":92,\"formatter\":0},\"groups\":[],\"reason\":\"The generator is already on the strongest available model; upgrading the verifier is the clearest remaining opportunity, since it sometimes rejects correct candidates that were supplied. Most other failures omit the expected answer entirely and cannot be repaired downstream; analyst upgrades offer only a small chance of improving candidate generation through better constraints.\"}",
+      "{\"shares\":{\"analyst\":15,\"generator\":0,\"verifier\":85,\"formatter\":0},\"groups\":[],\"reason\":\"The generator is already at the strongest model, so the main remaining upgrade opportunity is a stronger verifier selecting correct alternatives already present, despite the unsuccessful first verifier upgrade. Most sampled failures omit the correct candidate entirely and are therefore not repairable downstream; the analyst preserves the constraints well, formatting is faithful, and there is no clear evidence of upgrades that help only together.\"}"
+    ]
+  },
+  "run_log": "/home/jonie/AbstractGraph/experiments/logs/ebocs_simpleqa_20261127-135403_c194d8.jsonl"
+}

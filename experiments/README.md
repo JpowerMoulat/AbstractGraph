@@ -5,7 +5,7 @@ Benchmarks for choosing one LLM per module of a compound AI pipeline, and the op
 ## Setup
 
 ```bash
-python experiments/fetch_data.py              # downloads every dataset from its publisher (~460 MB), then checks it
+python experiments/fetch_data.py              # downloads every dataset from its publisher then checks it
 python experiments/check_benchmarks.py        # checks every benchmark without calling an LLM; exit status 0 means all passed
 ```
 
@@ -20,12 +20,12 @@ python experiments/run.py --all unidm_di                               # Ebocs, 
 python experiments/run.py --all unidm_di --seeds 42 43 44            # the same three seeds for every system, one seed after the other; each seed has its own result files (<pipeline>_seed<seed>_result.json) and the reference is run once
 python experiments/run.py scope unidm_di                             # SCOPE on the whole split, until the budget is spent or an early stop (best configuration unchanged for 15 x queries evaluations; SCOPE's own default is 30) fires; the reason is logged. --iterations limits the iterations, and --early-stop-patience 0 turns the early stop off
 python experiments/run.py llmselector unidm_di                       # LLMSelector with its diagnoser, up to twice the benchmark's budget in settings.MAX_PRICES
-python experiments/run.py ebocs din_sql --dry-run             # fake LLM calls: checks the plumbing, costs nothing
+python experiments/run.py ebocs unidm_di --dry-run            # fake LLM calls: checks the plumbing, costs nothing
 python experiments/run.py ebocs unidm_di --queries 30 --max-price 0.1
-python experiments/run.py ebocs din_sql --split dev           # a held-out split
-python experiments/run.py ebocs din_sql --help                # the optimizer's own options
+python experiments/run.py ebocs unidm_di --split test         # a held-out split
+python experiments/run.py ebocs unidm_di --help               # the optimizer's own options
 python experiments/run.py evaluate unidm_di --model qwen3.7-flash    # no search: one fixed assignment, e.g. a chosen configuration on a held-out split
-python experiments/run.py evaluate din_sql --split dev --model qwen3.7-flash --assign debug=gpt-6.1-sol
+python experiments/run.py evaluate unidm_di --split test --model qwen3.7-flash --assign imputation=gpt-6.1-sol
 ```
 
 Every optimizer shows the same live bar: the running batch's queries done, the spend so far against the budget, elapsed time and time left, LLM calls and cache hits.
@@ -55,18 +55,16 @@ Until 25 November 2026 `settings.py` held the off-peak price for DeepSeek ($0.15
 
 | Name | Pipeline | Modules | Splits (search, held-out) | Data | Scoring |
 |---|---|---|---|---|---|
-| `din_sql` | DIN-SQL, text-to-SQL | schema_linking, classification, execution, debug | minidev 500, dev 1534 | BIRD | same rows as the gold SQL |
 | `unidm_di` | UniDM data imputation | data_parsing, prompt_engineering, imputation | valid 156, test 86 | Restaurant (FM) | true city in the reply |
 | `unidm_dt` | UniDM data transformation | pattern_summary, task_extraction, pattern_merge, prompt_engineering, transformation | bing 102, stackoverflow 710 | TDE (FM) | expected output in the reply |
-| `simpleqa` | two answers, then a decision | answer_1, answer_2, decide | test 4161 | SimpleQA | normalised answer match |
+| `simpleqa` | generate and verify: a question analysis, candidate answers, a choice among them, a short answer | analyst, generator, verifier, formatter | valid `settings.QUERIES`, test the rest of 4161 | SimpleQA | normalised answer match |
 
-`din_sql`, `unidm_di` and `unidm_dt` follow the SCOPE paper (Huang et al., KDD 2026): the same modules, datasets, splits and scoring. Each file's docstring lists where it departs from SCOPE. SCOPE never released its UniDM code, so the UniDM prompts are rebuilt from the UniDM paper, sized to the token counts in SCOPE's result cache.
+`unidm_di` and `unidm_dt` follow the SCOPE paper (Huang et al., KDD 2026): the same modules, datasets, splits and scoring. Each file's docstring lists where it departs from SCOPE. SCOPE never released its UniDM code, so the UniDM prompts are rebuilt from the UniDM paper, sized to the token counts in SCOPE's result cache.
 
 ### Data sources
 
 | Folder | Source | Used by |
 |---|---|---|
-| `data/bird` | BIRD `dev.zip` (databases, schemas, BIRD-dev) and BIRD mini-dev as archived on 2025-07-04 | din_sql |
 | `data/fm` | the FM data-wrangling benchmarks (Narayan et al., VLDB 2023), as used by UniDM and SCOPE | unidm_di, unidm_dt |
 | `data/simpleqa` | OpenAI's SimpleQA test set | simpleqa |
 
@@ -77,7 +75,6 @@ Until 25 November 2026 `settings.py` held the off-peak price for DeepSeek ($0.15
 ```
 benchmarks/core.py       the Benchmark interface, plus run_module, run_query and evaluate for any optimizer
 benchmarks/<name>.py     one benchmark each; defines BENCHMARK
-benchmarks/prompts/      few-shot prompt files
 optimizers/<name>.py     one optimizer each; defines main(benchmark, split, argv)
 optimizers/progress.py   the shared progress bar and running spend (Tracker)
 optimizers/evaluate.py   no search: one fixed assignment

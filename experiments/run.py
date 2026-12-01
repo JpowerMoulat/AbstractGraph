@@ -2,13 +2,13 @@
 
     python experiments/run.py --list                                         # the optimizers, benchmarks, splits and references
 
-    python experiments/run.py ebocs din_sql --dry-run                 # checks the plumbing, no API calls
+    python experiments/run.py ebocs unidm_di --dry-run                # checks the plumbing, no API calls
 
     python experiments/run.py ebocs unidm_di --queries 30 --max-price 0.1
     
-    python experiments/run.py ebocs din_sql --split dev --help        # the optimizer's own options
+    python experiments/run.py ebocs unidm_di --split test --help      # the optimizer's own options
 
-    python experiments/run.py --reference din_sql                            # every module on the most expensive model; SCOPE needs it first
+    python experiments/run.py --reference unidm_di                           # every module on the most expensive model; SCOPE needs it first
 
     python experiments/run.py --all unidm_di                                 # Ebocs, SCOPE and LLMSelector on one pipeline in turn, running a missing reference first
 

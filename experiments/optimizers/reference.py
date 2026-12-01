@@ -1,8 +1,8 @@
 """The reference configuration: every module on the most expensive model, run once per benchmark split.
 
-    python experiments/run.py --reference din_sql               # the search split, on the most expensive model in settings.MODELS
-    python experiments/run.py --reference din_sql --split dev   # another split
-    python experiments/run.py --reference unidm_di --dry-run    # checks the plumbing, costs nothing, saves nothing
+    python experiments/run.py --reference unidm_di              # the search split, on the most expensive model in settings.MODELS
+    python experiments/run.py --reference unidm_di --split test # another split
+    python experiments/run.py --reference unidm_dt --dry-run    # checks the plumbing, costs nothing, saves nothing
 
 It shows the quality of the all-strongest configuration, as in SCOPE's paper (all modules on GPT-5.2 there). It is a reference point, not an upper bound: mixed configurations can score higher. SCOPE needs it before it runs: its quality threshold is (1 - eps) times the reference's accuracy, and it starts from the reference's per-query results instead of observing the reference itself, which the paper leaves out of the search budget. load_reference() gives it to SCOPE, and stops with the command to run when it is missing.
 

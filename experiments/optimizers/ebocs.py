@@ -1,7 +1,7 @@
 """Ebocs on any benchmark. This file is only the adapter: the optimizer is the separately installed ebocs package, from its own repository. It turns a benchmarks.core.Benchmark into an ebocs.Pipeline, runs the search, and prints, logs and saves the results.
 
-    python experiments/run.py ebocs din_sql --dry-run                     # checks the plumbing, no API calls
-    python experiments/run.py ebocs din_sql --queries 30 --max-price 0.5  # first look at difficulty and cost
+    python experiments/run.py ebocs unidm_di --dry-run                    # checks the plumbing, no API calls
+    python experiments/run.py ebocs unidm_dt --queries 30 --max-price 0.5 # first look at difficulty and cost
     python experiments/run.py ebocs unidm_di --split test                 # another split
 
 Results go to results/ebocs/<run name>_seed<seed>_result.json and run logs to logs/. Caching follows optimizers/caching.py: load estimates and measured costs persist in results/ebocs/estimates.sqlite, keyed by the settings; agent calls go to this run's own cache, which lets the identical command resume after a crash and is deleted when the run concludes. The reported cost is what was billed, over every attempt of the run."""

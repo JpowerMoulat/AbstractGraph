@@ -1,7 +1,7 @@
 """No search: runs one fixed assignment on a benchmark split, with live progress and spend. Use it to measure a configuration another optimizer chose on a held-out split, or a reference such as every module on the strongest model.
 
     python experiments/run.py evaluate unidm_di --model qwen3.7-flash --queries 20
-    python experiments/run.py evaluate din_sql --split dev --assign schema_linking=gpt-6.1-sol,debug=claude-haiku-5-5 --model qwen3.7-flash
+    python experiments/run.py evaluate unidm_di --split test --assign data_parsing=claude-haiku-5-5,imputation=gpt-6.1-sol --model qwen3.7-flash
     python experiments/run.py evaluate unidm_di --model qwen3.7-flash --dry-run
 
 --model sets every module, and --assign then overrides single modules. Results, one line per query, go to results/evaluate/<benchmark>_<split>_<time>.json."""
