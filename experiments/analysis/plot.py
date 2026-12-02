@@ -4,29 +4,35 @@
     python experiments/analysis/plot.py simpleqa                     # every graph of one benchmark
     python experiments/analysis/plot.py quality simpleqa             # one kind of graph
     python experiments/analysis/plot.py quality-time simpleqa        # quality against optimization time
+    python experiments/analysis/plot.py accuracy-cost simpleqa       # accuracy against cost per query
     python experiments/analysis/plot.py cost unidm_dt --seeds 42 43
-    python experiments/analysis/plot.py quality unidm_dt --llmselector   # with LLMSelector's returned configuration
     python experiments/analysis/plot.py simpleqa --format png pdf
 
 Without a kind of graph, all of them are drawn. Graphs go to experiments/exports/graphs/<benchmark>/. By default every seed with a result is shown, so a benchmark can be plotted while its runs are still coming in; seeds run on another number of queries than the rest are left out. The threshold and the reference come from SCOPE's result, or from the saved reference when SCOPE has no result for the seed. Accuracy is measured on the search queries.
 
-quality and cost: every configuration SCOPE and Ebocs measured on all queries, as a point at the search spend where that measurement was complete: its accuracy, or its billed cost per query on a logarithmic y axis. A point is filled if the configuration reaches SCOPE's threshold and hollow if not; the thin line joins the points in order. Configurations dropped before all queries are left out. The dashed line is the reference's accuracy or cost. LLMSelector is left out, as its spend stretches the x axis far beyond the others; --llmselector adds its returned configuration.
+quality and cost: every configuration the three systems measured on all queries, as a point at the search spend where that measurement was complete: its accuracy, or its billed cost per query on a logarithmic y axis. A point is filled if the configuration reaches SCOPE's threshold and hollow if not. The thin line joins SCOPE's and Ebocs's points in order; LLMSelector measures several configurations at once, one for every model at the module a step tunes, so its points share a spend and are not joined. Configurations dropped before all queries are left out. The dashed line is the reference's accuracy or cost.
 
 quality-time: quality against the time spent optimizing, in minutes, instead of the search spend. It is the time the run logs show from the start of the search until the configuration was first measured on all queries, added up over every attempt of a resumed run, leaving out gaps over 15 minutes (a sleeping computer) and the time between attempts. SCOPE's reference run is not included. It depends on how fast the model APIs answered when the run was made.
 
-best-quality: the accuracy of the configuration each system holds against its search spend. SCOPE and Ebocs are lines, because they have an answer throughout the search; LLMSelector is one point, its returned configuration. The dashed line is SCOPE's threshold.
+accuracy-cost: every configuration the three systems measured on all queries, with its billed cost per query on a logarithmic x axis and its accuracy on the y axis; search spend and time do not show. The diamond is the reference and the dashed line SCOPE's threshold.
+
+best-quality: the accuracy of the configuration each system holds against its search spend. The dashed line is SCOPE's threshold.
 
 - SCOPE: the configuration it would return at that moment, from the result's trajectory. It minimises cost above a threshold, so its line may go down.
 - Ebocs: the most accurate configuration measured on all queries so far.
+- LLMSelector: the allocation after its last finished step, which is what it returns when its spending cap is reached.
 
-Spend: SCOPE's is its own count and leaves out the reference run; Ebocs's is read from the run logs and includes the load estimator; LLMSelector's includes the diagnoser.
+Spend: SCOPE's is its own count and leaves out the reference run; Ebocs's is read from the run logs and includes the load estimator; LLMSelector's is read from the run logs and includes the diagnoser. LLMSelector saves nothing about the configurations it tries on the way, so they are rebuilt by replaying its logged replies through the pipeline, without calling a model.
 
-A new kind of graph is a function (benchmark, seeds, llmselector) -> matplotlib figure, added to GRAPHS."""
+Nothing is cut off: every graph shows each system's whole run. The search budget Ebocs and SCOPE were given is marked in each; LLMSelector may spend twice that. In quality, cost and best-quality a line stands at the budget and the spend beyond it is shaded. In quality-time a green line stands where LLMSelector had spent that budget. In accuracy-cost LLMSelector's configurations measured after it are faded.
+
+A new kind of graph is a function (benchmark, seeds) -> matplotlib figure, added to GRAPHS."""
 from __future__ import annotations
 
 import argparse
 import json
 import re
+import sys
 from collections import Counter
 from functools import lru_cache, partial
 from pathlib import Path
@@ -38,6 +44,7 @@ from matplotlib.lines import Line2D
 from matplotlib.ticker import FuncFormatter, LogLocator, NullFormatter, PercentFormatter
 
 EXPERIMENTS = Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(EXPERIMENTS))  # for the benchmarks, which replaying LLMSelector's logs runs
 EPS = 0.01  # the share of the reference's accuracy the threshold gives up, as in the SCOPE adapter
 RESULTS, LOGS, OUT = EXPERIMENTS / "results", EXPERIMENTS / "logs", EXPERIMENTS / "exports" / "graphs"
 STYLES = {"ebocs": {"label": "Ebocs", "color": "#2a78d6", "marker": "o"}, "scope": {"label": "SCOPE", "color": "#eb6834", "marker": "s"}, "llmselector": {"label": "LLMSelector", "color": "#1baf7a", "marker": "^"}}
@@ -167,15 +174,6 @@ def scope_line(benchmark: str, seed: int) -> list:  # [(USD, accuracy, cost per 
     return line + [(max(result["scope_counted_spend"], line[-1][0]), result["final"]["observed_accuracy"], result["final"]["observed_mean_cost"])]
 
 
-def llmselector_point(benchmark: str, seed: int) -> tuple | None:  # (USD, accuracy, cost per query)
-    result = load("llmselector", benchmark, seed)
-    return (result["billed"]["total"], result["final"]["observed_accuracy"], result["final"]["observed_mean_cost"]) if result else None
-
-
-def llmselector_minutes(benchmark: str, seed: int) -> float:  # The optimization time of LLMSelector's whole run
-    return max(minutes for minutes, _ in timeline(attempts("llmselector", benchmark, load("llmselector", benchmark, seed))))
-
-
 @lru_cache(maxsize=None)
 def scope_configs(benchmark: str, seed: int) -> list:  # [(USD, accuracy, cost per query, minutes)] of every configuration SCOPE measured on all queries, when its last query was done; the reference is left out
     result = load("scope", benchmark, seed)
@@ -213,46 +211,221 @@ def ebocs_configs(benchmark: str, seed: int) -> list:  # [(USD, accuracy, cost p
     return [(usd, p["accuracy"], p["mean_cost"], minutes) for usd, minutes, p in ebocs_measurements(benchmark, result)[0]] if result else []
 
 
-def all_configs(benchmark: str, seeds: list, llmselector: bool = False, metric: str = "cost", against: str = "spend") -> plt.Figure:  # One panel per seed: the accuracy or the cost per query of every configuration measured, against the search spend or the optimization time when it was measured
-    column, across = {"accuracy": 1, "cost": 2}[metric], {"spend": 0, "time": 3}[against]
-    fig, axes = plt.subplots(1, len(seeds), figsize=(max(8.0, 4.6 * len(seeds)), 4.6), sharex=True, sharey=True, squeeze=False)
+@lru_cache(maxsize=None)
+def llmselector_run(benchmark: str, seed: int) -> tuple:  # LLMSelector's run as two lists of (USD, accuracy, cost per query, minutes): every configuration it measured on all queries (in each finished step, every model at the module it tuned), and the allocation it held after each step
+    result = load("llmselector", benchmark, seed)
+    if result is None:
+        return [], []
+    import abstract_graph as ag
+    import benchmarks
+    b = benchmarks.get(benchmark)
+    if b.version() != result["version"]:
+        print(f"  warning: {benchmark} seed {seed}: the pipeline has changed since LLMSelector ran, so only its returned configuration is shown")
+        last = max(minutes for minutes, _ in timeline(attempts("llmselector", benchmark, result)))
+        only = [(result["billed"]["total"], result["final"]["observed_accuracy"], result["final"]["observed_mean_cost"], last)]
+        return only, only
+    replies, ids = {}, []  # (query, model, system prompt, prompt) -> [(reply, billed USD)] in the order of the calls
+    spent, at = 0.0, {}  # step number -> (USD billed, minutes) at its last call
+    for minutes, e in timeline(attempts("llmselector", benchmark, result)):
+        if e["event"] == "llm_call":
+            spent += e.get("cost_usd") or 0.0
+            if step := re.match(r"llmselector step (\d+):", e.get("phase") or ""):
+                at[int(step.group(1))] = (spent, minutes)
+        if e["event"] == "queries":
+            ids = e["ids"]
+        elif e["event"] == "llm_call" and e.get("role") == "agent" and not e.get("error"):
+            replies.setdefault((e["query"], e["model"], e.get("system_prompt"), e["prompt"]), []).append((e.get("response") or "", e.get("cost_usd") or 0.0))
+    queries = {q.id: q for split in b.splits for q in b.load(split)}
+    done, asking = {}, {}  # (query, module, model, inputs) -> (output, USD), or None when a reply was never logged
+
+    def replay(llm, user_prompt, sys_prompt=None, tags=None):  # stands in for LLM.call: the logged reply to this prompt
+        logged = replies[(asking["query"], llm.model_name, sys_prompt, user_prompt)]
+        asking["used"] = reply = logged[min(asking["attempt"], len(logged) - 1)]
+        return ag.LLMResponse(text=reply[0], usage=ag.Usage(llm.model_name))
+
+    def module_output(query, module, model, outputs):  # As LLMSelector ran it: normalised, and a broken reply asked for once more
+        state = {**benchmarks.initial_state(query), **{i: outputs[i] for i in module.inputs}}
+        key = (query.id, module.name, model, tuple(outputs[i] for i in module.inputs))
+        if key not in done:
+            usd = 0.0
+            try:
+                for attempt in range(2):
+                    asking.update(query=query.id, attempt=attempt)
+                    raw, _ = benchmarks.run_module(b, module.name, model, state)
+                    usd += asking["used"][1]
+                    output = b.normalize(module.name, raw) if b.normalize else raw
+                    if b.valid is None or b.valid(module.name, output):
+                        break
+                done[key] = (output, usd)
+            except KeyError:
+                done[key] = None
+        return done[key]
+
+    steps = len(result["steps"])
+    after = [None] * (steps + 1)  # (USD, minutes) once step n was done; a step whose calls were all cached costs nothing, so it ends where the one before did
+    for number in range(1, steps + 1):
+        after[number] = at.get(number)
+    for number in range(steps, 0, -1):  # never later than a following step, as a resumed run may repeat a failed call of an earlier one
+        following = after[number + 1] if number < steps else None
+        if after[number] and following:
+            after[number] = (min(after[number][0], following[0]), min(after[number][1], following[1]))
+    for number in range(1, steps + 1):
+        after[number] = after[number] or after[number - 1] or (0.0, 0.0)
+    pool = [m["name"] for m in result["model_pool"]]
+    final = tuple(result["final"]["config"][name] for name in result["modules"])
+    tried = {}  # configuration -> the first step that measured it
+    for number, step in enumerate(result["steps"], 1):
+        position = result["modules"].index(step["module"])
+        for model in pool:
+            tried.setdefault(tuple(model if i == position else m for i, m in enumerate(step["from"])), number)
+    tried.setdefault(final, steps)
+    real, points, lost = ag.LLM.call, {}, 0
+    ag.LLM.call = replay
+    try:
+        for config in tried:
+            correct, total = 0, 0.0
+            for query_id in ids:
+                outputs = {}
+                for module, model in zip(b.modules, config):
+                    answer = module_output(queries[query_id], module, model, outputs)
+                    if answer is None:
+                        break
+                    outputs[module.name] = answer[0]
+                    total += answer[1]
+                if len(outputs) < len(b.modules):
+                    break
+                correct += bool(b.is_correct(queries[query_id], outputs[b.output_module]))
+            else:
+                usd, minutes = after[tried[config]]
+                points[config] = (usd, correct / len(ids), total / len(ids), minutes)
+                continue
+            lost += 1
+    finally:
+        ag.LLM.call = real
+    if lost:
+        print(f"  warning: {benchmark} seed {seed}: {lost} of LLMSelector's {len(tried)} configurations could not be rebuilt from its logs")
+    returned = points.get(final)
+    if returned and (abs(returned[1] - result["final"]["observed_accuracy"]) > 1e-9 or abs(returned[2] - result["final"]["observed_mean_cost"]) > 0.01 * result["final"]["observed_mean_cost"]):
+        print(f"  warning: {benchmark} seed {seed}: the rebuilt returned configuration ({returned[1]:.4f}, ${returned[2]:.6f}) differs from the result ({result['final']['observed_accuracy']:.4f}, ${result['final']['observed_mean_cost']:.6f})")
+    if steps and abs(after[steps][0] - result["billed"]["total"]) > 0.03 * result["billed"]["total"]:
+        print(f"  warning: {benchmark} seed {seed}: LLMSelector's logs add up to ${after[steps][0]:.2f} at its last step, its result says ${result['billed']['total']:.2f}")
+    held = []
+    for number in range(1, steps + 1):
+        config = tuple(result["steps"][number]["from"]) if number < steps else final
+        if config in points:
+            held.append((after[number][0], points[config][1], points[config][2], after[number][1]))
+    return sorted(points.values()), held
+
+
+def search_budget(benchmark: str, seed: int) -> float:  # The USD Ebocs and SCOPE were given in this seed's runs, else the one in settings.py
+    if ebocs := load("ebocs", benchmark, seed):
+        return ebocs["args"]["max_price"]
+    if scope := load("scope", benchmark, seed):
+        return scope["search"]["budget"]
+    import settings
+    return settings.max_price(benchmark)
+
+
+def accuracy_cost(benchmark: str, seeds: list) -> plt.Figure:  # One panel per seed: accuracy against cost per query of every configuration measured
+    fig, axes = plt.subplots(1, len(seeds), figsize=(max(8.0, 4.6 * len(seeds)), 4.8), sharex=True, sharey=True, squeeze=False)
     handles = {}
     for ax, seed in zip(axes[0], seeds):
-        target = goal(benchmark, seed)
+        if target := goal(benchmark, seed):
+            handles["threshold"] = ax.axhline(target["threshold"], color="#8a8982", linewidth=1, linestyle=(0, (5, 4)), label="SCOPE threshold")
+            handles["reference"] = ax.plot(target["cost"], target["accuracy"], "D", color="#1b1b19", markersize=7, linestyle="none", zorder=4, label=f"Reference ({target['model']} everywhere)")[0]
+        scope = load("scope", benchmark, seed)
+        ebocs = load("ebocs", benchmark, seed)
+        points = {"ebocs": [(p["accuracy"], p["mean_cost"]) for p in ebocs["measured"]] if ebocs else [],
+                  "scope": [(p[1], p[2]) for p in scope_configs(benchmark, seed)],
+                  "llmselector": [(p[1], p[2]) for p in llmselector_run(benchmark, seed)[0] if p[0] <= search_budget(benchmark, seed)]}
+        late = [(p[1], p[2]) for p in llmselector_run(benchmark, seed)[0] if p[0] > search_budget(benchmark, seed)]
+        if late:
+            handles["late"] = ax.plot([c for _, c in late], [a for a, _ in late], STYLES["llmselector"]["marker"], color=STYLES["llmselector"]["color"], markersize=6, markeredgecolor="white", markeredgewidth=0.6, linestyle="none", alpha=0.35, zorder=3, label="LLMSelector, after the search budget")[0]
+        for system, found in points.items():
+            if found:
+                style = STYLES[system]
+                handles[system] = ax.plot([c for _, c in found], [a for a, _ in found], style["marker"], color=style["color"], markersize=6, markeredgecolor="white", markeredgewidth=0.6, linestyle="none", alpha=0.85, zorder=3, label=style["label"])[0]
+        style_axes(ax, seed)
+        ax.set_xlabel("Cost per query (USD, log scale)")
+    first = axes[0][0]
+    first.set_xscale("log")
+    first.xaxis.set_major_locator(LogLocator(subs=(1.0, 3.0)))
+    first.xaxis.set_major_formatter(FuncFormatter(lambda v, _: "$" + f"{v:.5f}".rstrip("0")))
+    first.xaxis.set_minor_formatter(NullFormatter())
+    first.set_ylabel("Accuracy on search queries")
+    low, high = first.get_ylim()
+    first.yaxis.set_major_formatter(PercentFormatter(1.0, decimals=1 if high - low < 0.05 else 0))
+    fig.suptitle(f"{benchmark}: accuracy against cost per query of every configuration measured", fontsize=12)
+    order = [handles[k] for k in ("ebocs", "scope", "llmselector", "late", "reference", "threshold") if k in handles]
+    fig.legend(handles=order, loc="lower center", ncol=4, frameon=False)
+    fig.tight_layout(rect=(0, 0.12, 1, 0.95))
+    return fig
+
+
+def all_configs(benchmark: str, seeds: list, metric: str = "cost", against: str = "spend") -> plt.Figure:  # One panel per seed: the accuracy or the cost per query of every configuration measured, against the search spend or the optimization time when it was measured
+    column, across = {"accuracy": 1, "cost": 2}[metric], {"spend": 0, "time": 3}[against]
+    fig, axes = plt.subplots(1, len(seeds), figsize=(max(8.0, 4.6 * len(seeds)), 4.8), sharex=True, sharey=True, squeeze=False)
+    handles, spends = {}, []
+    for ax, seed in zip(axes[0], seeds):
+        target, budget = goal(benchmark, seed), search_budget(benchmark, seed)
         threshold = target["threshold"] if target else None
         if target:
             handles["level"] = ax.axhline(target[metric], color="#8a8982", linewidth=1, linestyle=(0, (5, 4)), label=f"Reference ({target['model']} everywhere)")
-        for system, points in (("scope", scope_configs(benchmark, seed)), ("ebocs", ebocs_configs(benchmark, seed))):
+        found = {"llmselector": llmselector_run(benchmark, seed)[0], "scope": scope_configs(benchmark, seed), "ebocs": ebocs_configs(benchmark, seed)}
+        for system, points in found.items():
             points = sorted((p for p in points if p[across] is not None), key=lambda p: p[across])
             if points:
                 style = STYLES[system]
-                ax.plot([p[across] for p in points], [p[column] for p in points], color=style["color"], linewidth=0.8, alpha=0.35)
+                spends += [budget * 1.08] + [p[0] * 1.03 for p in points]
+                if system != "llmselector":
+                    ax.plot([p[across] for p in points], [p[column] for p in points], color=style["color"], linewidth=0.8, alpha=0.35)
                 for passes in (True, False):
                     chosen = [p for p in points if threshold is None or (p[1] >= threshold) == passes]
                     if chosen:
                         ax.plot([p[across] for p in chosen], [p[column] for p in chosen], style["marker"], linestyle="none", markersize=6, markeredgewidth=1.4, markeredgecolor=style["color"], markerfacecolor=style["color"] if passes else "white")
                 handles[system] = Line2D([], [], color=style["color"], marker=style["marker"], linestyle="none", markersize=7, label=style["label"])
-        if llmselector and (point := llmselector_point(benchmark, seed)):
-            style = STYLES["llmselector"]
-            x = llmselector_minutes(benchmark, seed) if against == "time" else point[0]
-            handles["llmselector"] = ax.plot(x, point[column], style["marker"], color=style["color"], markersize=10, markeredgecolor="white", linestyle="none", zorder=5, label=style["label"] + " (returned)")[0]
         style_axes(ax, seed)
-        if against == "time":
+        if against == "spend":
+            handles["budget"] = budget_line(ax, budget)
+        else:
             ax.set_xlabel("Optimization time (minutes)")
+            if (spent_at := budget_minutes(benchmark, seed, budget)) is not None:
+                handles["budget"] = ax.axvline(spent_at, color="#0f6b4a", linewidth=1.3, linestyle=(0, (4, 2)), label="LLMSelector has spent the search budget")
     if metric == "cost":
         cost_axis(axes[0][0])
     else:
         accuracy_axis(axes[0][0])
-    if against == "time":
+    if against == "spend":
+        axes[0][0].set_xlim(0, max(spends, default=None))  # set after the shading, which would widen it
+    else:
         axes[0][0].xaxis.set_major_formatter(FuncFormatter(lambda v, _: f"{v:g}"))  # minutes, not the dollars the other graphs have
     handles["passes"] = Line2D([], [], color="#55544f", marker="D", linestyle="none", markersize=6, label="filled: reaches the threshold")
     handles["fails"] = Line2D([], [], color="#55544f", marker="D", linestyle="none", markersize=6, markerfacecolor="white", label="hollow: below it")
     what = "cost per query" if metric == "cost" else "accuracy"
     fig.suptitle(f"{benchmark}: {what} of every configuration measured, in the order of {'search spend' if against == 'spend' else 'optimization time'}", fontsize=12)
-    order = [handles[k] for k in ("ebocs", "scope", "llmselector", "passes", "fails", "level") if k in handles]
-    fig.legend(handles=order, loc="lower center", ncol=3, frameon=False)
+    order = [handles[k] for k in ("ebocs", "scope", "llmselector", "passes", "fails", "level", "budget") if k in handles]
+    fig.legend(handles=order, loc="lower center", ncol=4, frameon=False)
     fig.tight_layout(rect=(0, 0.12, 1, 0.95))
     return fig
+
+
+def budget_line(ax: plt.Axes, budget: float) -> Line2D:  # Marks where the search budget is spent: a line, its amount, and shading beyond it; call before the x limit is set
+    ax.axvspan(budget, budget * 100, color="#55544f", alpha=0.07, linewidth=0, zorder=0)
+    ax.annotate(f"budget ${budget:g}", xy=(budget, 0), xycoords=("data", "axes fraction"), xytext=(-3, 4), textcoords="offset points", rotation=90, ha="right", va="bottom", fontsize=8.5, color="#33322f")
+    return ax.axvline(budget, color="#33322f", linewidth=1.3, linestyle=(0, (4, 2)), label="Search budget (beyond it shaded)")
+
+
+def budget_minutes(benchmark: str, seed: int, budget: float) -> float | None:  # The optimization time at which LLMSelector had spent the search budget, or None if it never spent more
+    result = load("llmselector", benchmark, seed)
+    if not result:
+        return None
+    spent = 0.0
+    for minutes, e in timeline(attempts("llmselector", benchmark, result)):
+        if e["event"] == "llm_call":
+            spent += e.get("cost_usd") or 0.0
+            if spent > budget:
+                return minutes
+    return None
 
 
 def style_axes(ax: plt.Axes, seed: int) -> None:
@@ -284,31 +457,32 @@ def accuracy_axis(ax: plt.Axes) -> None:  # The accuracy in percent, with the x 
     ax.yaxis.set_major_formatter(PercentFormatter(1.0, decimals=1 if high - low < 0.05 else 0))  # a narrow range needs a decimal, or ticks repeat
 
 
-def best_quality(benchmark: str, seeds: list, llmselector: bool = False) -> plt.Figure:  # One panel per seed: the accuracy of the configuration each system holds against its search spend; LLMSelector is always shown
-    fig, axes = plt.subplots(1, len(seeds), figsize=(max(7.0, 4.6 * len(seeds)), 4.4), sharex=True, sharey=True, squeeze=False)
-    handles = {}
+def best_quality(benchmark: str, seeds: list) -> plt.Figure:  # One panel per seed: the accuracy of the configuration each system holds against its search spend
+    fig, axes = plt.subplots(1, len(seeds), figsize=(max(7.0, 4.6 * len(seeds)), 4.6), sharex=True, sharey=True, squeeze=False)
+    handles, spends = {}, []
     for ax, seed in zip(axes[0], seeds):
+        budget = search_budget(benchmark, seed)
         if target := goal(benchmark, seed):
             handles["level"] = ax.axhline(target["threshold"], color="#8a8982", linewidth=1, linestyle=(0, (5, 4)), label="SCOPE threshold")
-        for system, line in (("scope", scope_line(benchmark, seed)), ("ebocs", ebocs_line(benchmark, seed))):
+        for system, line in (("llmselector", llmselector_run(benchmark, seed)[1]), ("scope", scope_line(benchmark, seed)), ("ebocs", ebocs_line(benchmark, seed))):
             if line:
                 style = STYLES[system]
                 x, y = [p[0] for p in line], [p[1] for p in line]
-                handles[system] = ax.step(x, y, where="post", color=style["color"], linewidth=2, label=style["label"])[0]
-                ax.plot(x[-1], y[-1], style["marker"], color=style["color"], markersize=7, markeredgecolor="white", zorder=4)
-        if point := llmselector_point(benchmark, seed):
-            style = STYLES["llmselector"]
-            handles["llmselector"] = ax.plot(point[0], point[1], style["marker"], color=style["color"], markersize=10, markeredgecolor="white", linestyle="none", zorder=5, label=style["label"] + " (returned)")[0]
+                spends += [budget * 1.08, x[-1] * 1.03]
+                handles[system] = ax.step(x, y, where="post", color=style["color"], linewidth=2, marker=None, label=style["label"])[0]
+                ax.plot(x[-1], y[-1], style["marker"], color=style["color"], markersize=9 if system == "llmselector" else 7, markeredgecolor="white", zorder=4)
         style_axes(ax, seed)
+        handles["budget"] = budget_line(ax, budget)
     accuracy_axis(axes[0][0])
-    fig.suptitle(f"{benchmark}: quality of the configuration found against search spend (Ebocs: most accurate so far)", fontsize=12)
-    order = [handles[k] for k in ("ebocs", "scope", "llmselector", "level") if k in handles]
+    axes[0][0].set_xlim(0, max(spends, default=None))
+    fig.suptitle(f"{benchmark}: quality of the configuration held against search spend (Ebocs: most accurate so far)", fontsize=12)
+    order = [handles[k] for k in ("ebocs", "scope", "llmselector", "level", "budget") if k in handles]
     fig.legend(handles=order, loc="lower center", ncol=len(order), frameon=False)
     fig.tight_layout(rect=(0, 0.08, 1, 0.95))
     return fig
 
 
-GRAPHS = {"quality": partial(all_configs, metric="accuracy"), "quality-time": partial(all_configs, metric="accuracy", against="time"), "cost": partial(all_configs, metric="cost"), "best-quality": best_quality}
+GRAPHS = {"quality": partial(all_configs, metric="accuracy"), "quality-time": partial(all_configs, metric="accuracy", against="time"), "cost": partial(all_configs, metric="cost"), "accuracy-cost": accuracy_cost, "best-quality": best_quality}
 
 
 def searched(system: str, result: dict) -> int:  # How many queries a saved run searched on
@@ -330,12 +504,11 @@ def available(benchmark: str | None = None) -> dict:  # benchmark -> seeds with 
 
 
 def draw_graph(graph: str, benchmark: str, seeds: list, args) -> None:  # Draws one graph and saves it in the benchmark's folder, replacing the earlier one
-    fig = GRAPHS[graph](benchmark, seeds, llmselector=args.llmselector)
+    fig = GRAPHS[graph](benchmark, seeds)
     folder = args.out / benchmark
     folder.mkdir(parents=True, exist_ok=True)
     for ext in args.format:
-        suffix = "_llmselector" if args.llmselector and graph != "best-quality" else ""
-        path = folder / f"{graph}_{benchmark}{suffix}.{ext}"
+        path = folder / f"{graph}_{benchmark}.{ext}"
         fig.savefig(path, dpi=180)
         print(path)
     plt.close(fig)
@@ -345,7 +518,6 @@ def main() -> None:
     ap = argparse.ArgumentParser(description="Graphs from the experiment results")
     ap.add_argument("what", nargs="*", help=f"kinds of graph ({', '.join(GRAPHS)}; default: all) and benchmarks (default: every benchmark with results), in any order")
     ap.add_argument("--seeds", type=int, nargs="+", help="default: every seed with a result")
-    ap.add_argument("--llmselector", action="store_true", help="include LLMSelector in the quality, quality-time and cost graphs; best-quality always shows it")
     ap.add_argument("--format", nargs="+", default=["png"], choices=("png", "pdf", "svg"))
     ap.add_argument("--out", type=Path, default=OUT, help="the folder that gets one subfolder per benchmark")
     args = ap.parse_args()
