@@ -89,8 +89,8 @@ def main(benchmark: Benchmark, split: str, argv):  # Parses Ebocs's options, run
     ap.add_argument("--dry-run", action="store_true", help="fake every LLM call: checks the plumbing, costs nothing, accuracy stays 0")
     args = ap.parse_args(argv)
 
-    if settings.ESTIMATOR_MODEL not in POOL:
-        raise SystemExit(f"ESTIMATOR_MODEL {settings.ESTIMATOR_MODEL} must be in MODELS, so its cost can be counted")
+    if settings.EBOCS_ESTIMATOR_MODEL not in POOL:
+        raise SystemExit(f"EBOCS_ESTIMATOR_MODEL {settings.EBOCS_ESTIMATOR_MODEL} must be in MODELS, so its cost can be counted")
     if args.dry_run:
         os.environ["MSP_DRY_RUN"] = "1"
     else:
@@ -112,14 +112,14 @@ def main(benchmark: Benchmark, split: str, argv):  # Parses Ebocs's options, run
     train = [Query(q.id, q.input, q.expected) for q in benchmark.queries(split, n_queries)]
     model_pool = [{"name": m.name, "vendor": m.vendor, "price_in": m.price_in, "price_out": m.price_out} for m in settings.MODELS]
     # What the estimates depend on: the benchmark (its version holds every prompt and the effort), the queries whose traces are shown, the model pool and the estimator's own settings. The budget and the workers are left out, so a run with a larger budget reuses them
-    estimate_settings = {"version": pipeline.version, "split": split, "queries": [q.id for q in train], "pool": model_pool, "estimator_model": settings.ESTIMATOR_MODEL, "effort": settings.EFFORT, "initial_readings": args.initial_readings, "n_traces": N_TRACES, "pilot_queries": args.pilot_queries, "seed": args.seed}
+    estimate_settings = {"version": pipeline.version, "split": split, "queries": [q.id for q in train], "pool": model_pool, "estimator_model": settings.EBOCS_ESTIMATOR_MODEL, "effort": settings.EFFORT, "initial_readings": args.initial_readings, "n_traces": N_TRACES, "pilot_queries": args.pilot_queries, "seed": args.seed}
     run_settings = {**estimate_settings, "no_estimator": args.no_estimator, "new_estimate": args.new_estimate, "ebocs_version": ebocs.VERSION}
 
     store = None if args.dry_run else RunStore(SYSTEM, f"{name}-{settings_key(**run_settings)}", fresh=args.fresh)
     billed_before = (store.billed_before("search") + store.billed_before("estimator")) if store else 0.0  # earlier attempts of this run, agent calls and load estimates
     search_settings = Settings(max_workers=args.workers, max_search_price=max(0.0, args.max_price - billed_before), pilot_queries=args.pilot_queries, order_seed=args.seed)  # the budget covers the load estimator too: the search counts its spend through other_spend
     code = ag.run_log.fingerprint(ag.__file__, ag.run_log.__file__, Path(ebocs.__file__).parent, __file__, benchmark.source_file, Path(__file__).resolve().parent.parent / "benchmarks" / "core.py", sys.argv[0])
-    with ag.run_log.start_run("ebocs", name, LOGS, prices=POOL, args={**vars(args), "benchmark": benchmark.name, "split": split}, search_settings=search_settings, model_pool=model_pool, effort=settings.EFFORT, estimator_model=settings.ESTIMATOR_MODEL, typical_tokens={"in": settings.TYPICAL_TOKENS_IN, "out": settings.TYPICAL_TOKENS_OUT}, pipeline_version=pipeline.version, ebocs_version=ebocs.VERSION, code=code, run_id=store.run_id if store else None, attempt=store.attempts if store else None) as run:
+    with ag.run_log.start_run("ebocs", name, LOGS, prices=POOL, args={**vars(args), "benchmark": benchmark.name, "split": split}, search_settings=search_settings, model_pool=model_pool, effort=settings.EFFORT, estimator_model=settings.EBOCS_ESTIMATOR_MODEL, typical_tokens={"in": settings.TYPICAL_TOKENS_IN, "out": settings.TYPICAL_TOKENS_OUT}, pipeline_version=pipeline.version, ebocs_version=ebocs.VERSION, code=code, run_id=store.run_id if store else None, attempt=store.attempts if store else None) as run:
         # Dry-run outputs must never reach a file, or they would be replayed as if a model had written them
         cache = CallCache() if args.dry_run else SiloCache(store.cache_path, store.estimates_path, settings_key(**estimate_settings) + ":")
 
@@ -132,7 +132,7 @@ def main(benchmark: Benchmark, split: str, argv):  # Parses Ebocs's options, run
                     store.save_billed(attempt)
 
         def estimator_llm(prompt):  # The load estimate's LLM, through AbstractGraph so it uses the same key; its cost is added up separately
-            response = ag.LLM(settings.ESTIMATOR_MODEL, effort=settings.EFFORT).call(prompt, tags={"role": "estimator"})
+            response = ag.LLM(settings.EBOCS_ESTIMATOR_MODEL, effort=settings.EFFORT).call(prompt, tags={"role": "estimator"})
             estimator_usages.append(response.usage)
             save_billed()
             return response.text
@@ -180,7 +180,7 @@ def main(benchmark: Benchmark, split: str, argv):  # Parses Ebocs's options, run
             data["billed"] = billed
             data["model_pool"] = model_pool
             data["effort"] = settings.EFFORT
-            data["estimator_model"] = settings.ESTIMATOR_MODEL
+            data["estimator_model"] = settings.EBOCS_ESTIMATOR_MODEL
             data["typical_tokens"] = {"in": settings.TYPICAL_TOKENS_IN, "out": settings.TYPICAL_TOKENS_OUT}
             data["estimator"] = {
                 "cost": billed["estimator"],

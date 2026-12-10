@@ -1,0 +1,161 @@
+{
+ "benchmark": "unidm_di",
+ "split": "valid",
+ "version": "unidm_di-d82759e2c2d4",
+ "search": {
+  "sm_mode": "discriminative",
+  "n_candidates": 10,
+  "n_templates": 2,
+  "n_gens": 10,
+  "alpha": 0.1,
+  "n_initial_samples": 5,
+  "prompt_setting": "no_context",
+  "llambo_model": "claude-haiku-5-5",
+  "seed": 42,
+  "stall": 10,
+  "task": "pipeline of language models. UniDM data imputation on the Restaurant table: parse four context records into prose, write the task as a cloze question, then fill in the missing city. Prices are estimated USD per call. Its steps run in this order: data_parsing (Context parsing: rewrites four serialized restaurant records (name, address, city, phone, type) as logically ordered prose.); prompt_engineering (Target prompt construction: turns the task, the parsed context and the record with the missing city into a cloze question, from a few-shot example.); imputation (Answers the cloze question with the missing city.). Each hyperparameter is one step and chooses the language model that step runs on: 0 = qwen3.7-flash, 1 = claude-haiku-5-5, 2 = deepseek-v4.1-flash, 3 = gpt-6.1-sol, numbered from cheapest to most expensive",
+  "budget": 2,
+  "trials": null
+ },
+ "effort": "low",
+ "model_pool": [
+  {
+   "name": "qwen3.7-flash",
+   "vendor": "Dashscope",
+   "price_in": 0.03,
+   "price_out": 0.13
+  },
+  {
+   "name": "deepseek-v4.1-flash",
+   "vendor": "Dashscope",
+   "price_in": 0.3,
+   "price_out": 1.2
+  },
+  {
+   "name": "claude-haiku-5-5",
+   "vendor": "Anthropic",
+   "price_in": 0.1,
+   "price_out": 0.5
+  },
+  {
+   "name": "gpt-6.1-sol",
+   "vendor": "OpenAI",
+   "price_in": 2.0,
+   "price_out": 10.0
+  }
+ ],
+ "modules": [
+  "data_parsing",
+  "prompt_engineering",
+  "imputation"
+ ],
+ "queries": 156,
+ "stop_reason": "search budget spent",
+ "stop_detail": "the spend reached the budget of $2.00",
+ "final": {
+  "config": {
+   "data_parsing": "claude-haiku-5-5",
+   "prompt_engineering": "gpt-6.1-sol",
+   "imputation": "gpt-6.1-sol"
+  },
+  "observed_queries": 156,
+  "observed_accuracy": 0.782051282051282,
+  "observed_mean_cost": 0.0031169910256410257,
+  "trial": 4
+ },
+ "trials": [
+  {
+   "trial": 1,
+   "initial": true,
+   "config": {
+    "data_parsing": "qwen3.7-flash",
+    "prompt_engineering": "gpt-6.1-sol",
+    "imputation": "deepseek-v4.1-flash"
+   },
+   "accuracy": 0.7692307692307693,
+   "mean_cost": 0.0025821828846153846,
+   "new": true,
+   "spend_after": 0.40282052999999995
+  },
+  {
+   "trial": 2,
+   "initial": true,
+   "config": {
+    "data_parsing": "qwen3.7-flash",
+    "prompt_engineering": "qwen3.7-flash",
+    "imputation": "gpt-6.1-sol"
+   },
+   "accuracy": 0.7756410256410257,
+   "mean_cost": 0.0006006836538461538,
+   "new": true,
+   "spend_after": 0.4965271799999997
+  },
+  {
+   "trial": 3,
+   "initial": true,
+   "config": {
+    "data_parsing": "deepseek-v4.1-flash",
+    "prompt_engineering": "qwen3.7-flash",
+    "imputation": "gpt-6.1-sol"
+   },
+   "accuracy": 0.7628205128205128,
+   "mean_cost": 0.0011793322435897436,
+   "new": true,
+   "spend_after": 0.6805030099999999
+  },
+  {
+   "trial": 4,
+   "initial": true,
+   "config": {
+    "data_parsing": "claude-haiku-5-5",
+    "prompt_engineering": "gpt-6.1-sol",
+    "imputation": "gpt-6.1-sol"
+   },
+   "accuracy": 0.782051282051282,
+   "mean_cost": 0.0031169910256410257,
+   "new": true,
+   "spend_after": 1.1667536099999998
+  },
+  {
+   "trial": 5,
+   "initial": true,
+   "config": {
+    "data_parsing": "claude-haiku-5-5",
+    "prompt_engineering": "gpt-6.1-sol",
+    "imputation": "qwen3.7-flash"
+   },
+   "accuracy": 0.7115384615384616,
+   "mean_cost": 0.002641156282051282,
+   "new": true,
+   "spend_after": 1.578773989999999
+  },
+  {
+   "trial": 6,
+   "initial": false,
+   "config": {
+    "data_parsing": "gpt-6.1-sol",
+    "prompt_engineering": "gpt-6.1-sol",
+    "imputation": "gpt-6.1-sol"
+   },
+   "accuracy": 0.782051282051282,
+   "mean_cost": 0.00431248717948718,
+   "new": true,
+   "spend_after": 2.2704054899999973
+  }
+ ],
+ "billed": {
+  "pipeline": 2.251521990000004,
+  "llambo": 0.04744099999999994,
+  "total": 2.298962990000004
+ },
+ "attempts": 1,
+ "run_log": "/home/jonie/AbstractGraph/experiments/logs/llambo_unidm_di_20261203-114503_7d55ae.jsonl",
+ "code": {
+  "abstract_graph.py": "164fc31a5973",
+  "run_log.py": "dacaef284406",
+  "llambo.py": "85aca63c0808",
+  "unidm_di.py": "4013e9876dab",
+  "core.py": "7b14689e34c1",
+  "llambo": "9ce64e5f0768"
+ }
+}

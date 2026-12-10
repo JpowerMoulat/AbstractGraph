@@ -1,0 +1,447 @@
+{
+ "benchmark": "unidm_dt",
+ "split": "bing",
+ "version": "unidm_dt-55ec01384347",
+ "search": {
+  "sm_mode": "discriminative",
+  "n_candidates": 10,
+  "n_templates": 2,
+  "n_gens": 10,
+  "alpha": 0.1,
+  "n_initial_samples": 5,
+  "prompt_setting": "no_context",
+  "llambo_model": "claude-haiku-5-5",
+  "seed": 42,
+  "stall": 10,
+  "task": "pipeline of language models. UniDM data transformation on the TDE benchmark: each task gives a few input/output examples and one new input. Two modules read the examples independently (a short description of the pattern, and the task in one sentence), a third merges them into one rule, a fourth writes a cloze question from the rule, and the last fills the blank, with the examples in view. The answer counts as right if the expected output appears in it as a whole token. Its steps run in this order: pattern_summary (Describes, in one or two short sentences, how each output in the examples is derived from its input.); task_extraction (Names the transformation task in one sentence, from the first two examples.); pattern_merge (Combines the task and the pattern description into one rule, checked against the examples.); prompt_engineering (Turns the rule, the examples and the new input into a cloze question, from a few-shot example.); transformation (Answers the cloze question with the transformed value, with the examples in view.). Each hyperparameter is one step and chooses the language model that step runs on: 0 = qwen3.7-flash, 1 = claude-haiku-5-5, 2 = deepseek-v4.1-flash, 3 = gpt-6.1-sol, numbered from cheapest to most expensive",
+  "budget": 5,
+  "trials": null
+ },
+ "effort": "low",
+ "model_pool": [
+  {
+   "name": "qwen3.7-flash",
+   "vendor": "Dashscope",
+   "price_in": 0.03,
+   "price_out": 0.13
+  },
+  {
+   "name": "deepseek-v4.1-flash",
+   "vendor": "Dashscope",
+   "price_in": 0.3,
+   "price_out": 1.2
+  },
+  {
+   "name": "claude-haiku-5-5",
+   "vendor": "Anthropic",
+   "price_in": 0.1,
+   "price_out": 0.5
+  },
+  {
+   "name": "gpt-6.1-sol",
+   "vendor": "OpenAI",
+   "price_in": 2.0,
+   "price_out": 10.0
+  }
+ ],
+ "modules": [
+  "pattern_summary",
+  "task_extraction",
+  "pattern_merge",
+  "prompt_engineering",
+  "transformation"
+ ],
+ "queries": 102,
+ "stop_reason": "nothing new proposed",
+ "stop_detail": "the last 10 trials proposed only configurations measured before",
+ "final": {
+  "config": {
+   "pattern_summary": "deepseek-v4.1-flash",
+   "task_extraction": "qwen3.7-flash",
+   "pattern_merge": "gpt-6.1-sol",
+   "prompt_engineering": "qwen3.7-flash",
+   "transformation": "gpt-6.1-sol"
+  },
+  "observed_queries": 102,
+  "observed_accuracy": 0.7058823529411765,
+  "observed_mean_cost": 0.004460589901960785,
+  "trial": 3
+ },
+ "trials": [
+  {
+   "trial": 1,
+   "initial": true,
+   "config": {
+    "pattern_summary": "qwen3.7-flash",
+    "task_extraction": "gpt-6.1-sol",
+    "pattern_merge": "deepseek-v4.1-flash",
+    "prompt_engineering": "claude-haiku-5-5",
+    "transformation": "qwen3.7-flash"
+   },
+   "accuracy": 0.3627450980392157,
+   "mean_cost": 0.0036886292156862745,
+   "new": true,
+   "spend_after": 0.37624018000000004
+  },
+  {
+   "trial": 2,
+   "initial": true,
+   "config": {
+    "pattern_summary": "qwen3.7-flash",
+    "task_extraction": "qwen3.7-flash",
+    "pattern_merge": "gpt-6.1-sol",
+    "prompt_engineering": "qwen3.7-flash",
+    "transformation": "gpt-6.1-sol"
+   },
+   "accuracy": 0.6274509803921569,
+   "mean_cost": 0.002510226862745098,
+   "new": true,
+   "spend_after": 0.6322833199999998
+  },
+  {
+   "trial": 3,
+   "initial": true,
+   "config": {
+    "pattern_summary": "deepseek-v4.1-flash",
+    "task_extraction": "qwen3.7-flash",
+    "pattern_merge": "gpt-6.1-sol",
+    "prompt_engineering": "qwen3.7-flash",
+    "transformation": "gpt-6.1-sol"
+   },
+   "accuracy": 0.7058823529411765,
+   "mean_cost": 0.004460589901960785,
+   "new": true,
+   "spend_after": 1.0872634900000007
+  },
+  {
+   "trial": 4,
+   "initial": true,
+   "config": {
+    "pattern_summary": "claude-haiku-5-5",
+    "task_extraction": "gpt-6.1-sol",
+    "pattern_merge": "gpt-6.1-sol",
+    "prompt_engineering": "claude-haiku-5-5",
+    "transformation": "claude-haiku-5-5"
+   },
+   "accuracy": 0.5294117647058824,
+   "mean_cost": 0.002467712745098039,
+   "new": true,
+   "spend_after": 1.338970190000001
+  },
+  {
+   "trial": 5,
+   "initial": true,
+   "config": {
+    "pattern_summary": "claude-haiku-5-5",
+    "task_extraction": "gpt-6.1-sol",
+    "pattern_merge": "qwen3.7-flash",
+    "prompt_engineering": "deepseek-v4.1-flash",
+    "transformation": "claude-haiku-5-5"
+   },
+   "accuracy": 0.46078431372549017,
+   "mean_cost": 0.0016558007843137253,
+   "new": true,
+   "spend_after": 1.5078618700000017
+  },
+  {
+   "trial": 6,
+   "initial": false,
+   "config": {
+    "pattern_summary": "gpt-6.1-sol",
+    "task_extraction": "gpt-6.1-sol",
+    "pattern_merge": "gpt-6.1-sol",
+    "prompt_engineering": "gpt-6.1-sol",
+    "transformation": "gpt-6.1-sol"
+   },
+   "accuracy": 0.5196078431372549,
+   "mean_cost": 0.004463019607843137,
+   "new": true,
+   "spend_after": 2.000413870000002
+  },
+  {
+   "trial": 7,
+   "initial": false,
+   "config": {
+    "pattern_summary": "deepseek-v4.1-flash",
+    "task_extraction": "qwen3.7-flash",
+    "pattern_merge": "gpt-6.1-sol",
+    "prompt_engineering": "gpt-6.1-sol",
+    "transformation": "gpt-6.1-sol"
+   },
+   "accuracy": 0.5,
+   "mean_cost": 0.004057589607843137,
+   "new": true,
+   "spend_after": 2.4445180100000026
+  },
+  {
+   "trial": 8,
+   "initial": false,
+   "config": {
+    "pattern_summary": "gpt-6.1-sol",
+    "task_extraction": "qwen3.7-flash",
+    "pattern_merge": "gpt-6.1-sol",
+    "prompt_engineering": "qwen3.7-flash",
+    "transformation": "gpt-6.1-sol"
+   },
+   "accuracy": 0.6568627450980392,
+   "mean_cost": 0.003395988921568628,
+   "new": true,
+   "spend_after": 2.8166668800000036
+  },
+  {
+   "trial": 9,
+   "initial": false,
+   "config": {
+    "pattern_summary": "deepseek-v4.1-flash",
+    "task_extraction": "qwen3.7-flash",
+    "pattern_merge": "gpt-6.1-sol",
+    "prompt_engineering": "claude-haiku-5-5",
+    "transformation": "gpt-6.1-sol"
+   },
+   "accuracy": 0.6862745098039216,
+   "mean_cost": 0.003691982745098039,
+   "new": true,
+   "spend_after": 3.218930120000003
+  },
+  {
+   "trial": 10,
+   "initial": false,
+   "config": {
+    "pattern_summary": "deepseek-v4.1-flash",
+    "task_extraction": "claude-haiku-5-5",
+    "pattern_merge": "gpt-6.1-sol",
+    "prompt_engineering": "qwen3.7-flash",
+    "transformation": "gpt-6.1-sol"
+   },
+   "accuracy": 0.6764705882352942,
+   "mean_cost": 0.0039338995098039216,
+   "new": true,
+   "spend_after": 3.670636370000007
+  },
+  {
+   "trial": 11,
+   "initial": false,
+   "config": {
+    "pattern_summary": "deepseek-v4.1-flash",
+    "task_extraction": "qwen3.7-flash",
+    "pattern_merge": "gpt-6.1-sol",
+    "prompt_engineering": "deepseek-v4.1-flash",
+    "transformation": "gpt-6.1-sol"
+   },
+   "accuracy": 0.5098039215686274,
+   "mean_cost": 0.00414153137254902,
+   "new": true,
+   "spend_after": 4.133010070000006
+  },
+  {
+   "trial": 12,
+   "initial": false,
+   "config": {
+    "pattern_summary": "deepseek-v4.1-flash",
+    "task_extraction": "deepseek-v4.1-flash",
+    "pattern_merge": "gpt-6.1-sol",
+    "prompt_engineering": "qwen3.7-flash",
+    "transformation": "gpt-6.1-sol"
+   },
+   "accuracy": 0.6862745098039216,
+   "mean_cost": 0.004155595392156863,
+   "new": true,
+   "spend_after": 4.594614800000006
+  },
+  {
+   "trial": 13,
+   "initial": false,
+   "config": {
+    "pattern_summary": "claude-haiku-5-5",
+    "task_extraction": "qwen3.7-flash",
+    "pattern_merge": "gpt-6.1-sol",
+    "prompt_engineering": "qwen3.7-flash",
+    "transformation": "gpt-6.1-sol"
+   },
+   "accuracy": 0.6176470588235294,
+   "mean_cost": 0.002810208431372549,
+   "new": true,
+   "spend_after": 4.915462560000009
+  },
+  {
+   "trial": 14,
+   "initial": false,
+   "config": {
+    "pattern_summary": "deepseek-v4.1-flash",
+    "task_extraction": "gpt-6.1-sol",
+    "pattern_merge": "gpt-6.1-sol",
+    "prompt_engineering": "qwen3.7-flash",
+    "transformation": "gpt-6.1-sol"
+   },
+   "accuracy": 0.6176470588235294,
+   "mean_cost": 0.0039648710784313725,
+   "new": true,
+   "spend_after": 5.357511409999999
+  },
+  {
+   "trial": 15,
+   "initial": false,
+   "config": {
+    "pattern_summary": "deepseek-v4.1-flash",
+    "task_extraction": "qwen3.7-flash",
+    "pattern_merge": "gpt-6.1-sol",
+    "prompt_engineering": "qwen3.7-flash",
+    "transformation": "gpt-6.1-sol"
+   },
+   "accuracy": 0.7058823529411765,
+   "mean_cost": 0.004460589901960785,
+   "new": false,
+   "spend_after": 5.416730910000003
+  },
+  {
+   "trial": 16,
+   "initial": false,
+   "config": {
+    "pattern_summary": "deepseek-v4.1-flash",
+    "task_extraction": "qwen3.7-flash",
+    "pattern_merge": "gpt-6.1-sol",
+    "prompt_engineering": "qwen3.7-flash",
+    "transformation": "gpt-6.1-sol"
+   },
+   "accuracy": 0.7058823529411765,
+   "mean_cost": 0.004460589901960785,
+   "new": false,
+   "spend_after": 5.475214409999999
+  },
+  {
+   "trial": 17,
+   "initial": false,
+   "config": {
+    "pattern_summary": "deepseek-v4.1-flash",
+    "task_extraction": "qwen3.7-flash",
+    "pattern_merge": "gpt-6.1-sol",
+    "prompt_engineering": "qwen3.7-flash",
+    "transformation": "gpt-6.1-sol"
+   },
+   "accuracy": 0.7058823529411765,
+   "mean_cost": 0.004460589901960785,
+   "new": false,
+   "spend_after": 5.536459410000008
+  },
+  {
+   "trial": 18,
+   "initial": false,
+   "config": {
+    "pattern_summary": "deepseek-v4.1-flash",
+    "task_extraction": "qwen3.7-flash",
+    "pattern_merge": "gpt-6.1-sol",
+    "prompt_engineering": "qwen3.7-flash",
+    "transformation": "gpt-6.1-sol"
+   },
+   "accuracy": 0.7058823529411765,
+   "mean_cost": 0.004460589901960785,
+   "new": false,
+   "spend_after": 5.597223910000028
+  },
+  {
+   "trial": 19,
+   "initial": false,
+   "config": {
+    "pattern_summary": "deepseek-v4.1-flash",
+    "task_extraction": "qwen3.7-flash",
+    "pattern_merge": "gpt-6.1-sol",
+    "prompt_engineering": "qwen3.7-flash",
+    "transformation": "gpt-6.1-sol"
+   },
+   "accuracy": 0.7058823529411765,
+   "mean_cost": 0.004460589901960785,
+   "new": false,
+   "spend_after": 5.65949491000004
+  },
+  {
+   "trial": 20,
+   "initial": false,
+   "config": {
+    "pattern_summary": "deepseek-v4.1-flash",
+    "task_extraction": "qwen3.7-flash",
+    "pattern_merge": "gpt-6.1-sol",
+    "prompt_engineering": "qwen3.7-flash",
+    "transformation": "gpt-6.1-sol"
+   },
+   "accuracy": 0.7058823529411765,
+   "mean_cost": 0.004460589901960785,
+   "new": false,
+   "spend_after": 5.725846910000044
+  },
+  {
+   "trial": 21,
+   "initial": false,
+   "config": {
+    "pattern_summary": "deepseek-v4.1-flash",
+    "task_extraction": "qwen3.7-flash",
+    "pattern_merge": "gpt-6.1-sol",
+    "prompt_engineering": "qwen3.7-flash",
+    "transformation": "gpt-6.1-sol"
+   },
+   "accuracy": 0.7058823529411765,
+   "mean_cost": 0.004460589901960785,
+   "new": false,
+   "spend_after": 5.791555410000035
+  },
+  {
+   "trial": 22,
+   "initial": false,
+   "config": {
+    "pattern_summary": "deepseek-v4.1-flash",
+    "task_extraction": "qwen3.7-flash",
+    "pattern_merge": "gpt-6.1-sol",
+    "prompt_engineering": "qwen3.7-flash",
+    "transformation": "gpt-6.1-sol"
+   },
+   "accuracy": 0.7058823529411765,
+   "mean_cost": 0.004460589901960785,
+   "new": false,
+   "spend_after": 5.859714410000027
+  },
+  {
+   "trial": 23,
+   "initial": false,
+   "config": {
+    "pattern_summary": "deepseek-v4.1-flash",
+    "task_extraction": "qwen3.7-flash",
+    "pattern_merge": "gpt-6.1-sol",
+    "prompt_engineering": "qwen3.7-flash",
+    "transformation": "gpt-6.1-sol"
+   },
+   "accuracy": 0.7058823529411765,
+   "mean_cost": 0.004460589901960785,
+   "new": false,
+   "spend_after": 5.930344410000026
+  },
+  {
+   "trial": 24,
+   "initial": false,
+   "config": {
+    "pattern_summary": "deepseek-v4.1-flash",
+    "task_extraction": "qwen3.7-flash",
+    "pattern_merge": "gpt-6.1-sol",
+    "prompt_engineering": "qwen3.7-flash",
+    "transformation": "gpt-6.1-sol"
+   },
+   "accuracy": 0.7058823529411765,
+   "mean_cost": 0.004460589901960785,
+   "new": false,
+   "spend_after": 6.003327410000029
+  }
+ ],
+ "billed": {
+  "pipeline": 5.03855991000003,
+  "llambo": 0.9647674999999987,
+  "total": 6.003327410000029
+ },
+ "attempts": 1,
+ "run_log": "/home/jonie/AbstractGraph/experiments/logs/llambo_unidm_dt_20261203-115157_354cae.jsonl",
+ "code": {
+  "abstract_graph.py": "164fc31a5973",
+  "run_log.py": "dacaef284406",
+  "llambo.py": "85aca63c0808",
+  "unidm_dt.py": "3d2e7b8ef240",
+  "core.py": "7b14689e34c1",
+  "llambo": "9ce64e5f0768"
+ }
+}

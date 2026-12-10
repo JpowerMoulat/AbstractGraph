@@ -5,6 +5,7 @@
     python experiments/analysis/plot.py quality simpleqa             # one kind of graph
     python experiments/analysis/plot.py quality-time simpleqa        # quality against optimization time
     python experiments/analysis/plot.py accuracy-cost simpleqa       # accuracy against cost per query
+    python experiments/analysis/plot.py llambo                       # LLAMBO against Ebocs, for every benchmark LLAMBO has results on
     python experiments/analysis/plot.py cost unidm_dt --seeds 42 43
     python experiments/analysis/plot.py simpleqa --format png pdf
 
@@ -15,6 +16,8 @@ quality and cost: every configuration the three systems measured on all queries,
 quality-time: quality against the time spent optimizing, in minutes, instead of the search spend. It is the time the run logs show from the start of the search until the configuration was first measured on all queries, added up over every attempt of a resumed run, leaving out gaps over 15 minutes (a sleeping computer) and the time between attempts. SCOPE's reference run is not included. It depends on how fast the model APIs answered when the run was made.
 
 accuracy-cost: every configuration the three systems measured on all queries, with its billed cost per query on a logarithmic x axis and its accuracy on the y axis; search spend and time do not show. The diamond is the reference and the dashed line SCOPE's threshold.
+
+llambo: LLAMBO and Ebocs alone, quality against search spend: every configuration each measured on all queries (filled if it reaches SCOPE's threshold, hollow if not), and as a line the most accurate one so far. LLAMBO's spend is as its result records it, its own LLM calls included; a dotted line marks where its random starting configurations end. A second graph puts the same configurations' billed cost per query on a logarithmic x axis against their accuracy. Graphs go to experiments/exports/graphs/LLAMBO/, two per benchmark; they are also drawn with all graphs of a benchmark.
 
 best-quality: the accuracy of the configuration each system holds against its search spend. The dashed line is SCOPE's threshold.
 
@@ -482,6 +485,101 @@ def best_quality(benchmark: str, seeds: list) -> plt.Figure:  # One panel per se
     return fig
 
 
+LLAMBO_STYLE = {"label": "LLAMBO", "color": "#d4437f", "marker": "D"}
+LLAMBO_FOLDER = "LLAMBO"  # the folder of the LLAMBO graphs, beside the benchmarks'
+
+
+def llambo_seeds(benchmark: str) -> list:  # The seeds LLAMBO has a result for on the benchmark
+    return sorted(int(re.match(rf"{benchmark}_seed(\d+)_result\.json", path.name).group(1)) for path in (RESULTS / "llambo").glob(f"{benchmark}_seed*_result.json"))
+
+
+def llambo_quality(benchmark: str, seeds: list) -> plt.Figure:  # One panel per seed: the accuracy of what LLAMBO and Ebocs measured, and the best so far, against search spend
+    fig, axes = plt.subplots(1, len(seeds), figsize=(max(9.0, 4.8 * len(seeds)), 5.2), sharex=True, sharey=True, squeeze=False)
+    handles, spends = {}, []
+    for ax, seed in zip(axes[0], seeds):
+        result, ebocs, target = load("llambo", benchmark, seed), load("ebocs", benchmark, seed), goal(benchmark, seed)
+        if ebocs and len(ebocs["query_ids"]) != result["queries"]:
+            print(f"  warning: {benchmark} seed {seed}: LLAMBO searched on {result['queries']} queries and Ebocs on {len(ebocs['query_ids'])}, so their accuracies do not compare")
+        threshold = target["threshold"] if target else None
+        if target:
+            handles["level"] = ax.axhline(target["accuracy"], color="#8a8982", linewidth=1, linestyle=(0, (5, 4)), label=f"Reference ({target['model']} everywhere)")
+        trials = [t for t in result["trials"] if t["new"]]
+        own = [(t["spend_after"], t["accuracy"]) for t in trials]
+        best, held = [], 0.0
+        for usd, accuracy in own:
+            held = max(held, accuracy)
+            best.append((usd, held))
+        best.append((result["billed"]["total"], held))
+        runs = {"llambo": (LLAMBO_STYLE, own, best), "ebocs": (STYLES["ebocs"], [(p[0], p[1]) for p in ebocs_configs(benchmark, seed)], [(p[0], p[1]) for p in ebocs_line(benchmark, seed)])}
+        for system, (style, points, line) in runs.items():
+            if not points:
+                continue
+            spends += [line[-1][0] * 1.03]
+            ax.step([p[0] for p in line], [p[1] for p in line], where="post", color=style["color"], linewidth=1.8, alpha=0.75)
+            for passes in (True, False):
+                chosen = [p for p in points if threshold is None or (p[1] >= threshold) == passes]
+                if chosen:
+                    ax.plot([p[0] for p in chosen], [p[1] for p in chosen], style["marker"], linestyle="none", markersize=7, markeredgewidth=1.5, markeredgecolor=style["color"], markerfacecolor=style["color"] if passes else "white", zorder=4)
+            handles[system] = Line2D([], [], color=style["color"], marker=style["marker"], markersize=7, linewidth=1.8, label=style["label"])
+        initial = [t["spend_after"] for t in trials if t["initial"]]
+        if initial:
+            handles["initial"] = ax.axvline(max(initial), color=LLAMBO_STYLE["color"], linewidth=1.1, linestyle=(0, (1, 2)), label="LLAMBO's random start ends")
+        budget = result["search"]["budget"]
+        spends.append(budget * 1.08)
+        handles["budget"] = budget_line(ax, budget)
+        style_axes(ax, seed)
+    accuracy_axis(axes[0][0])
+    axes[0][0].set_xlim(0, max(spends))
+    fig.suptitle(f"{benchmark}: quality against search budget spent, LLAMBO and Ebocs", fontsize=12)
+    handles["passes"] = Line2D([], [], color="#55544f", marker="o", linestyle="none", markersize=6, label="filled: reaches the threshold")
+    handles["fails"] = Line2D([], [], color="#55544f", marker="o", linestyle="none", markersize=6, markerfacecolor="white", label="hollow: below it")
+    order = [handles[k] for k in ("ebocs", "llambo", "passes", "fails", "level", "budget", "initial") if k in handles]
+    fig.legend(handles=order, loc="lower center", ncol=2 if len(seeds) == 1 else 4, frameon=False, fontsize=9)
+    fig.tight_layout(rect=(0, 0.19 if len(seeds) == 1 else 0.14, 1, 0.95))
+    return fig
+
+
+def llambo_accuracy_cost(benchmark: str, seeds: list) -> plt.Figure:  # One panel per seed: accuracy against cost per query of every configuration LLAMBO and Ebocs measured
+    fig, axes = plt.subplots(1, len(seeds), figsize=(max(9.0, 4.8 * len(seeds)), 5.0), sharex=True, sharey=True, squeeze=False)
+    handles = {}
+    for ax, seed in zip(axes[0], seeds):
+        if target := goal(benchmark, seed):
+            handles["threshold"] = ax.axhline(target["threshold"], color="#8a8982", linewidth=1, linestyle=(0, (5, 4)), label="SCOPE threshold")
+            handles["reference"] = ax.plot(target["cost"], target["accuracy"], "D", color="#1b1b19", markersize=8, linestyle="none", zorder=4, label=f"Reference ({target['model']} everywhere)")[0]
+        result, ebocs = load("llambo", benchmark, seed), load("ebocs", benchmark, seed)
+        found = {"ebocs": (STYLES["ebocs"], [(p["mean_cost"], p["accuracy"]) for p in ebocs["measured"]] if ebocs else []), "llambo": ({**LLAMBO_STYLE, "marker": "^"}, [(t["mean_cost"], t["accuracy"]) for t in result["trials"] if t["new"]])}
+        for system, (style, points) in found.items():
+            if points:
+                handles[system] = ax.plot([p[0] for p in points], [p[1] for p in points], style["marker"], color=style["color"], markersize=7, markeredgecolor="white", markeredgewidth=0.7, linestyle="none", alpha=0.9, zorder=3, label=style["label"])[0]
+        style_axes(ax, seed)
+        ax.set_xlabel("Cost per query (USD, log scale)")
+    first = axes[0][0]
+    first.set_xscale("log")
+    first.xaxis.set_major_locator(LogLocator(subs=(1.0, 3.0)))
+    first.xaxis.set_major_formatter(FuncFormatter(lambda v, _: "$" + f"{v:.5f}".rstrip("0")))
+    first.xaxis.set_minor_formatter(NullFormatter())
+    first.set_ylabel("Accuracy on search queries")
+    low, high = first.get_ylim()
+    first.yaxis.set_major_formatter(PercentFormatter(1.0, decimals=1 if high - low < 0.05 else 0))
+    fig.suptitle(f"{benchmark}: accuracy against cost per query, LLAMBO and Ebocs", fontsize=12)
+    order = [handles[k] for k in ("ebocs", "llambo", "reference", "threshold") if k in handles]
+    fig.legend(handles=order, loc="lower center", ncol=2 if len(seeds) == 1 else 4, frameon=False, fontsize=9)
+    fig.tight_layout(rect=(0, 0.12 if len(seeds) == 1 else 0.09, 1, 0.95))
+    return fig
+
+
+def draw_llambo(benchmark: str, seeds: list, args) -> None:  # Draws the LLAMBO graphs of a benchmark into the LLAMBO folder
+    folder = args.out / LLAMBO_FOLDER
+    folder.mkdir(parents=True, exist_ok=True)
+    for name, draw in (("quality", llambo_quality), ("accuracy-cost", llambo_accuracy_cost)):
+        fig = draw(benchmark, seeds)
+        for ext in args.format:
+            path = folder / f"{name}_{benchmark}.{ext}"
+            fig.savefig(path, dpi=180)
+            print(path)
+        plt.close(fig)
+
+
 GRAPHS = {"quality": partial(all_configs, metric="accuracy"), "quality-time": partial(all_configs, metric="accuracy", against="time"), "cost": partial(all_configs, metric="cost"), "accuracy-cost": accuracy_cost, "best-quality": best_quality}
 
 
@@ -516,19 +614,22 @@ def draw_graph(graph: str, benchmark: str, seeds: list, args) -> None:  # Draws 
 
 def main() -> None:
     ap = argparse.ArgumentParser(description="Graphs from the experiment results")
-    ap.add_argument("what", nargs="*", help=f"kinds of graph ({', '.join(GRAPHS)}; default: all) and benchmarks (default: every benchmark with results), in any order")
+    ap.add_argument("what", nargs="*", help=f"kinds of graph ({', '.join(GRAPHS)}, llambo; default: all) and benchmarks (default: every benchmark with results), in any order")
     ap.add_argument("--seeds", type=int, nargs="+", help="default: every seed with a result")
     ap.add_argument("--format", nargs="+", default=["png"], choices=("png", "pdf", "svg"))
     ap.add_argument("--out", type=Path, default=OUT, help="the folder that gets one subfolder per benchmark")
     args = ap.parse_args()
     found = available()
-    kinds = [word for word in args.what if word in GRAPHS]
-    benchmarks = [word for word in args.what if word not in GRAPHS]
+    kinds = [word for word in args.what if word in GRAPHS or word == "llambo"]
+    benchmarks = [word for word in args.what if word not in kinds]
     if unknown := [b for b in benchmarks if b not in found]:
-        raise SystemExit(f"{', '.join(unknown)}: neither a kind of graph ({', '.join(GRAPHS)}) nor a benchmark with results ({', '.join(found)})")
+        raise SystemExit(f"{', '.join(unknown)}: neither a kind of graph ({', '.join(GRAPHS)}, llambo) nor a benchmark with results ({', '.join(found)})")
     for benchmark in benchmarks or found:
         for graph in kinds or GRAPHS:
-            draw_graph(graph, benchmark, args.seeds or found[benchmark], args)
+            if graph != "llambo":
+                draw_graph(graph, benchmark, args.seeds or found[benchmark], args)
+        if (not kinds or "llambo" in kinds) and (seeds := [s for s in llambo_seeds(benchmark) if not args.seeds or s in args.seeds]):
+            draw_llambo(benchmark, seeds, args)
 
 
 if __name__ == "__main__":

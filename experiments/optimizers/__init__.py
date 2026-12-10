@@ -2,7 +2,7 @@
 import importlib
 
 SYSTEMS = ("ebocs", "scope", "llmselector")  # the optimizers proper, in the order run.py --all runs them
-NAMES = SYSTEMS + ("evaluate",)
+NAMES = SYSTEMS + ("llambo", "evaluate")  # LLAMBO runs only when named, not with --all
 
 
 def get(name: str):

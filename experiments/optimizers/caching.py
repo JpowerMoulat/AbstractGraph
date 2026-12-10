@@ -2,7 +2,7 @@
 
 Each system has its own folder, results/<system>/, and no system reads another's:
 
-- estimates.sqlite persists across runs. It holds estimates, such as Ebocs's load estimates and measured costs, under keys that name the settings they were made with, so running the same system with the same settings never estimates again. Systems without estimates (SCOPE, LLMSelector) have none.
+- estimates.sqlite persists across runs. It holds estimates, such as Ebocs's load estimates and measured costs, under keys that name the settings they were made with, so running the same system with the same settings never estimates again. Systems without estimates (SCOPE, LLMSelector, LLAMBO) have none.
 - runs/<run id>.sqlite holds the results made during one run, for the run's own reuse. The run id is a hash of the benchmark, split, queries and settings, so the identical command finds an unfinished run and resumes it after a crash. When the run concludes, its file is deleted, so no later run can reuse it.
 
 Cost is what is billed: tokens actually paid for. A cache hit costs nothing. A resumed run adds what its earlier attempts billed, kept beside its cache in runs/<run id>.billed.json, so the reported cost is that of the whole run."""

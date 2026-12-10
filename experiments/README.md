@@ -20,6 +20,7 @@ python experiments/run.py --all unidm_di                               # Ebocs, 
 python experiments/run.py --all unidm_di --seeds 42 43 44            # the same three seeds for every system, one seed after the other; each seed has its own result files (<pipeline>_seed<seed>_result.json) and the reference is run once
 python experiments/run.py scope unidm_di                             # SCOPE on the whole split, until the budget is spent or an early stop (best configuration unchanged for 15 x queries evaluations; SCOPE's own default is 30) fires; the reason is logged. --iterations limits the iterations, and --early-stop-patience 0 turns the early stop off
 python experiments/run.py llmselector unidm_di                       # LLMSelector with its diagnoser, up to twice the benchmark's budget in settings.MAX_PRICES
+python experiments/run.py llambo unidm_di                            # LLAMBO, searching for the most accurate configuration until the budget in settings.MAX_PRICES is spent, its own LLM calls (settings.LLAMBO_SURROGATE_MODEL) included; --trials limits the trials
 python experiments/run.py ebocs unidm_di --dry-run            # fake LLM calls: checks the plumbing, costs nothing
 python experiments/run.py ebocs unidm_di --queries 30 --max-price 0.1
 python experiments/run.py ebocs unidm_di --split test         # a held-out split
@@ -36,7 +37,7 @@ Results go to `results/<optimizer>/<pipeline>_seed<seed>_result.json`, run logs 
 
 Each optimizer keeps its caches in its own folder, `results/<optimizer>/`, and never reads another's (`optimizers/caching.py`):
 
-- `estimates.sqlite` persists across runs: estimates such as Ebocs's load estimates and measured costs, keyed by the settings they were made with, so the same optimizer with the same settings does not estimate again. SCOPE and LLMSelector make no estimates.
+- `estimates.sqlite` persists across runs: estimates such as Ebocs's load estimates and measured costs, keyed by the settings they were made with, so the same optimizer with the same settings does not estimate again. SCOPE, LLMSelector and LLAMBO make no estimates.
 - `runs/<run id>.sqlite` holds the results made during one run, for that run's own reuse. The identical command resumes an unfinished run after a crash; `--fresh` starts over. When the run concludes, the file is deleted, so no later run reuses it.
 
 The reported cost is what was billed: tokens actually paid for, over every attempt of a run. Cache hits cost nothing. Ebocs's `--max-price` covers the whole run, its load-estimator calls included. Stopping a run (Ctrl+C) cancels the queries not yet started; the ones already running finish and are cached and counted, so a resume pays for nothing twice.
@@ -81,6 +82,7 @@ optimizers/evaluate.py   no search: one fixed assignment
 optimizers/reference.py  the all-strongest reference configuration (run.py --reference)
 optimizers/scope.py      adapter for SCOPE, whose code stays in its own repository (SCOPE_PATH, default: a SCOPE folder next to AbstractGraph); needs torch
 optimizers/llmselector.py adapter for the released LLMSelector, also in its own repository (LLMSELECTOR_PATH, default: an LLLMSelector folder next to AbstractGraph); needs pandas, tqdm and sqlitedict
+optimizers/llambo.py     adapter for the released LLAMBO, also in its own repository (LLAMBO_PATH, default: a LLAMBO folder next to AbstractGraph); needs langchain-core, tiktoken, aiohttp and scipy
 optimizers/caching.py    each system's caches: persistent estimates, run-scoped results
 run.py                   run.py <optimizer> <benchmark> [--split S] [optimizer options]
 check_benchmarks.py      checks without LLM calls, for automated runs
@@ -90,7 +92,7 @@ settings.py              model pool, effort, Ebocs defaults
 
 ## Adding an optimizer
 
-Optimizers are separate projects: Ebocs is an installed package, and SCOPE and LLMSelector stay in their own repositories. `optimizers/` holds only the adapters that connect them to the benchmarks, plus what they share (progress bar, caching, the reference run). Only an optimizer's own adapter imports it, so the benchmarks, `evaluate` and `--reference` run without any optimizer installed.
+Optimizers are separate projects: Ebocs is an installed package, and SCOPE, LLMSelector and LLAMBO stay in their own repositories. `optimizers/` holds only the adapters that connect them to the benchmarks, plus what they share (progress bar, caching, the reference run). Only an optimizer's own adapter imports it, so the benchmarks, `evaluate` and `--reference` run without any optimizer installed.
 
 Create `optimizers/<name>.py` with `main(benchmark, split, argv)`, and add the name to `NAMES` in `optimizers/__init__.py`. What a benchmark offers:
 
